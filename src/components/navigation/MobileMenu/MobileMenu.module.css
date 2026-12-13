@@ -1,0 +1,114 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.6);
+  backdrop-filter: blur(6px);
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: min(390px, 88vw);
+  padding: var(--space-5) var(--space-5) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  background: linear-gradient(180deg, #121215, #0a0a0c);
+  border-inline-start: 1px solid var(--color-line);
+  box-shadow: var(--shadow-lift);
+  overflow-y: auto;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.32em;
+  color: var(--color-gold);
+  direction: ltr;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  color: var(--color-white);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+}
+
+.links li {
+  border-block-end: 1px solid rgba(245, 245, 243, 0.07);
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--color-white);
+  transition: color var(--dur-fast) ease, padding-inline-start var(--dur-mid) ease;
+}
+
+.link:hover {
+  color: var(--color-gold);
+  padding-inline-start: 0.4rem;
+}
+
+.index {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: rgba(245, 245, 243, 0.32);
+  direction: ltr;
+}
+
+.contact {
+  margin-block-start: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--color-line);
+}
+
+.contactRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: rgba(245, 245, 243, 0.8);
+}
+
+.contactRow:hover {
+  color: var(--color-amber);
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.8;
+}

@@ -1,0 +1,81 @@
+/* Design tokens — single source of truth for the visual system */
+:root {
+  /* Color */
+  --color-obsidian: #0b0b0d;
+  --color-obsidian-soft: #0f0f12;
+  --color-graphite: #171719;
+  --color-graphite-2: #1d1d21;
+  --color-gold: #d6b77a;
+  --color-amber: #ff8a00;
+  --color-amber-soft: rgba(255, 138, 0, 0.14);
+  --color-white: #f5f5f3;
+  --color-muted: #929292;
+  --color-line: rgba(245, 245, 243, 0.1);
+  --color-line-strong: rgba(245, 245, 243, 0.18);
+  --color-success: #4ec9a0;
+  --color-danger: #ff6b6b;
+
+  /* Semantic */
+  --bg: var(--color-obsidian);
+  --surface: var(--color-graphite);
+  --text: var(--color-white);
+  --text-muted: var(--color-muted);
+  --accent: var(--color-amber);
+  --line: var(--color-line);
+
+  /* Typography */
+  --font-sans: var(--font-vazirmatn), 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --fs-display: clamp(2.3rem, 4.9vw, 4.85rem);
+  --fs-h1: clamp(2.1rem, 4.6vw, 3.9rem);
+  --fs-h2: clamp(1.65rem, 3.2vw, 2.75rem);
+  --fs-h3: clamp(1.2rem, 1.8vw, 1.55rem);
+  --fs-lead: clamp(1rem, 1.25vw, 1.18rem);
+  --fs-body: 0.98rem;
+  --fs-sm: 0.85rem;
+  --fs-xs: 0.74rem;
+  --lh-tight: 1.28;
+  --lh-body: 1.85;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-lift: 0 40px 90px rgba(0, 0, 0, 0.6);
+  --glow-amber: 0 0 0 1px rgba(255, 138, 0, 0.28), 0 18px 60px rgba(255, 138, 0, 0.16);
+
+  /* Layout */
+  --container: 1240px;
+  --container-wide: 1440px;
+  --gutter: clamp(1.15rem, 4vw, 3rem);
+  --header-h: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 320ms;
+  --dur-slow: 620ms;
+
+  /* Breakpoints (documented for reference in media queries) */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+}

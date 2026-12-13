@@ -1,0 +1,86 @@
+.section {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-block: 1px solid var(--color-line);
+  background: linear-gradient(180deg, #0a0a0c, #0e0e11);
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-5);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  color: rgba(245, 245, 243, 0.7);
+}
+
+.line {
+  width: 24px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.note {
+  font-size: 0.68rem;
+  color: rgba(245, 245, 243, 0.35);
+}
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  width: max-content;
+  animation: scroll 42s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+.item {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(245, 245, 243, 0.34);
+  direction: ltr;
+  white-space: nowrap;
+  transition: color var(--dur-mid) ease;
+}
+
+.item:hover {
+  color: var(--color-gold);
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}

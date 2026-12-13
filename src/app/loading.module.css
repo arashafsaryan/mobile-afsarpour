@@ -1,0 +1,28 @@
+.wrapper {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: 8rem 4rem;
+}
+
+.ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 245, 243, 0.12);
+  border-top-color: var(--color-amber);
+  animation: spin 0.9s linear infinite;
+}
+
+.text {
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

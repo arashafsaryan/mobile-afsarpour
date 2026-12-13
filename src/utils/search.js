@@ -1,0 +1,90 @@
+import { products } from '@/data/products';
+import { categories } from '@/data/categories';
+import { services } from '@/data/services';
+import { brands } from '@/data/brands';
+import { normalizeText } from '@/utils/format';
+
+/** Flat search index built from local data — no backend required. */
+export const searchIndex = [
+  ...products.map((product) => ({
+    id: `product-${product.slug}`,
+    type: 'product',
+    group: 'محصولات',
+    title: product.name,
+    subtitle: `${brands.find((b) => b.slug === product.brand)?.titleFa || ''} · ${
+      categories.find((c) => c.slug === product.category)?.title || ''
+    }`,
+    keywords: [product.nameLatin, product.name, product.tagline],
+    href: `/products/${product.slug}`,
+    meta: 'product',
+  })),
+  ...categories.map((category) => ({
+    id: `category-${category.slug}`,
+    type: 'category',
+    group: 'دسته‌بندی‌ها',
+    title: category.title,
+    subtitle: category.subtitle,
+    keywords: [category.title, category.subtitle, category.description],
+    href: `/products?category=${category.slug}`,
+    meta: 'category',
+  })),
+  ...services.map((service) => ({
+    id: `service-${service.slug}`,
+    type: 'service',
+    group: 'خدمات',
+    title: service.title,
+    subtitle: service.summary,
+    keywords: [service.title, service.summary, service.detail],
+    href: `/services#${service.slug}`,
+    meta: 'service',
+  })),
+  {
+    id: 'page-contact',
+    type: 'page',
+    group: 'صفحات',
+    title: 'تماس با ما',
+    subtitle: `${'دهدشت، روبه‌روی شهرداری'} · ۰۹۱۷۸۴۴۸۷۳۸`,
+    keywords: ['تماس', 'شماره', 'آدرس', 'واتساپ', 'دهدشت'],
+    href: '/contact',
+    meta: 'page',
+  },
+  {
+    id: 'page-about',
+    type: 'page',
+    group: 'صفحات',
+    title: 'درباره موبایل افسرپور',
+    subtitle: 'احمدرضا افسرپور · دهدشت',
+    keywords: ['درباره', 'افسرپور', 'فروشگاه', 'احمدرضا'],
+    href: '/about',
+    meta: 'page',
+  },
+];
+
+const scoreItem = (item, query) => {
+  const title = normalizeText(item.title);
+  const keywords = normalizeText(item.keywords.join(' '));
+  if (title === query) return 100;
+  if (title.startsWith(query)) return 80;
+  if (title.includes(query)) return 60;
+  if (keywords.includes(query)) return 30;
+  return 0;
+};
+
+export const searchLocal = (rawQuery, limit = 8) => {
+  const query = normalizeText(rawQuery);
+  if (!query) return [];
+  return searchIndex
+    .map((item) => ({ ...item, score: scoreItem(item, query) }))
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit);
+};
+
+export const searchSuggestions = [
+  'آیفون',
+  'سامسونگ',
+  'شارژر',
+  'هندزفری',
+  'گلس',
+  'تعمیرات',
+];

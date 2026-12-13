@@ -1,0 +1,206 @@
+.hero {
+  position: relative;
+  padding-block: clamp(7rem, 14vh, 10rem) clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 70% 20%, #18181b, #0b0b0d 62%),
+    var(--color-obsidian);
+}
+
+.glow {
+  position: absolute;
+  inset-block-start: 5%;
+  inset-inline-end: 0;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 183, 122, 0.14), transparent 62%);
+  filter: blur(8px);
+}
+
+.rings {
+  position: absolute;
+  inset-block-start: 12%;
+  inset-inline-start: 4%;
+  width: 20rem;
+  height: 20rem;
+  opacity: 0.5;
+}
+
+.rings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 245, 243, 0.07);
+}
+
+.rings span:last-child {
+  inset: 3.5rem;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyebrow {
+  align-self: flex-start;
+  font-size: 0.64rem;
+  letter-spacing: 0.3em;
+  color: var(--color-gold);
+  direction: ltr;
+}
+
+.title {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.32;
+}
+
+.accent {
+  color: var(--color-gold);
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 2.1;
+  color: #a3a3a6;
+  max-width: 33rem;
+}
+
+.infoCards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-block-start: var(--space-3);
+}
+
+.infoCard {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: rgba(23, 23, 25, 0.55);
+}
+
+.infoIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(214, 183, 122, 0.07);
+  color: var(--color-gold);
+}
+
+.infoCard div {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+.infoLabel {
+  font-size: 0.62rem;
+  color: rgba(245, 245, 243, 0.4);
+}
+
+.infoValue {
+  font-size: 0.78rem;
+  color: rgba(245, 245, 243, 0.85);
+}
+
+.visual {
+  position: relative;
+  max-width: 400px;
+  justify-self: center;
+  width: 100%;
+  border-radius: 170px 170px 20px 20px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 183, 122, 0.22);
+  box-shadow: var(--shadow-lift);
+}
+
+.visual :global(figure) {
+  border-radius: 0;
+}
+
+.frameGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(6, 6, 8, 0.85), transparent 52%);
+  pointer-events: none;
+}
+
+.nameTag {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(10, 10, 12, 0.72);
+  border: 1px solid rgba(245, 245, 243, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.nameTagRow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.nameTagRole {
+  font-size: 0.62rem;
+  color: var(--color-gold);
+}
+
+.vertical {
+  position: absolute;
+  inset-block-start: 14%;
+  inset-inline-end: 0.8rem;
+  z-index: 2;
+  writing-mode: vertical-rl;
+  font-size: 0.54rem;
+  letter-spacing: 0.26em;
+  color: rgba(245, 245, 243, 0.35);
+  direction: ltr;
+}
+
+@media (max-width: 960px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .infoCards {
+    flex-direction: column;
+  }
+
+  .infoCard {
+    width: 100%;
+  }
+}

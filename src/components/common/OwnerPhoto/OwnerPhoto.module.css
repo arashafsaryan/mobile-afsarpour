@@ -1,0 +1,62 @@
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--photo-aspect, 3 / 4);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #26241c, #101013 62%);
+  border-radius: var(--radius-md);
+  isolation: isolate;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out), filter var(--dur-slow) ease;
+}
+
+.frame:hover .image {
+  transform: scale(1.02);
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-3);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 138, 0, 0.16), transparent 62%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(245, 245, 243, 0.03) 0 1px,
+      transparent 1px 14px
+    ),
+    linear-gradient(160deg, #1b1a16, #0c0c0f 70%);
+  border: 1px solid var(--color-line);
+}
+
+.monogram {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  direction: ltr;
+  opacity: 0.85;
+}
+
+.plateLabel {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.42em;
+  color: rgba(245, 245, 243, 0.42);
+  direction: ltr;
+}
+
+.caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: var(--space-4);
+  font-size: var(--fs-xs);
+  color: rgba(245, 245, 243, 0.78);
+  background: linear-gradient(to top, rgba(6, 6, 8, 0.9), transparent);
+}

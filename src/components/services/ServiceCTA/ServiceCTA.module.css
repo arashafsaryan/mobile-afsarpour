@@ -1,0 +1,111 @@
+.section {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: clamp(1.6rem, 3.5vw, 2.8rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 138, 0, 0.24);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255, 138, 0, 0.12), transparent 46%),
+    linear-gradient(150deg, #191713, #101013 65%);
+  overflow: hidden;
+}
+
+.scanline {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 138, 0, 0.55), transparent);
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(100px);
+    opacity: 0.9;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 32rem;
+}
+
+.eyebrow {
+  align-self: flex-start;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--color-gold);
+  direction: ltr;
+}
+
+.title {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+}
+
+.text {
+  font-size: 0.84rem;
+  line-height: 2;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--dur-mid) var(--ease-soft);
+}
+
+.primary {
+  background: linear-gradient(135deg, #35e07f, #1aa85a);
+  color: #04160b;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(26, 168, 90, 0.26);
+}
+
+.secondary {
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-white);
+}
+
+.secondary:hover {
+  border-color: rgba(214, 183, 122, 0.5);
+  color: var(--color-gold);
+}
+
+@media (max-width: 520px) {
+  .primary,
+  .secondary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

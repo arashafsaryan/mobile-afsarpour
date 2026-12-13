@@ -1,0 +1,422 @@
+/**
+ * Demonstration catalog.
+ * Prices are editable placeholders in Toman — they are NOT confirmed store prices.
+ * Replace `price` / `inStock` values with real store data before going live.
+ */
+export const products = [
+  {
+    slug: 'iphone-15-pro-max-256',
+    name: 'آیفون ۱۵ پرو مکس',
+    nameLatin: 'iPhone 15 Pro Max',
+    brand: 'apple',
+    category: 'mobile-phones',
+    price: 94500000,
+    oldPrice: 98900000,
+    inStock: true,
+    featured: true,
+    isNew: true,
+    art: 'phone',
+    accent: '#9b8ec4',
+    tagline: 'تیتانیوم، سبک‌تر و حرفه‌ای‌تر',
+    shortDescription:
+      'بدنه تیتانیومی، تراشه A17 Pro و دوربین سه‌گانه ۴۸ مگاپیکسلی برای عکاسی و فیلم‌برداری حرفه‌ای.',
+    description:
+      'آیفون ۱۵ پرو مکس با بدنه تیتانیوم درجه هوافضا طراحی شده است؛ ترکیبی از سبکی و استحکام. تراشه A17 Pro عملکرد بالایی در بازی و پردازش تصویر دارد. سیستم دوربین سه‌گانه با لنز اصلی ۴۸ مگاپیکسل، حالت پرتره نسل جدید و فیلم‌برداری با کیفیت سینمایی را در اختیار شما می‌گذارد.',
+    specs: [
+      { label: 'حافظه داخلی', value: '۲۵۶ گیگابایت' },
+      { label: 'رم', value: '۸ گیگابایت' },
+      { label: 'نمایشگر', value: '۶.۷ اینچ Super Retina XDR' },
+      { label: 'دوربین اصلی', value: '۴۸ مگاپیکسل' },
+      { label: 'باتری', value: '۴۴۴۱ میلی‌آمپر ساعت' },
+      { label: 'سیم‌کارت', value: 'نانو سیم / eSIM' },
+    ],
+    colors: ['تیتانیوم طبیعی', 'تیتانیوم آبی', 'تیتانیوم سفید'],
+  },
+  {
+    slug: 'samsung-galaxy-s24-ultra',
+    name: 'سامسونگ گلکسی S24 اولترا',
+    nameLatin: 'Samsung Galaxy S24 Ultra',
+    brand: 'samsung',
+    category: 'mobile-phones',
+    price: 78900000,
+    oldPrice: null,
+    inStock: true,
+    featured: true,
+    isNew: true,
+    art: 'phone',
+    accent: '#7c8fae',
+    tagline: 'قلم S Pen و زوم اپتیکال',
+    shortDescription:
+      'نمایشگر ۶.۸ اینچی Dynamic AMOLED، دوربین ۲۰۰ مگاپیکسل و قابلیت‌های هوش مصنوعی Galaxy AI.',
+    description:
+      'گلکسی S24 اولترا با قاب تیتانیومی و قلم S Pen تجربه‌ای کامل از کار و خلاقیت می‌سازد. دوربین ۲۰۰ مگاپیکسلی جزئیات را در نور کم هم حفظ می‌کند و نمایشگر روشن آن در فضای باز خوانا است.',
+    specs: [
+      { label: 'حافظه داخلی', value: '۲۵۶ گیگابایت' },
+      { label: 'رم', value: '۱۲ گیگابایت' },
+      { label: 'نمایشگر', value: '۶.۸ اینچ Dynamic AMOLED 2X' },
+      { label: 'دوربین اصلی', value: '۲۰۰ مگاپیکسل' },
+      { label: 'باتری', value: '۵۰۰۰ میلی‌آمپر ساعت' },
+      { label: 'ویژگی', value: 'قلم S Pen' },
+    ],
+    colors: ['مشکی تیتانیوم', 'بنفش تیتانیوم', 'خاکستری تیتانیوم'],
+  },
+  {
+    slug: 'xiaomi-14',
+    name: 'شیائومی ۱۴',
+    nameLatin: 'Xiaomi 14',
+    brand: 'xiaomi',
+    category: 'mobile-phones',
+    price: 42700000,
+    oldPrice: 44900000,
+    inStock: true,
+    featured: true,
+    isNew: false,
+    art: 'phone',
+    accent: '#c9a46a',
+    tagline: 'لنزهای Leica در دست شما',
+    shortDescription:
+      'تراشه Snapdragon 8 Gen 3، دوربین Leica و شارژ سریع ۹۰ وات در بدنه‌ای فشرده.',
+    description:
+      'شیائومی ۱۴ با ابعاد جمع‌وجور و سخت‌افزار قدرتمند، انتخاب کسانی است که کیفیت دوربین و سرعت را با هم می‌خواهند. همکاری با Leica رنگ‌ها را طبیعی و عمق تصویر را چشم‌گیر می‌کند.',
+    specs: [
+      { label: 'حافظه داخلی', value: '۲۵۶ گیگابایت' },
+      { label: 'رم', value: '۱۲ گیگابایت' },
+      { label: 'نمایشگر', value: '۶.۳۶ اینچ AMOLED' },
+      { label: 'دوربین اصلی', value: '۵۰ مگاپیکسل Leica' },
+      { label: 'باتری', value: '۴۶۱۰ میلی‌آمپر ساعت' },
+      { label: 'شارژ سریع', value: '۹۰ وات' },
+    ],
+    colors: ['مشکی', 'سبز', 'سفید'],
+  },
+  {
+    slug: 'huawei-p60-pro',
+    name: 'هوآوی P60 Pro',
+    nameLatin: 'Huawei P60 Pro',
+    brand: 'huawei',
+    category: 'mobile-phones',
+    price: 51200000,
+    oldPrice: null,
+    inStock: false,
+    featured: false,
+    isNew: false,
+    art: 'phone',
+    accent: '#a8b0bb',
+    tagline: 'طراحی مرواریدی و دوربین ماکرو',
+    shortDescription:
+      'دوربین XMAGE با دیافراگم متغیر، طراحی منحصر‌به‌فرد و نمایشگر چهارطرفه منحنی.',
+    description:
+      'هوآوی P60 Pro با طراحی مرواریدی و پردازش تصویر XMAGE، عکاسی در نور کم را ساده می‌کند. دیافراگم متغیر به شما اجازه می‌دهد عمق میدان را دقیق کنترل کنید.',
+    specs: [
+      { label: 'حافظه داخلی', value: '۲۵۶ گیگابایت' },
+      { label: 'رم', value: '۸ گیگابایت' },
+      { label: 'نمایشگر', value: '۶.۶۷ اینچ LTPO OLED' },
+      { label: 'دوربین اصلی', value: '۴۸ مگاپیکسل XMAGE' },
+      { label: 'باتری', value: '۴۸۱۵ میلی‌آمپر ساعت' },
+      { label: 'شارژ سریع', value: '۸۸ وات' },
+    ],
+    colors: ['مروارید سفید', 'مشکی'],
+  },
+  {
+    slug: 'honor-magic6-lite',
+    name: 'آنر مجیک ۶ لایت',
+    nameLatin: 'Honor Magic6 Lite',
+    brand: 'honor',
+    category: 'mobile-phones',
+    price: 18900000,
+    oldPrice: 20500000,
+    inStock: true,
+    featured: false,
+    isNew: true,
+    art: 'phone',
+    accent: '#7fa3a3',
+    tagline: 'باتری پرظرفیت برای روزهای طولانی',
+    shortDescription:
+      'نمایشگر منحنی، باتری ۵۳۰۰ میلی‌آمپری و بدنه باریک در محدوده قیمتی میان‌رده.',
+    description:
+      'آنر مجیک ۶ لایت برای استفاده روزمره طراحی شده است: باتری پرظرفیت، نمایشگر منحنی و بدنه‌ای که راحت در دست می‌نشیند.',
+    specs: [
+      { label: 'حافظه داخلی', value: '۲۵۶ گیگابایت' },
+      { label: 'رم', value: '۸ گیگابایت' },
+      { label: 'نمایشگر', value: '۶.۷۸ اینچ AMOLED' },
+      { label: 'دوربین اصلی', value: '۱۰۸ مگاپیکسل' },
+      { label: 'باتری', value: '۵۳۰۰ میلی‌آمپر ساعت' },
+      { label: 'شارژ سریع', value: '۳۵ وات' },
+    ],
+    colors: ['مشکی', 'نقره‌ای'],
+  },
+  {
+    slug: 'realme-12-pro-plus',
+    name: 'ریلمی ۱۲ پرو پلاس',
+    nameLatin: 'Realme 12 Pro Plus',
+    brand: 'realme',
+    category: 'mobile-phones',
+    price: 16700000,
+    oldPrice: null,
+    inStock: true,
+    featured: false,
+    isNew: false,
+    art: 'phone',
+    accent: '#c2a079',
+    tagline: 'دوربین پریسکوپی در میان‌رده',
+    shortDescription:
+      'دوربین پریسکوپی ۶۴ مگاپیکسل، طراحی چرمی و شارژ سریع ۶۷ وات.',
+    description:
+      'ریلمی ۱۲ پرو پلاس با دوربین پریسکوپی و طراحی چرمی، تجربه‌ای متفاوت در این محدوده قیمت ارائه می‌دهد.',
+    specs: [
+      { label: 'حافظه داخلی', value: '۲۵۶ گیگابایت' },
+      { label: 'رم', value: '۸ گیگابایت' },
+      { label: 'نمایشگر', value: '۶.۷ اینچ AMOLED' },
+      { label: 'دوربین اصلی', value: '۵۰ مگاپیکسل + پریسکوپی' },
+      { label: 'باتری', value: '۵۰۰۰ میلی‌آمپر ساعت' },
+      { label: 'شارژ سریع', value: '۶۷ وات' },
+    ],
+    colors: ['آبی', 'بژ'],
+  },
+  {
+    slug: 'anker-65w-charger',
+    name: 'شارژر دیواری انکر ۶۵ وات',
+    nameLatin: 'Anker 65W GaN',
+    brand: 'anker',
+    category: 'chargers',
+    price: 2450000,
+    oldPrice: 2750000,
+    inStock: true,
+    featured: true,
+    isNew: false,
+    art: 'charger',
+    accent: '#8ea7c9',
+    tagline: 'سه پورت، یک آداپتور',
+    shortDescription:
+      'شارژر GaN با دو پورت USB-C و یک پورت USB-A برای شارژ هم‌زمان لپ‌تاپ و گوشی.',
+    description:
+      'فناوری GaN ابعاد شارژر را کوچک و توان خروجی را بالا نگه می‌دارد. این مدل برای شارژ هم‌زمان گوشی، تبلت و لپ‌تاپ مناسب است.',
+    specs: [
+      { label: 'توان خروجی', value: '۶۵ وات' },
+      { label: 'پورت‌ها', value: '۲ × USB-C + ۱ × USB-A' },
+      { label: 'فناوری', value: 'GaN II' },
+      { label: 'سازگاری', value: 'USB Power Delivery' },
+    ],
+    colors: ['سفید', 'مشکی'],
+  },
+  {
+    slug: 'baseus-30w-charger',
+    name: 'شارژر بیسوس ۳۰ وات',
+    nameLatin: 'Baseus 30W',
+    brand: 'baseus',
+    category: 'chargers',
+    price: 890000,
+    oldPrice: null,
+    inStock: true,
+    featured: false,
+    isNew: true,
+    art: 'charger',
+    accent: '#b9b3a6',
+    tagline: 'جمع‌وجور و سریع',
+    shortDescription: 'شارژر تک‌پورت USB-C با پشتیبانی از شارژ سریع و بدنه فشرده.',
+    description:
+      'شارژری سبک برای کیف و سفر. خروجی ۳۰ وات برای گوشی‌های امروزی کافی است و محافظت در برابر گرمای بیش از حد دارد.',
+    specs: [
+      { label: 'توان خروجی', value: '۳۰ وات' },
+      { label: 'پورت', value: 'USB-C' },
+      { label: 'فناوری', value: 'Power Delivery 3.0' },
+      { label: 'ابعاد', value: 'فشرده و سبک' },
+    ],
+    colors: ['سفید'],
+  },
+  {
+    slug: 'jbl-tune-buds',
+    name: 'هندزفری بی‌سیم JBL Tune',
+    nameLatin: 'JBL Tune Buds',
+    brand: 'jbl',
+    category: 'headphones',
+    price: 3150000,
+    oldPrice: 3490000,
+    inStock: true,
+    featured: true,
+    isNew: false,
+    art: 'headphones',
+    accent: '#ff9c5b',
+    tagline: 'صدای پرقدرت، حذف نویز',
+    shortDescription:
+      'هندزفری True Wireless با حذف نویز فعال و باتری طولانی برای استفاده روزمره.',
+    description:
+      'درایورهای JBL صدایی پرانرژی ارائه می‌دهند و حالت حذف نویز فعال، تمرکز را در محیط شلوغ حفظ می‌کند.',
+    specs: [
+      { label: 'نوع', value: 'True Wireless' },
+      { label: 'حذف نویز', value: 'Active Noise Cancelling' },
+      { label: 'باتری', value: 'تا ۴۸ ساعت با کیس' },
+      { label: 'اتصال', value: 'Bluetooth 5.3' },
+    ],
+    colors: ['مشکی', 'سفید', 'بنفش'],
+  },
+  {
+    slug: 'xiaomi-buds-4',
+    name: 'هندزفری شیائومی بادز ۴',
+    nameLatin: 'Xiaomi Buds 4',
+    brand: 'xiaomi',
+    category: 'headphones',
+    price: 1980000,
+    oldPrice: null,
+    inStock: false,
+    featured: false,
+    isNew: true,
+    art: 'headphones',
+    accent: '#9db7c4',
+    tagline: 'سبک، شفاف، روزمره',
+    shortDescription: 'هندزفری نیمه‌داخل‌گوش با کیفیت صدای متعادل و اتصال پایدار.',
+    description:
+      'برای تماس و موسیقی روزمره طراحی شده است. وزن کم و اتصال پایدار، استفاده طولانی را راحت می‌کند.',
+    specs: [
+      { label: 'نوع', value: 'True Wireless' },
+      { label: 'اتصال', value: 'Bluetooth 5.3' },
+      { label: 'باتری', value: 'تا ۳۰ ساعت با کیس' },
+      { label: 'مقاومت', value: 'IP54' },
+    ],
+    colors: ['سفید', 'مشکی'],
+  },
+  {
+    slug: 'premium-glass-9h',
+    name: 'گلس سرامیکی ۹H',
+    nameLatin: 'Ceramic Glass 9H',
+    brand: 'baseus',
+    category: 'glass',
+    price: 320000,
+    oldPrice: null,
+    inStock: true,
+    featured: false,
+    isNew: false,
+    art: 'glass',
+    accent: '#8fa8b6',
+    tagline: 'محافظت نامرئی',
+    shortDescription:
+      'گلس سرامیکی با سختی ۹H، پوشش ضد اثر انگشت و نصب ساده بدون حباب.',
+    description:
+      'لایه سرامیکی سختی سطح را بالا می‌برد و شفافیت تصویر را حفظ می‌کند. کیت نصب همراه، چسباندن دقیق را آسان می‌کند.',
+    specs: [
+      { label: 'سختی', value: '۹H' },
+      { label: 'پوشش', value: 'ضد اثر انگشت' },
+      { label: 'نصب', value: 'بدون حباب' },
+      { label: 'سازگاری', value: 'مدل‌های رایج' },
+    ],
+    colors: ['شفاف'],
+  },
+  {
+    slug: 'magnetic-clear-case',
+    name: 'قاب شفاف مگ‌سیف',
+    nameLatin: 'MagSafe Clear Case',
+    brand: 'baseus',
+    category: 'cases',
+    price: 480000,
+    oldPrice: 560000,
+    inStock: true,
+    featured: false,
+    isNew: true,
+    art: 'case',
+    accent: '#a6b6c2',
+    tagline: 'شفاف، مقاوم، مگ‌سیف',
+    shortDescription:
+      'قاب شفاف با حلقه مغناطیسی داخلی، لبه‌های بلند و مقاومت در برابر زرد شدن.',
+    description:
+      'بدنه پلی‌کربنات شفاف با فریم نرم، ضربه‌های روزمره را جذب می‌کند. حلقه مغناطیسی، اتصال به شارژر و هولدر را ساده می‌کند.',
+    specs: [
+      { label: 'جنس', value: 'پلی‌کربنات + TPU' },
+      { label: 'مغناطیس', value: 'حلقه MagSafe' },
+      { label: 'لبه', value: 'بلند و محافظ دوربین' },
+    ],
+    colors: ['شفاف'],
+  },
+  {
+    slug: 'usb-c-cable-100w',
+    name: 'کابل USB-C ۱۰۰ وات',
+    nameLatin: 'USB-C 100W Cable',
+    brand: 'baseus',
+    category: 'cables',
+    price: 390000,
+    oldPrice: null,
+    inStock: true,
+    featured: false,
+    isNew: false,
+    art: 'cable',
+    accent: '#b4a98f',
+    tagline: 'شارژ سریع بدون افت',
+    shortDescription:
+      'کابل بافته‌شده با پشتیبانی از شارژ ۱۰۰ وات و انتقال داده سریع.',
+    description:
+      'روکش نایلونی بافته‌شده عمر کابل را بالا می‌برد. سیم‌های مسی ضخیم، افت توان را در شارژ سریع کم می‌کنند.',
+    specs: [
+      { label: 'توان', value: '۱۰۰ وات' },
+      { label: 'طول', value: '۱ متر' },
+      { label: 'جنس', value: 'نایلون بافته‌شده' },
+      { label: 'اتصال', value: 'USB-C به USB-C' },
+    ],
+    colors: ['مشکی', 'سفید'],
+  },
+  {
+    slug: 'smart-watch-band',
+    name: 'بند ساعت هوشمند سیلیکونی',
+    nameLatin: 'Smart Watch Band',
+    brand: 'xiaomi',
+    category: 'accessories',
+    price: 260000,
+    oldPrice: null,
+    inStock: true,
+    featured: false,
+    isNew: false,
+    art: 'watch',
+    accent: '#9aa79a',
+    tagline: 'راحت در تمام روز',
+    shortDescription:
+      'بند سیلیکونی نرم با قفل مطمئن، مناسب استفاده روزمره و ورزش.',
+    description:
+      'سیلیکون نرم، تعریق را کم می‌کند و در طول روز راحت است. قفل بند محکم و قابل تنظیم است.',
+    specs: [
+      { label: 'جنس', value: 'سیلیکون' },
+      { label: 'سایز', value: 'قابل تنظیم' },
+      { label: 'سازگاری', value: 'ساعت‌های رایج' },
+    ],
+    colors: ['مشکی', 'خاکستری', 'سبز'],
+  },
+  {
+    slug: 'car-holder-magnetic',
+    name: 'هولدر مغناطیسی خودرو',
+    nameLatin: 'Magnetic Car Holder',
+    brand: 'baseus',
+    category: 'accessories',
+    price: 540000,
+    oldPrice: 620000,
+    inStock: false,
+    featured: false,
+    isNew: false,
+    art: 'holder',
+    accent: '#a8a29a',
+    tagline: 'ثابت روی داشبورد',
+    shortDescription:
+      'هولدر مغناطیسی با پایه محکم و آهنربای قوی برای نگه‌داشتن گوشی در خودرو.',
+    description:
+      'آهنربای نئودیمیوم گوشی را ثابت نگه می‌دارد و زاویه پایه قابل تنظیم است.',
+    specs: [
+      { label: 'نصب', value: 'روی داشبورد' },
+      { label: 'آهنربا', value: 'نئودیمیوم' },
+      { label: 'زاویه', value: 'قابل تنظیم' },
+    ],
+    colors: ['مشکی'],
+  },
+];
+
+export const getProduct = (slug) => products.find((product) => product.slug === slug);
+
+export const getFeaturedProducts = (limit = 4) =>
+  products.filter((product) => product.featured).slice(0, limit);
+
+export const getNewProducts = (limit = 4) =>
+  products.filter((product) => product.isNew).slice(0, limit);
+
+export const getRelatedProducts = (product, limit = 4) =>
+  products
+    .filter((item) => item.slug !== product.slug)
+    .sort((a, b) => {
+      const scoreA = (a.category === product.category ? 2 : 0) + (a.brand === product.brand ? 1 : 0);
+      const scoreB = (b.category === product.category ? 2 : 0) + (b.brand === product.brand ? 1 : 0);
+      return scoreB - scoreA;
+    })
+    .slice(0, limit);

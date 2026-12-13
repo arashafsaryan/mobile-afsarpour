@@ -1,0 +1,72 @@
+.formSection {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(1.6rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.formIntro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+}
+
+.eyebrow {
+  align-self: flex-start;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--color-gold);
+  direction: ltr;
+}
+
+.title {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+}
+
+.text {
+  font-size: 0.86rem;
+  line-height: 2;
+  color: var(--color-muted);
+  max-width: 26rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-line);
+}
+
+.list li {
+  position: relative;
+  padding-inline-start: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: rgba(245, 245, 243, 0.6);
+}
+
+.list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.7rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-amber);
+}
+
+@media (max-width: 900px) {
+  .formSection {
+    grid-template-columns: 1fr;
+  }
+
+  .formIntro {
+    position: static;
+  }
+}

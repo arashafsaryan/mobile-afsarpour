@@ -1,0 +1,60 @@
+export const categories = [
+  {
+    slug: 'mobile-phones',
+    title: 'گوشی موبایل',
+    subtitle: 'MOBILE PHONES',
+    description: 'گوشی‌های هوشمند از برندهای معتبر، با تنوع رنگ و حافظه.',
+    icon: 'Smartphone',
+    art: 'phone',
+  },
+  {
+    slug: 'chargers',
+    title: 'شارژر',
+    subtitle: 'CHARGERS',
+    description: 'شارژرهای دیواری و پاوربانک با خروجی سریع و ایمن.',
+    icon: 'PlugZap',
+    art: 'charger',
+  },
+  {
+    slug: 'headphones',
+    title: 'هندزفری',
+    subtitle: 'AUDIO',
+    description: 'هندزفری سیمی و بی‌سیم با کیفیت صدای شفاف.',
+    icon: 'Headphones',
+    art: 'headphones',
+  },
+  {
+    slug: 'glass',
+    title: 'گلس',
+    subtitle: 'SCREEN PROTECTION',
+    description: 'گلس محافظ صفحه با چسبندگی بالا و لبه‌های گرد.',
+    icon: 'ShieldCheck',
+    art: 'glass',
+  },
+  {
+    slug: 'cases',
+    title: 'قاب و کاور',
+    subtitle: 'CASES',
+    description: 'قاب‌های مقاوم و شفاف برای محافظت روزمره از گوشی.',
+    icon: 'Layers',
+    art: 'case',
+  },
+  {
+    slug: 'cables',
+    title: 'کابل و مبدل',
+    subtitle: 'CABLES & ADAPTERS',
+    description: 'کابل‌های شارژ و انتقال داده و مبدل‌های کاربردی.',
+    icon: 'Cable',
+    art: 'cable',
+  },
+  {
+    slug: 'accessories',
+    title: 'لوازم جانبی',
+    subtitle: 'ACCESSORIES',
+    description: 'ساعت هوشمند، هولدر، اسپیکر و دیگر لوازم کاربردی.',
+    icon: 'Watch',
+    art: 'watch',
+  },
+];
+
+export const getCategory = (slug) => categories.find((category) => category.slug === slug);
