@@ -1,12 +1,15 @@
-import { ArrowLeft, MessageCircle, Microscope } from 'lucide-react';
-import OwnerPhoto from '@/components/common/OwnerPhoto/OwnerPhoto';
-import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
-import { ownerImages } from '@/utils/assets';
-import styles from './ServicesHero.module.css';
+import { ArrowLeft, MessageCircle, Microscope } from "lucide-react";
+import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
+import { buildWhatsAppLink, serviceInquiryMessage } from "@/utils/whatsapp";
+import { ownerImages } from "@/utils/assets";
+import styles from "./ServicesHero.module.css";
+
+const REPAIR_IMAGE_SRC =
+  ownerImages?.repair || "/images/owner/repair-workshop.webp";
 
 export default function ServicesHero() {
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} aria-labelledby="services-hero-title">
       <div className={styles.backdrop} aria-hidden="true">
         <div className={styles.grid} />
         <div className={styles.glow} />
@@ -16,15 +19,18 @@ export default function ServicesHero() {
         <div className={styles.copy}>
           <span className={styles.eyebrow}>
             <Microscope size={13} strokeWidth={1.9} />
-            REPAIR & DIAGNOSTICS
+            REPAIR &amp; DIAGNOSTICS
           </span>
-          <h1 className={styles.title}>
+
+          <h1 id="services-hero-title" className={styles.title}>
             تعمیرات تخصصی موبایل
             <span className={styles.sub}>با بررسی دقیق، پیش از هر اقدام</span>
           </h1>
+
           <p className={styles.lead}>
-            از عیب‌یابی و بررسی مشکلات دستگاه تا تعمیرات سخت‌افزاری و نرم‌افزاری؛ در فروشگاه
-            موبایل افسرپور دستگاه شما ابتدا بررسی می‌شود و سپس مسیر تعمیر توضیح داده می‌شود.
+            از عیب‌یابی و بررسی مشکلات دستگاه تا تعمیرات سخت‌افزاری و
+            نرم‌افزاری؛ در فروشگاه موبایل افسرپور دستگاه شما ابتدا بررسی می‌شود
+            و سپس مسیر تعمیر با شفافیت توضیح داده می‌شود.
           </p>
 
           <div className={styles.actions}>
@@ -35,47 +41,62 @@ export default function ServicesHero() {
               className={styles.primary}
             >
               <MessageCircle size={17} strokeWidth={1.9} />
-              پرسش درباره تعمیرات
+              <span>پرسش درباره تعمیرات</span>
             </a>
+
             <a href="#services" className={styles.secondary}>
-              مشاهده خدمات
-              <ArrowLeft size={16} strokeWidth={1.9} />
+              <span>مشاهده خدمات</span>
+              <ArrowLeft
+                size={16}
+                strokeWidth={1.9}
+                className={styles.arrowIcon}
+              />
             </a>
           </div>
 
           <ul className={styles.facts}>
             <li>
               <span className={styles.factNum}>۰۱</span>
-              بررسی پیش از تعمیر
+              <span>بررسی پیش از تعمیر</span>
             </li>
             <li>
               <span className={styles.factNum}>۰۲</span>
-              ابزار کارگاهی تخصصی
+              <span>ابزار کارگاهی تخصصی</span>
             </li>
             <li>
               <span className={styles.factNum}>۰۳</span>
-              توضیح شفاف هزینه
+              <span>توضیح شفاف هزینه</span>
             </li>
           </ul>
         </div>
 
+        {/* تصویر کارگاه آزاد و محوشونده در فضا — بدون کادر و کارد */}
         <div className={styles.visual}>
           <div className={styles.frameGlow} aria-hidden="true" />
-          <OwnerPhoto
-            src={ownerImages.repair}
-            alt="تعمیر تخصصی موبایل با میکروسکوپ توسط احمدرضا افسرپور در دهدشت"
-            aspect="4 / 5"
-            priority
-            sizes="(max-width: 960px) 92vw, 42vw"
-            objectPosition="center 30%"
-          />
-          <div className={styles.tag}>
-            <Microscope size={15} strokeWidth={1.8} />
-            <span>کارگاه تعمیرات · دهدشت</span>
+
+          <div className={styles.portraitFree}>
+            <OwnerPhoto
+              src={REPAIR_IMAGE_SRC}
+              alt="تعمیر تخصصی موبایل با میکروسکوپ توسط احمدرضا افسرپور در دهدشت"
+              aspect="4 / 5"
+              priority
+              sizes="(max-width: 1120px) 84vw, 42vw"
+              objectPosition="center 24%"
+            />
+            <div className={styles.edgeBlend} aria-hidden="true" />
           </div>
-          <span className={styles.corner} aria-hidden="true">
-            AFSARPOUR SERVICE
-          </span>
+
+          <div className={styles.identityLine}>
+            <span className={styles.tag}>
+              <Microscope
+                size={14}
+                strokeWidth={1.8}
+                className={styles.tagIcon}
+              />
+              <span>کارگاه تعمیرات · دهدشت</span>
+            </span>
+            <span className={styles.corner}>AFSARPOUR SERVICE</span>
+          </div>
         </div>
       </div>
     </section>

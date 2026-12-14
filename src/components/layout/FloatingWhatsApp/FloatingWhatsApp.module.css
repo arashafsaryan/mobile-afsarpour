@@ -60,9 +60,21 @@
   border-color: rgba(37, 211, 102, 0.65);
 }
 
+@media (max-width: 1080px) {
+  .float {
+  float: left;
+    inset-block-end: 16px;
+    inset-inline-start: 14px;
+    padding: 0.45rem;
+  }
+
+  .label {
+    display: none;
+  }
+}
 @media (max-width: 640px) {
   .float {
-    inset-block-end: 16px;
+    inset-block-end: 100px;
     inset-inline-start: 14px;
     padding: 0.45rem;
   }

@@ -1,11 +1,13 @@
-import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
-import OwnerPhoto from '@/components/common/OwnerPhoto/OwnerPhoto';
-import { site } from '@/config/site';
-import { buildWhatsAppLink, contactInquiryMessage } from '@/utils/whatsapp';
-import { ownerImages } from '@/utils/assets';
-import styles from './ContactHero.module.css';
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
+import { site } from "@/config/site";
+import { buildWhatsAppLink, contactInquiryMessage } from "@/utils/whatsapp";
+import { ownerImages } from "@/utils/assets";
+import styles from "./ContactHero.module.css";
 
 export default function ContactHero() {
+  const whatsappLink = buildWhatsAppLink(contactInquiryMessage());
+
   return (
     <section className={styles.hero}>
       <div className={styles.backdrop} aria-hidden="true">
@@ -14,83 +16,109 @@ export default function ContactHero() {
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <span className={styles.eyebrow}>CONTACT</span>
+          <span className={styles.eyebrow}>
+            <span className={styles.eyebrowLine} />
+            CONTACT & SUPPORT
+          </span>
+
           <h1 className={styles.title}>
-            با ما <span className={styles.accent}>در تماس</span> باشید
+            ارتباط با ما
+            <span className={styles.titleAccent}> ساده‌تر از همیشه</span>
           </h1>
+
           <p className={styles.lead}>
-            برای خرید، مشاوره یا تعمیر دستگاه می‌توانید تماس بگیرید یا پیام بدهید. پاسخ مستقیم از
-            طرف احمدرضا افسرپور انجام می‌شود.
+            برای خرید گوشی، دریافت مشاوره یا ثبت درخواست تعمیرات، از راه‌های
+            ارتباطی زیر با ما در تماس باشید. پاسخ‌گویی مستقیماً توسط احمدرضا
+            افسرپور انجام می‌شود.
           </p>
 
           <div className={styles.actions}>
             <a href={`tel:${site.phone}`} className={styles.primary}>
-              <Phone size={17} strokeWidth={1.9} />
-              <span dir="ltr">{site.phoneDisplay}</span>
+              <Phone size={18} strokeWidth={1.9} />
+              <span>تماس مستقیم</span>
+              <span className={styles.phoneNumber} dir="ltr">
+                {site.phoneDisplay}
+              </span>
             </a>
+
             <a
-              href={buildWhatsAppLink(contactInquiryMessage())}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.secondary}
             >
-              <MessageCircle size={17} strokeWidth={1.8} />
+              <MessageCircle size={18} strokeWidth={1.9} />
               پیام در واتس‌اپ
             </a>
           </div>
 
-          <ul className={styles.details}>
-            <li>
+          <div className={styles.details}>
+            <div className={styles.detailItem}>
               <span className={styles.detailIcon}>
-                <MapPin size={15} strokeWidth={1.8} />
+                <MapPin size={18} strokeWidth={1.8} />
               </span>
-              <div>
-                <span className={styles.detailLabel}>آدرس فروشگاه</span>
+
+              <div className={styles.detailContent}>
+                <span className={styles.detailLabel}>موقعیت فروشگاه</span>
                 <span className={styles.detailValue}>{site.address}</span>
               </div>
-            </li>
-            <li>
+            </div>
+
+            <div className={styles.detailItem}>
               <span className={styles.detailIcon}>
-                <Clock size={15} strokeWidth={1.8} />
+                <Clock size={18} strokeWidth={1.8} />
               </span>
-              <div>
+
+              <div className={styles.detailContent}>
                 <span className={styles.detailLabel}>ساعات کاری</span>
                 <span className={styles.detailValue} data-placeholder="true">
                   {site.hoursPlaceholder}
                 </span>
               </div>
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
 
-        <div className={styles.card}>
+        <aside className={styles.card}>
           <div className={styles.cardPhoto}>
             <OwnerPhoto
-              src={ownerImages.hero}
+              src={ownerImages.portrait}
               alt="احمدرضا افسرپور، مدیر فروشگاه موبایل افسرپور"
               aspect="1 / 1"
               priority
-              sizes="(max-width: 900px) 60vw, 22vw"
+              sizes="(max-width: 600px) 110px, (max-width: 900px) 180px, 200px"
               objectPosition="center 15%"
             />
           </div>
+
           <div className={styles.cardBody}>
+            <span className={styles.cardEyebrow}>DIRECT CONTACT</span>
+
             <span className={styles.cardName}>{site.owner}</span>
-            <span className={styles.cardRole}>مدیر فروشگاه · موبایل افسرپور</span>
-            <a href={`tel:${site.phone}`} className={styles.cardPhone} dir="ltr">
+
+            <span className={styles.cardRole}>مدیر فروشگاه موبایل افسرپور</span>
+
+            <a
+              href={`tel:${site.phone}`}
+              className={styles.cardPhone}
+              dir="ltr"
+            >
               {site.phoneDisplay}
             </a>
+
             <a
-              href={buildWhatsAppLink(contactInquiryMessage())}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.cardWa}
             >
-              <MessageCircle size={15} strokeWidth={1.9} />
+              <MessageCircle size={16} strokeWidth={1.9} />
               گفتگو در واتس‌اپ
             </a>
           </div>
-        </div>
+
+          <span className={styles.cardDecoration} aria-hidden="true" />
+        </aside>
       </div>
     </section>
   );

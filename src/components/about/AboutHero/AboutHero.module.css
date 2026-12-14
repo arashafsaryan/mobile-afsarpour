@@ -1,7 +1,7 @@
 .hero {
   position: relative;
-  padding-block: clamp(7rem, 14vh, 10rem) clamp(3rem, 6vw, 5rem);
-  overflow: hidden;
+  padding-block: clamp(6.75rem, 12.5vh, 9.75rem) clamp(3.5rem, 6.5vh, 5.25rem);
+  overflow: clip;
   isolation: isolate;
 }
 
@@ -9,185 +9,265 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   background:
-    radial-gradient(ellipse at 70% 20%, #18181b, #0b0b0d 62%),
-    var(--color-obsidian);
+    radial-gradient(ellipse at 72% 22%, #191815 0%, #0b0b0e 60%, #060608 100%),
+    var(--color-obsidian, #08080a);
 }
 
 .glow {
   position: absolute;
-  inset-block-start: 5%;
-  inset-inline-end: 0;
-  width: 32rem;
-  height: 32rem;
+  inset-block-start: 6%;
+  inset-inline-start: 6%;
+  width: 34rem;
+  height: 34rem;
+  max-width: 75vw;
+  max-height: 75vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(214, 183, 122, 0.14), transparent 62%);
-  filter: blur(8px);
+  background: radial-gradient(
+    circle,
+    rgba(214, 183, 122, 0.14),
+    transparent 65%
+  );
+  filter: blur(28px);
+  pointer-events: none;
 }
 
 .rings {
   position: absolute;
-  inset-block-start: 12%;
+  inset-block-start: 14%;
   inset-inline-start: 4%;
-  width: 20rem;
-  height: 20rem;
-  opacity: 0.5;
+  width: 21rem;
+  height: 21rem;
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .rings span {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(245, 245, 243, 0.07);
+  border: 1px solid rgba(245, 245, 243, 0.06);
 }
 
 .rings span:last-child {
   inset: 3.5rem;
+  border-color: rgba(214, 183, 122, 0.1);
 }
 
 .inner {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(2.2rem, 5vw, 4.25rem);
+  width: 100%;
 }
 
 .copy {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-4, 1rem);
+  max-width: 36rem;
 }
 
 .eyebrow {
   align-self: flex-start;
-  font-size: 0.64rem;
+  font-size: 0.65rem;
   letter-spacing: 0.3em;
-  color: var(--color-gold);
+  color: var(--color-gold, #d6b77a);
   direction: ltr;
 }
 
 .title {
-  font-size: clamp(2rem, 4.4vw, 3.2rem);
-  line-height: 1.32;
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--color-white, #f7f7f5);
 }
 
 .accent {
-  color: var(--color-gold);
+  color: var(--color-gold, #d6b77a);
 }
 
 .lead {
-  font-size: var(--fs-lead);
-  line-height: 2.1;
-  color: #a3a3a6;
-  max-width: 33rem;
+  margin: 0;
+  font-size: var(--fs-lead, 1rem);
+  line-height: 2.08;
+  color: #a7a7ad;
+  max-width: 34rem;
 }
 
 .infoCards {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-block-start: var(--space-3);
+  gap: 0.8rem;
+  margin-block-start: var(--space-3, 0.75rem);
 }
 
 .infoCard {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 0.95rem;
-  border-radius: 12px;
-  border: 1px solid var(--color-line);
-  background: rgba(23, 23, 25, 0.55);
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 245, 243, 0.09);
+  background: rgba(20, 20, 24, 0.62);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.infoLink:hover,
+.infoLink:focus-visible {
+  border-color: rgba(214, 183, 122, 0.45);
+  background: rgba(214, 183, 122, 0.06);
+  transform: translateY(-2px);
+  outline: none;
 }
 
 .infoIcon {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: rgba(214, 183, 122, 0.07);
-  color: var(--color-gold);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(214, 183, 122, 0.09);
+  border: 1px solid rgba(214, 183, 122, 0.2);
+  color: var(--color-gold, #d6b77a);
+  flex-shrink: 0;
 }
 
-.infoCard div {
+.infoText {
   display: flex;
   flex-direction: column;
-  line-height: 1.6;
+  gap: 0.12rem;
+  line-height: 1.55;
 }
 
 .infoLabel {
-  font-size: 0.62rem;
-  color: rgba(245, 245, 243, 0.4);
+  font-size: 0.64rem;
+  color: rgba(245, 245, 243, 0.45);
 }
 
 .infoValue {
-  font-size: 0.78rem;
-  color: rgba(245, 245, 243, 0.85);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(245, 245, 243, 0.9);
 }
 
+/* --- پرتره آزاد و بدون کارد --- */
 .visual {
   position: relative;
-  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 410px;
   justify-self: center;
   width: 100%;
-  border-radius: 170px 170px 20px 20px;
-  overflow: hidden;
-  border: 1px solid rgba(214, 183, 122, 0.22);
-  box-shadow: var(--shadow-lift);
-}
-
-.visual :global(figure) {
-  border-radius: 0;
 }
 
 .frameGlow {
   position: absolute;
-  inset: 0;
+  inset-block: 12%;
+  inset-inline: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(214, 183, 122, 0.16),
+    transparent 72%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portraitFree {
+  position: relative;
+  width: 100%;
   z-index: 1;
-  background: linear-gradient(to top, rgba(6, 6, 8, 0.85), transparent 52%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+}
+
+.portraitFree :global(figure) {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.edgeBlend {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #060608 0%,
+    rgba(6, 6, 8, 0.78) 18%,
+    transparent 38%
+  );
   pointer-events: none;
 }
 
 .nameTag {
-  position: absolute;
-  inset-block-end: 1rem;
-  inset-inline-start: 1rem;
+  position: relative;
+  margin-block-start: -1.45rem;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  padding: 0.55rem 0.9rem;
-  border-radius: 12px;
-  background: rgba(10, 10, 12, 0.72);
-  border: 1px solid rgba(245, 245, 243, 0.14);
-  backdrop-filter: blur(10px);
+  align-items: center;
+  text-align: center;
+  gap: 0.15rem;
+  padding-block-start: 0.35rem;
+  border-block-start: 1px solid rgba(214, 183, 122, 0.24);
+  padding-inline: 1.5rem;
 }
 
 .nameTagRow {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--color-white);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--color-white, #f7f7f5);
 }
 
 .nameTagRole {
-  font-size: 0.62rem;
-  color: var(--color-gold);
+  font-size: 0.7rem;
+  color: var(--color-gold, #d6b77a);
 }
 
-.vertical {
-  position: absolute;
-  inset-block-start: 14%;
-  inset-inline-end: 0.8rem;
-  z-index: 2;
-  writing-mode: vertical-rl;
-  font-size: 0.54rem;
-  letter-spacing: 0.26em;
-  color: rgba(245, 245, 243, 0.35);
-  direction: ltr;
-}
+/* --- تبلت افقی و نمایشگرهای میانی: حفظ دو ستون بدون فضای خالی --- */
+@media (max-width: 1120px) and (min-width: 861px) {
+  .hero {
+    padding-block: 6.5rem 4.25rem;
+  }
 
-@media (max-width: 960px) {
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 1.75rem;
+  }
+
+  .title {
+    font-size: clamp(1.9rem, 3.3vw, 2.6rem);
+  }
+
+  .lead {
+    font-size: 0.92rem;
+    line-height: 1.95;
   }
 
   .visual {
@@ -195,9 +275,52 @@
   }
 }
 
+/* --- تبلت عمودی و موبایل بزرگ: چیدمان متقارن و بدون فضای خالی یک‌طرفه --- */
+@media (max-width: 860px) {
+  .hero {
+    padding-block: 6.25rem 4.5rem;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2.35rem;
+  }
+
+  .copy {
+    max-width: 42rem;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    align-self: center;
+  }
+
+  .lead {
+    max-width: 38rem;
+  }
+
+  .infoCards {
+    justify-content: center;
+  }
+
+  .visual {
+    max-width: 350px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .rings {
+    display: none;
+  }
+}
+
+/* --- موبایل --- */
 @media (max-width: 480px) {
   .infoCards {
     flex-direction: column;
+    width: 100%;
   }
 
   .infoCard {

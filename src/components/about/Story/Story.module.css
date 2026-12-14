@@ -1,131 +1,409 @@
 .section {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  position: relative;
+  padding-block: clamp(5rem, 9vw, 8rem);
   border-block-start: 1px solid var(--color-line);
+  overflow: hidden;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  inset-inline-start: -22rem;
+  top: 10%;
+  border-radius: 50%;
+  background: rgba(214, 183, 122, 0.035);
+  filter: blur(90px);
+  pointer-events: none;
 }
 
 .inner {
+  position: relative;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(3rem, 7vw, 6.5rem);
+  align-items: center;
+}
+
+/* Image */
+
+.mediaColumn {
+  position: relative;
+  min-width: 0;
+  padding: 0 0.8rem 1.5rem 0;
+}
+
+.mediaFrame {
+  position: relative;
+  isolation: isolate;
 }
 
 .media {
   position: relative;
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--color-line);
+  border-radius: 5px;
+  border: 1px solid rgba(214, 183, 122, 0.22);
+  background: var(--color-graphite);
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.32),
+    0 2px 12px rgba(214, 183, 122, 0.05);
 }
 
 .media :global(figure) {
   border-radius: 0;
 }
 
+.media :global(img) {
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.media:hover :global(img) {
+  transform: scale(1.035);
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(5, 5, 7, 0.78) 0%,
+    rgba(5, 5, 7, 0.08) 30%,
+    transparent 58%
+  );
+}
+
+.frameAccent {
+  position: absolute;
+  inset: 1rem -0.8rem -0.8rem 1rem;
+  border: 1px solid rgba(214, 183, 122, 0.3);
+  border-radius: 5px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.mediaIndex {
+  position: absolute;
+  top: -1.8rem;
+  inset-inline-end: 0;
+  direction: ltr;
+  font-size: 0.61rem;
+  letter-spacing: 0.2em;
+  color: rgba(214, 183, 122, 0.65);
+}
+
 .mediaCaption {
   position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
-  padding: 1rem;
-  font-size: 0.66rem;
-  color: rgba(245, 245, 243, 0.75);
-  background: linear-gradient(to top, rgba(6, 6, 8, 0.9), transparent);
-}
-
-.content {
+  z-index: 2;
+  inset-inline: 1.2rem;
+  inset-block-end: 1.2rem;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-block-start: 0.5rem;
+  align-items: center;
+  gap: 0.65rem;
+  color: rgba(245, 245, 243, 0.9);
+  font-size: 0.72rem;
 }
 
-.eyebrow {
-  font-size: 0.64rem;
-  letter-spacing: 0.3em;
-  color: var(--color-gold);
-  direction: ltr;
+.captionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 12px rgba(214, 183, 122, 0.8);
 }
 
-.title {
-  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-  margin-block-start: var(--space-3);
-  line-height: 1.45;
+.captionDivider {
+  width: 1px;
+  height: 13px;
+  background: rgba(245, 245, 243, 0.3);
 }
 
-.quote {
-  color: rgba(214, 183, 122, 0.35);
-  margin-block-end: var(--space-2);
+.floatingNote {
+  position: absolute;
+  inset-inline-start: -1.5rem;
+  inset-block-end: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  min-width: 235px;
+  border: 1px solid rgba(214, 183, 122, 0.2);
+  border-radius: 8px;
+  background: rgba(23, 23, 25, 0.94);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.28);
 }
 
-.lead {
-  font-size: 0.98rem;
-  line-height: 2.15;
-  color: rgba(245, 245, 243, 0.82);
-}
-
-.text {
-  margin-block-start: var(--space-3);
-  font-size: 0.86rem;
-  line-height: 2.1;
-  color: var(--color-muted);
-}
-
-.branches {
+.noteIcon {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  margin-block-start: var(--space-3);
-  padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--color-line);
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--color-gold);
+  background: rgba(214, 183, 122, 0.1);
 }
 
-.branch {
+.floatingNote > div {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
 }
 
-.branchLabel {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--color-gold);
-}
-
-.branch p {
+.noteTitle {
   font-size: 0.76rem;
-  line-height: 1.9;
-  color: var(--color-muted);
-}
-
-.signature {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  margin-block-start: var(--space-3);
-}
-
-.signName {
-  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-white);
 }
 
-.signRole {
-  font-size: 0.66rem;
-  color: rgba(245, 245, 243, 0.4);
+.noteText {
+  font-size: 0.65rem;
+  color: var(--color-muted);
 }
+
+/* Content */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding-block: 0.5rem;
+}
+
+.eyebrowWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-block-end: 1.3rem;
+}
+
+.eyebrowLine {
+  width: 27px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.eyebrow {
+  direction: ltr;
+  font-size: 0.63rem;
+  letter-spacing: 0.25em;
+  color: var(--color-gold);
+}
+
+.title {
+  max-width: 620px;
+  font-size: clamp(1.75rem, 3.3vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.65;
+  color: var(--color-white);
+  margin: 0;
+}
+
+.title span {
+  display: block;
+  color: var(--color-gold);
+}
+
+.quoteBlock {
+  position: relative;
+  margin-block-start: 2rem;
+  padding-inline-start: 1.2rem;
+  border-inline-start: 2px solid rgba(214, 183, 122, 0.4);
+}
+
+.quote {
+  color: rgba(214, 183, 122, 0.55);
+  margin-block-end: 0.6rem;
+}
+
+.lead {
+  font-size: 0.96rem;
+  line-height: 2.15;
+  color: rgba(245, 245, 243, 0.88);
+}
+
+.text {
+  margin-block-start: 1.2rem;
+  font-size: 0.84rem;
+  line-height: 2.15;
+  color: var(--color-muted);
+}
+
+/* Branches */
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.branch {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.branch:hover {
+  background: rgba(214, 183, 122, 0.045);
+  border-color: rgba(214, 183, 122, 0.15);
+  transform: translateY(-3px);
+}
+
+.branchNumber {
+  direction: ltr;
+  font-size: 0.62rem;
+  color: rgba(214, 183, 122, 0.55);
+  padding-block-start: 0.15rem;
+}
+
+.branch > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.branchLabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+.branch p {
+  font-size: 0.72rem;
+  line-height: 1.9;
+  color: var(--color-muted);
+}
+
+.branchArrow {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: rgba(214, 183, 122, 0.45);
+  transition: transform 0.3s ease;
+}
+
+.branch:hover .branchArrow {
+  transform: translate(-3px, -3px);
+}
+
+/* Signature */
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-block-start: 2rem;
+}
+
+.signatureMark {
+  width: 3px;
+  height: 38px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-gold),
+    rgba(214, 183, 122, 0.15)
+  );
+}
+
+.signatureInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.signName {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.signRole {
+  font-size: 0.68rem;
+  color: var(--color-muted);
+}
+
+/* Responsive */
 
 @media (max-width: 960px) {
   .inner {
     grid-template-columns: 1fr;
+    gap: 4rem;
   }
 
-  .media {
-    max-width: 30rem;
+  .mediaColumn {
+    width: min(100%, 34rem);
+    margin-inline: auto;
+  }
+
+  .content {
+    max-width: 700px;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+  .section {
+    padding-block: 4rem;
+  }
+
+  .inner {
+    gap: 3.5rem;
+  }
+
+  .mediaColumn {
+    padding-inline: 0.4rem;
+  }
+
+  .floatingNote {
+    inset-inline-start: -0.2rem;
+    padding: 0.8rem;
+    min-width: 210px;
+  }
+
   .branches {
     grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .branch {
+    padding: 0.9rem 0.6rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .lead {
+    font-size: 0.88rem;
+  }
+
+  .text {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media :global(img),
+  .branch,
+  .branchArrow {
+    transition: none;
+  }
+
+  .media:hover :global(img) {
+    transform: none;
   }
 }

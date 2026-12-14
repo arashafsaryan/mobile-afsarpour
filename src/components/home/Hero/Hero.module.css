@@ -1,46 +1,36 @@
 .hero {
   position: relative;
   min-height: 100svh;
-  padding-block: clamp(7.2rem, 13vh, 10.5rem) clamp(3.5rem, 7vh, 5.5rem);
+  padding-block: clamp(6.75rem, 11vh, 9.25rem) clamp(3.5rem, 6vh, 4.75rem);
   display: flex;
   align-items: center;
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
 }
 
-/* --- Atmospheric Luxury Backdrop --- */
+/* --- پس‌زمینه لوکس و سبک --- */
 .backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   background: radial-gradient(
-    ellipse at 75% 24%,
-    #191715 0%,
+    ellipse at 76% 22%,
+    #1a1714 0%,
     #0b0b0e 52%,
     #060608 100%
   );
-}
-
-.noise {
-  position: absolute;
-  inset: 0;
-  opacity: 0.032;
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.7) 1px,
-    transparent 0
-  );
-  background-size: 24px 24px;
-  pointer-events: none;
 }
 
 .grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(245, 245, 243, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 245, 243, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(245, 245, 243, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 245, 243, 0.028) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: radial-gradient(ellipse at 52% 38%, #000 18%, transparent 76%);
+  pointer-events: none;
 }
 
 .amberOrb {
@@ -49,15 +39,15 @@
   inset-inline-start: 2%;
   width: 48vw;
   height: 48vw;
-  max-width: 760px;
-  max-height: 760px;
+  max-width: 680px;
+  max-height: 680px;
   background: radial-gradient(
     circle,
-    rgba(255, 145, 20, 0.16) 0%,
-    rgba(214, 183, 122, 0.05) 45%,
+    rgba(255, 145, 20, 0.14) 0%,
+    rgba(214, 183, 122, 0.04) 45%,
     transparent 70%
   );
-  filter: blur(36px);
+  filter: blur(28px);
   pointer-events: none;
 }
 
@@ -65,15 +55,15 @@
   position: absolute;
   inset-block-start: -15%;
   inset-inline-end: 10%;
-  width: 34vw;
-  height: 70vh;
+  width: 32vw;
+  height: 65vh;
   background: linear-gradient(
     160deg,
-    rgba(214, 183, 122, 0.09),
+    rgba(214, 183, 122, 0.08),
     transparent 65%
   );
   transform: rotate(-18deg);
-  filter: blur(48px);
+  filter: blur(32px);
   pointer-events: none;
 }
 
@@ -83,46 +73,45 @@
   background:
     radial-gradient(ellipse at 50% 115%, rgba(6, 6, 8, 0.96), transparent 58%),
     radial-gradient(ellipse at 50% -15%, rgba(6, 6, 8, 0.65), transparent 50%);
+  pointer-events: none;
 }
 
-/* --- Main Grid Layout --- */
+/* --- چیدمان اصلی --- */
 .inner {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
-  gap: clamp(2.4rem, 5vw, 5rem);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
   width: 100%;
 }
 
 .copy {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.15rem, 2.2vh, 1.55rem);
-  max-width: 37rem;
+  gap: clamp(0.95rem, 1.8vh, 1.35rem);
+  max-width: 38rem;
 }
 
-/* --- Eyebrow Badge --- */
+/* --- بج بالا --- */
 .eyebrowWrapper {
   display: flex;
 }
 
 .eyebrow {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.45rem 1rem 0.45rem 0.85rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.85rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(214, 183, 122, 0.32);
   background: linear-gradient(
     135deg,
     rgba(214, 183, 122, 0.11) 0%,
-    rgba(24, 22, 18, 0.65) 100%
+    rgba(24, 22, 18, 0.72) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 200, 0.16),
-    0 8px 24px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(12px);
+    inset 0 1px 0 rgba(255, 240, 200, 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.32);
   font-size: 0.74rem;
   font-weight: 500;
   color: #edd8a6;
@@ -133,8 +122,8 @@
   height: 6px;
   border-radius: 50%;
   background: #ff9d2e;
-  box-shadow: 0 0 0 3px rgba(255, 157, 46, 0.22);
-  animation: pulseDot 2.4s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(255, 157, 46, 0.65);
+  animation: pulseDot 2.6s ease-in-out infinite;
 }
 
 .eyebrowIcon {
@@ -148,19 +137,19 @@
     opacity: 1;
   }
   50% {
-    transform: scale(1.25);
-    opacity: 0.65;
+    transform: scale(1.2);
+    opacity: 0.7;
   }
 }
 
-/* --- Editorial Display Title --- */
+/* --- تیتر اصلی --- */
 .title {
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+  margin: 0;
+  font-size: clamp(2.1rem, 4vw, 3.65rem);
   font-weight: 850;
   line-height: 1.24;
   letter-spacing: -0.025em;
   color: #f7f7f5;
-  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
 }
 
 .titleLine {
@@ -168,51 +157,39 @@
 }
 
 .accent {
-  position: relative;
   display: inline-block;
   color: transparent;
   background: linear-gradient(
     105deg,
     #fff0cc 0%,
-    #e5c17b 35%,
-    #ff9d3b 72%,
+    #e5c17b 38%,
+    #ff9d3b 75%,
     #ffe3a8 100%
   );
-  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
-  animation: goldShimmer 7s ease-in-out infinite;
-}
-
-@keyframes goldShimmer {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
 }
 
 .description {
-  max-width: 33.5rem;
-  font-size: clamp(0.95rem, 1.1vw, 1.06rem);
-  line-height: 2.08;
+  margin: 0;
+  max-width: 34.5rem;
+  font-size: clamp(0.92rem, 1.04vw, 1.04rem);
+  line-height: 2;
   color: #a9a9ae;
 }
 
 .ownerName {
-  color: #e9e4d8;
+  color: #ece7db;
   font-weight: 600;
 }
 
-/* --- Premium Action Buttons --- */
+/* --- دکمه‌های CTA --- */
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
-  margin-block-start: 0.25rem;
+  gap: 0.8rem;
+  margin-block-start: 0.15rem;
 }
 
 .primaryCta,
@@ -220,17 +197,18 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  padding: 0.92rem 1.65rem;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.86rem 1.5rem;
   border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
+  white-space: nowrap;
   transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    background 0.35s ease;
-  overflow: hidden;
+    transform 0.3s var(--ease-soft),
+    box-shadow 0.3s var(--ease-soft),
+    border-color 0.25s ease,
+    background 0.25s ease;
 }
 
 .primaryCta {
@@ -238,32 +216,14 @@
   color: #160b00;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 14px 36px -6px rgba(255, 138, 0, 0.38);
-}
-
-.primaryCta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 80%
-  );
-  transform: translateX(120%);
-  transition: transform 0.65s ease;
+    0 14px 34px -8px rgba(255, 138, 0, 0.35);
 }
 
 .primaryCta:hover {
-  transform: translateY(-2.5px);
+  transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 22px 48px -6px rgba(255, 138, 0, 0.48);
-}
-
-.primaryCta:hover::after {
-  transform: translateX(-120%);
+    0 20px 44px -8px rgba(255, 138, 0, 0.46);
 }
 
 .ctaIconWrap {
@@ -274,7 +234,7 @@
   height: 24px;
   border-radius: 50%;
   background: rgba(22, 11, 0, 0.14);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .primaryCta:hover .ctaIconWrap {
@@ -285,32 +245,31 @@
   border: 1px solid rgba(245, 245, 243, 0.16);
   color: #f3f3f1;
   background: rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(12px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .secondaryIcon {
   color: var(--color-gold);
-  transition: transform 0.3s ease;
+  transition: transform 0.25s ease;
 }
 
 .secondaryCta:hover {
   border-color: rgba(214, 183, 122, 0.52);
   background: rgba(214, 183, 122, 0.08);
   color: #f7e6be;
-  transform: translateY(-2.5px);
+  transform: translateY(-2px);
 }
 
 .secondaryCta:hover .secondaryIcon {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
-/* --- Trust Pillars --- */
+/* --- نوار اعتماد --- */
 .trustStrip {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-  padding-block-start: 0.25rem;
+  gap: 1.15rem;
+  padding-block-start: 0.15rem;
 }
 
 .trustItem {
@@ -326,13 +285,13 @@
   flex-shrink: 0;
 }
 
-/* --- Contact Meta Bar --- */
+/* --- اطلاعات تماس سریع --- */
 .quickRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
-  padding-block-start: 1.05rem;
+  padding-block-start: 0.9rem;
   border-block-start: 1px solid rgba(245, 245, 243, 0.09);
 }
 
@@ -341,8 +300,8 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8rem;
-  color: rgba(245, 245, 243, 0.68);
-  transition: color 0.25s ease;
+  color: rgba(245, 245, 243, 0.7);
+  transition: color 0.2s ease;
 }
 
 .quickItem:hover {
@@ -372,106 +331,78 @@
   background: rgba(245, 245, 243, 0.14);
 }
 
-/* --- Visual Stage & Architectural Arch Frame --- */
+/* --- پرتره آزاد بدون کادر و بدون کارد --- */
 .visual {
   position: relative;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  padding: 1.25rem 0 2.75rem;
+  align-items: center;
+  padding: 0.5rem 0 4.25rem;
 }
 
-.visualGlow {
+.portraitAura {
   position: absolute;
-  inset-block-end: 4%;
-  inset-inline: 2%;
-  height: 82%;
+  inset-block: 10%;
+  inset-inline: 8%;
   border-radius: 50%;
   background: radial-gradient(
-    circle at 50% 55%,
-    rgba(255, 140, 10, 0.3) 0%,
-    rgba(214, 183, 122, 0.11) 46%,
-    transparent 72%
+    circle at 50% 42%,
+    rgba(214, 183, 122, 0.16) 0%,
+    rgba(255, 140, 10, 0.07) 48%,
+    transparent 74%
   );
-  filter: blur(38px);
+  filter: blur(36px);
   pointer-events: none;
 }
 
-.orbitRing {
-  position: absolute;
-  width: min(94%, 470px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px dashed rgba(214, 183, 122, 0.16);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -48%);
-  pointer-events: none;
-}
-
-.perspectiveStage {
+.portraitStage {
   position: relative;
-  width: min(100%, 425px);
+  width: min(100%, 415px);
   z-index: 2;
 }
 
-.photoFrame {
+.portraitFree {
   position: relative;
   width: 100%;
-  border-radius: 215px 215px 26px 26px;
-  overflow: hidden;
-  padding: 5px;
-  background: linear-gradient(
-    160deg,
-    rgba(243, 211, 146, 0.45) 0%,
-    rgba(214, 183, 122, 0.12) 42%,
-    rgba(255, 145, 20, 0.25) 100%
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
   );
-  box-shadow:
-    0 50px 100px -15px rgba(0, 0, 0, 0.8),
-    0 0 60px -15px rgba(255, 145, 20, 0.18);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
   will-change: transform;
 }
 
-.metallicRim {
+.portraitFree :global(figure) {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.edgeBlend {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  border: 1px solid rgba(255, 238, 198, 0.24);
+  background: linear-gradient(
+    to top,
+    #060608 0%,
+    rgba(6, 6, 8, 0.78) 18%,
+    transparent 38%
+  );
   pointer-events: none;
-  z-index: 4;
 }
 
-.photoFrame :global(figure) {
-  border-radius: 210px 210px 22px 22px;
-  overflow: hidden;
-  background: radial-gradient(circle at 50% 22%, #262118, #0c0c0f 74%);
-}
-
-.spotlightOverlay {
-  position: absolute;
-  inset: 5px;
-  border-radius: 210px 210px 22px 22px;
-  pointer-events: none;
-  z-index: 3;
-  mix-blend-mode: screen;
-}
-
-.frameEdge {
-  position: absolute;
-  inset: 5px;
-  border-radius: 210px 210px 22px 22px;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 -110px 95px -35px rgba(8, 8, 10, 0.96);
-  pointer-events: none;
-  z-index: 3;
-}
-
-.frameCaption {
-  position: absolute;
-  inset-block-end: 1.15rem;
-  inset-inline: 1.35rem;
+.identityLine {
+  position: relative;
+  margin-block-start: -1.4rem;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -481,134 +412,88 @@
   pointer-events: none;
 }
 
-.captionName {
-  font-size: 0.88rem;
+.identityName {
+  font-size: 0.96rem;
   font-weight: 700;
-  color: #f6eedc;
-  letter-spacing: -0.01em;
+  color: #f7f2e6;
 }
 
-.captionRole {
-  font-size: 0.68rem;
-  color: rgba(232, 208, 154, 0.78);
+.identityRole {
+  font-size: 0.7rem;
+  color: rgba(232, 208, 154, 0.8);
 }
 
-/* --- Floating Glassmorphic Widgets --- */
-.badgeCard,
-.waCard {
+/* --- نشان‌های مینیمال پایین --- */
+.repairNote,
+.waNote {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-radius: 16px;
-  background: linear-gradient(
-    145deg,
-    rgba(24, 24, 28, 0.88) 0%,
-    rgba(13, 13, 16, 0.82) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 24px 48px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(18px);
-  z-index: 5;
-  transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease;
-}
-
-.badgeCard {
-  inset-block-start: 16%;
-  inset-inline-start: -5%;
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-.badgeCard:hover {
-  border-color: rgba(214, 183, 122, 0.45);
-}
-
-.badgeIconBox {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    rgba(214, 183, 122, 0.22),
-    rgba(255, 138, 0, 0.12)
-  );
-  border: 1px solid rgba(214, 183, 122, 0.35);
-  color: #f3d28e;
+  gap: 0.55rem;
+  padding-block: 0.35rem;
+  z-index: 5;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease-soft),
+    opacity 0.25s ease;
+}
+
+.repairNote {
+  inset-block-end: 0.55rem;
+  inset-inline-start: 0;
+  border-block-end: 1px solid rgba(214, 183, 122, 0.32);
+}
+
+.waNote {
+  inset-block-end: 0.55rem;
+  inset-inline-end: 0;
+  border-block-end: 1px solid rgba(37, 211, 102, 0.35);
+}
+
+.waNote:hover {
+  transform: translateY(-2px);
+}
+
+.noteGoldIcon {
+  color: var(--color-gold);
   flex-shrink: 0;
 }
 
-.waCard {
-  inset-block-end: 7%;
-  inset-inline-end: -4%;
-  border-color: rgba(37, 211, 102, 0.28);
-  animation: floatSlow 6.5s ease-in-out infinite reverse;
-}
-
-.waCard:hover {
-  transform: translateY(-3px) scale(1.02);
-  border-color: rgba(37, 211, 102, 0.6);
-}
-
-.waIconBox {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(37, 211, 102, 0.16);
-  border: 1px solid rgba(37, 211, 102, 0.38);
+.noteGreenIcon {
   color: #5ee892;
   flex-shrink: 0;
 }
 
-.badgeContent {
+.repairNote div,
+.waNote div {
   display: flex;
   flex-direction: column;
-  gap: 0.14rem;
+  gap: 0.08rem;
 }
 
-.badgeTitle {
-  font-size: 0.78rem;
+.noteTitle {
+  font-size: 0.76rem;
   font-weight: 700;
   color: #f5f5f3;
   white-space: nowrap;
 }
 
-.badgeText {
-  font-size: 0.65rem;
-  color: #9e9ea4;
+.noteSub {
+  font-size: 0.64rem;
+  color: #9f9fa6;
   white-space: nowrap;
 }
 
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-/* --- Scroll Indicator --- */
+/* --- نشانگر اسکرول --- */
 .scrollCue {
   position: absolute;
-  inset-block-end: 1.25rem;
+  inset-block-end: 1.1rem;
   inset-inline-start: 50%;
   transform: translateX(50%);
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   color: rgba(245, 245, 243, 0.38);
 }
 
@@ -627,7 +512,7 @@
   height: 6px;
   border-radius: 2px;
   background: var(--color-gold);
-  animation: wheel 1.9s ease-in-out infinite;
+  animation: wheel 2s ease-in-out infinite;
 }
 
 @keyframes wheel {
@@ -642,82 +527,141 @@
   }
 }
 
-/* --- Responsive Breakpoints --- */
-@media (max-width: 1024px) {
+/* --- تبلت افقی و پنجره‌های میانی: حفظ دو ستون بدون فضای خالی --- */
+@media (max-width: 1120px) and (min-width: 861px) {
+  .hero {
+    min-height: auto;
+    padding-block: 6.5rem 4.25rem;
+  }
+
   .inner {
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 1.75rem;
   }
 
-  .copy {
-    max-width: 100%;
-    align-items: flex-start;
+  .title {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
   }
 
-  .visual {
-    padding-block-end: 2.25rem;
+  .description {
+    font-size: 0.9rem;
+    line-height: 1.9;
   }
 
-  .perspectiveStage {
-    width: min(100%, 380px);
+  .primaryCta,
+  .secondaryCta {
+    padding: 0.78rem 1.2rem;
+    font-size: 0.82rem;
   }
 
-  .photoFrame {
-    border-radius: 185px 185px 22px 22px;
+  .portraitStage {
+    width: min(100%, 330px);
   }
 
-  .photoFrame :global(figure),
-  .spotlightOverlay,
-  .frameEdge {
-    border-radius: 180px 180px 18px 18px;
-  }
-
-  .scrollCue,
-  .orbitRing {
+  .scrollCue {
     display: none;
   }
 }
 
-@media (max-width: 640px) {
+/* --- تبلت عمودی و موبایل بزرگ: چیدمان متقارن و بدون فضای خالی یک‌طرفه --- */
+@media (max-width: 860px) {
   .hero {
-    padding-block-start: 6.5rem;
+    min-height: auto;
+    padding-block: 6.25rem 5rem;
+    align-items: flex-start;
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .copy {
+    max-width: 42rem;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrowWrapper,
+  .actions,
+  .trustStrip,
+  .quickRow {
+    justify-content: center;
   }
 
   .title {
-    font-size: clamp(2.05rem, 9.5vw, 2.85rem);
-    line-height: 1.3;
+    font-size: clamp(2rem, 5.4vw, 2.9rem);
+    line-height: 1.26;
   }
 
   .description {
-    font-size: 0.93rem;
-    line-height: 1.96;
+    max-width: 38rem;
+  }
+
+  .visual {
+    padding-block: 0 4.25rem;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .portraitStage {
+    width: min(100%, 350px);
+  }
+
+  .scrollCue {
+    display: none;
+  }
+}
+
+/* --- موبایل --- */
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 5.75rem 6rem;
+  }
+
+  .title {
+    font-size: clamp(1.88rem, 8.6vw, 2.5rem);
+    line-height: 1.28;
+  }
+
+  .description {
+    font-size: 0.92rem;
+    line-height: 1.95;
   }
 
   .actions {
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
   }
 
   .primaryCta,
   .secondaryCta {
-    flex: 1 1 100%;
-    justify-content: center;
-    padding-block: 0.88rem;
+    width: 100%;
+    min-width: 0;
+    padding-block: 0.86rem;
   }
 
-  .badgeCard {
+  .visual {
+    padding-block-end: 4.5rem;
+  }
+
+  .repairNote,
+  .waNote {
+    inset-block-end: 0.35rem;
+    transform: scale(0.88);
+  }
+
+  .repairNote {
     inset-inline-start: 0;
-    inset-block-start: 6%;
-    transform: scale(0.9);
-    transform-origin: right top;
-    animation: none;
+    transform-origin: right bottom;
   }
 
-  .waCard {
+  .waNote {
     inset-inline-end: 0;
-    inset-block-end: 4%;
-    transform: scale(0.9);
     transform-origin: left bottom;
-    animation: none;
   }
 
   .quickRow {
@@ -730,10 +674,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .accent,
   .liveDot,
-  .badgeCard,
-  .waCard,
   .wheel {
     animation: none;
   }

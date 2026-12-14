@@ -1,10 +1,10 @@
-import Link from 'next/link';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
-import OwnerPhoto from '@/components/common/OwnerPhoto/OwnerPhoto';
-import Reveal from '@/components/common/Reveal/Reveal';
-import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
-import { ownerImages } from '@/utils/assets';
-import styles from './AboutCTA.module.css';
+import Link from "next/link";
+import { ArrowLeft, MessageCircle } from "lucide-react";
+import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
+import Reveal from "@/components/common/Reveal/Reveal";
+import { buildWhatsAppLink, generalInquiryMessage } from "@/utils/whatsapp";
+import { ownerImages } from "@/utils/assets";
+import styles from "./AboutCTA.module.css";
 
 export default function AboutCTA() {
   return (
@@ -13,8 +13,8 @@ export default function AboutCTA() {
         <Reveal className={styles.panel}>
           <div className={styles.photo}>
             <OwnerPhoto
-              src={ownerImages.hero}
-              alt="احمدرضا افسرپور در فروشگاه موبایل افسرپور"
+              src={ownerImages.portrait}
+              alt="احمدرضا افسرپور، صاحب فروشگاه موبایل افسرپور"
               aspect="1 / 1"
               sizes="(max-width: 760px) 60vw, 20vw"
               objectPosition="center 15%"
@@ -25,8 +25,8 @@ export default function AboutCTA() {
             <span className={styles.eyebrow}>VISIT US</span>
             <h2 className={styles.title}>برای انتخاب بهتر، با ما صحبت کنید</h2>
             <p className={styles.text}>
-              خرید گوشی عجله ندارد؛ اول سؤال بپرسید، مقایسه کنید و بعد تصمیم بگیرید. ما در
-              فروشگاه موبایل افسرپور کنار شما هستیم.
+              خرید گوشی عجله ندارد؛ اول سؤال بپرسید، مقایسه کنید و بعد تصمیم
+              بگیرید. ما در فروشگاه موبایل افسرپور کنار شما هستیم.
             </p>
             <div className={styles.actions}>
               <Link href="/contact" className={styles.primary}>

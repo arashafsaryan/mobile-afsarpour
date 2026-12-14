@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import {
   motion,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -26,9 +25,13 @@ import { site } from "@/config/site";
 import { buildWhatsAppLink, generalInquiryMessage } from "@/utils/whatsapp";
 import styles from "./Hero.module.css";
 
-export default function Hero({ portraitSrc = "" }) {
+const EASE_LUXURY = [0.16, 1, 0.3, 1];
+
+export default function Hero({
+  portraitSrc = "/images/owner/hero-portrait.webp",
+}) {
   const sectionRef = useRef(null);
-  const cardRef = useRef(null);
+  const stageRef = useRef(null);
   const prefersReduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -39,65 +42,68 @@ export default function Hero({ portraitSrc = "" }) {
   const imageY = useTransform(
     scrollYProgress,
     [0, 1],
-    ["0%", prefersReduced ? "0%" : "10%"],
+    ["0%", prefersReduced ? "0%" : "5%"],
   );
   const copyY = useTransform(
     scrollYProgress,
     [0, 1],
-    ["0%", prefersReduced ? "0%" : "-5%"],
+    ["0%", prefersReduced ? "0%" : "-3%"],
   );
-  const glowScale = useTransform(
+  const auraScale = useTransform(
     scrollYProgress,
     [0, 1],
-    [1, prefersReduced ? 1 : 1.15],
+    [1, prefersReduced ? 1 : 1.06],
   );
 
-  // Interactive 3D tilt & spotlight tracking for portrait card
-  const mouseX = useMotionValue(0.5);
-  const mouseY = useMotionValue(0.5);
+  const normX = useMotionValue(0);
+  const normY = useMotionValue(0);
 
-  const smoothX = useSpring(mouseX, { stiffness: 140, damping: 24, mass: 0.5 });
-  const smoothY = useSpring(mouseY, { stiffness: 140, damping: 24, mass: 0.5 });
+  const springX = useSpring(normX, { stiffness: 160, damping: 28, mass: 0.35 });
+  const springY = useSpring(normY, { stiffness: 160, damping: 28, mass: 0.35 });
 
-  const rotateX = useTransform(
-    smoothY,
-    [0, 1],
-    prefersReduced ? [0, 0] : [5, -5],
+  const shiftX = useTransform(
+    springX,
+    [-1, 1],
+    prefersReduced ? [0, 0] : [-7, 7],
   );
-  const rotateY = useTransform(
-    smoothX,
-    [0, 1],
-    prefersReduced ? [0, 0] : [-6, 6],
+  const tiltY = useTransform(
+    springX,
+    [-1, 1],
+    prefersReduced ? [0, 0] : [-2, 2],
   );
-  const sheenX = useTransform(smoothX, [0, 1], ["0%", "100%"]);
-  const sheenY = useTransform(smoothY, [0, 1], ["0%", "100%"]);
+  const tiltX = useTransform(
+    springY,
+    [-1, 1],
+    prefersReduced ? [0, 0] : [1.8, -1.8],
+  );
 
-  const spotlightBg = useMotionTemplate`radial-gradient(420px circle at ${sheenX} ${sheenY}, rgba(255, 214, 140, 0.16), transparent 70%)`;
+  const handlePointerMove = useCallback(
+    (e) => {
+      if (prefersReduced || !stageRef.current) return;
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      const rect = stageRef.current.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      normX.set(Math.max(-1, Math.min(1, x)));
+      normY.set(Math.max(-1, Math.min(1, y)));
+    },
+    [normX, normY, prefersReduced],
+  );
 
-  const handlePointerMove = (e) => {
-    if (prefersReduced || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    mouseX.set(Math.max(0, Math.min(1, x)));
-    mouseY.set(Math.max(0, Math.min(1, y)));
-  };
+  const handlePointerLeave = useCallback(() => {
+    normX.set(0);
+    normY.set(0);
+  }, [normX, normY]);
 
-  const handlePointerLeave = () => {
-    mouseX.set(0.5);
-    mouseY.set(0.5);
-  };
-
-  const reveal = {
-    hidden: { opacity: 0, y: 26, filter: "blur(6px)" },
+  const lineVariants = {
+    hidden: { opacity: 0, y: prefersReduced ? 0 : 16 },
     visible: (i) => ({
       opacity: 1,
       y: 0,
-      filter: "blur(0px)",
       transition: {
-        duration: 0.95,
-        delay: 0.1 * i,
-        ease: [0.16, 1, 0.3, 1],
+        duration: 0.6,
+        delay: 0.05 * i,
+        ease: EASE_LUXURY,
       },
     }),
   };
@@ -108,9 +114,7 @@ export default function Hero({ portraitSrc = "" }) {
       ref={sectionRef}
       aria-label="معرفی موبایل افسرپور"
     >
-      {/* Ambient Cinematic Backdrop */}
       <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.noise} />
         <div className={styles.grid} />
         <div className={styles.amberOrb} />
         <div className={styles.goldBeam} />
@@ -118,12 +122,11 @@ export default function Hero({ portraitSrc = "" }) {
       </div>
 
       <div className={`container ${styles.inner}`}>
-        {/* Right Column: Editorial Copy & CTAs */}
         <motion.div className={styles.copy} style={{ y: copyY }}>
           <motion.div
             className={styles.eyebrowWrapper}
             custom={0}
-            variants={reveal}
+            variants={lineVariants}
             initial="hidden"
             animate="visible"
           >
@@ -142,7 +145,7 @@ export default function Hero({ portraitSrc = "" }) {
             <motion.span
               className={styles.titleLine}
               custom={1}
-              variants={reveal}
+              variants={lineVariants}
               initial="hidden"
               animate="visible"
             >
@@ -151,7 +154,7 @@ export default function Hero({ portraitSrc = "" }) {
             <motion.span
               className={styles.titleLine}
               custom={2}
-              variants={reveal}
+              variants={lineVariants}
               initial="hidden"
               animate="visible"
             >
@@ -160,7 +163,7 @@ export default function Hero({ portraitSrc = "" }) {
             <motion.span
               className={styles.titleLine}
               custom={3}
-              variants={reveal}
+              variants={lineVariants}
               initial="hidden"
               animate="visible"
             >
@@ -171,7 +174,7 @@ export default function Hero({ portraitSrc = "" }) {
           <motion.p
             className={styles.description}
             custom={4}
-            variants={reveal}
+            variants={lineVariants}
             initial="hidden"
             animate="visible"
           >
@@ -184,7 +187,7 @@ export default function Hero({ portraitSrc = "" }) {
           <motion.div
             className={styles.actions}
             custom={5}
-            variants={reveal}
+            variants={lineVariants}
             initial="hidden"
             animate="visible"
           >
@@ -205,11 +208,10 @@ export default function Hero({ portraitSrc = "" }) {
             </Link>
           </motion.div>
 
-          {/* Trust Pillars */}
           <motion.div
             className={styles.trustStrip}
             custom={6}
-            variants={reveal}
+            variants={lineVariants}
             initial="hidden"
             animate="visible"
           >
@@ -223,11 +225,10 @@ export default function Hero({ portraitSrc = "" }) {
             </div>
           </motion.div>
 
-          {/* Quick Contact Footer */}
           <motion.div
             className={styles.quickRow}
             custom={7}
-            variants={reveal}
+            variants={lineVariants}
             initial="hidden"
             animate="visible"
           >
@@ -251,116 +252,101 @@ export default function Hero({ portraitSrc = "" }) {
           </motion.div>
         </motion.div>
 
-        {/* Left Column: 3D Interactive Architectural Portrait */}
+        {/* پرتره آزاد و بدون کادر */}
         <div className={styles.visual}>
           <motion.div
-            className={styles.visualGlow}
-            style={{ scale: glowScale }}
+            className={styles.portraitAura}
+            style={{ scale: auraScale }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.5, delay: 0.15 }}
+            transition={{ duration: 0.85, delay: 0.1 }}
             aria-hidden="true"
           />
 
-          <div className={styles.orbitRing} aria-hidden="true" />
-
           <motion.div
-            ref={cardRef}
-            className={styles.perspectiveStage}
+            ref={stageRef}
+            className={styles.portraitStage}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
-            initial={{ opacity: 0, scale: 1.05, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.15, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: prefersReduced ? 0 : 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.14, ease: EASE_LUXURY }}
             style={{ y: imageY }}
           >
             <motion.div
-              className={styles.photoFrame}
+              className={styles.portraitFree}
               style={{
-                rotateX,
-                rotateY,
-                transformPerspective: 1100,
+                x: shiftX,
+                rotateX: tiltX,
+                rotateY: tiltY,
+                transformPerspective: 1000,
               }}
             >
-              <div className={styles.metallicRim} aria-hidden="true" />
-
               <OwnerPhoto
                 src={portraitSrc}
                 alt="احمدرضا افسرپور، مدیر فروشگاه موبایل افسرپور در دهدشت"
                 priority
                 aspect="4 / 5"
-                sizes="(max-width: 900px) 92vw, 44vw"
-                objectPosition="center 18%"
+                sizes="(max-width: 1080px) 84vw, 42vw"
+                objectPosition="center 14%"
               />
-
-              <motion.div
-                className={styles.spotlightOverlay}
-                style={{ background: spotlightBg }}
-                aria-hidden="true"
-              />
-              <div className={styles.frameEdge} aria-hidden="true" />
-
-              <div className={styles.frameCaption}>
-                <span className={styles.captionName}>احمدرضا افسرپور</span>
-                <span className={styles.captionRole}>
-                  مدیریت و کارشناس ارشد فنی
-                </span>
-              </div>
+              <div className={styles.edgeBlend} aria-hidden="true" />
             </motion.div>
+
+            <div className={styles.identityLine}>
+              <span className={styles.identityName}>احمدرضا افسرپور</span>
+              <span className={styles.identityRole}>
+                مدیریت و کارشناس ارشد فنی
+              </span>
+            </div>
           </motion.div>
 
-          {/* Floating Glass Card 1: Lab Repairs */}
           <motion.div
-            className={styles.badgeCard}
-            initial={{ opacity: 0, x: 20, y: 12 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className={styles.repairNote}
+            initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: EASE_LUXURY }}
           >
-            <div className={styles.cardGlow} aria-hidden="true" />
-            <span className={styles.badgeIconBox}>
-              <Microscope size={18} strokeWidth={1.8} />
-            </span>
-            <div className={styles.badgeContent}>
-              <span className={styles.badgeTitle}>تعمیرات تخصصی موبایل</span>
-              <span className={styles.badgeText}>
+            <Microscope
+              size={16}
+              strokeWidth={1.8}
+              className={styles.noteGoldIcon}
+            />
+            <div>
+              <span className={styles.noteTitle}>تعمیرات تخصصی موبایل</span>
+              <span className={styles.noteSub}>
                 عیب‌یابی میکروسکوپی و قطعات اصلی
               </span>
             </div>
           </motion.div>
 
-          {/* Floating Glass Card 2: Direct WhatsApp */}
           <motion.a
             href={buildWhatsAppLink(generalInquiryMessage())}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.waCard}
-            initial={{ opacity: 0, x: -20, y: 12 }}
-            animate={{ opacity: 1, x: 0, y: 0 }}
-            transition={{
-              duration: 0.85,
-              delay: 0.85,
-              ease: [0.16, 1, 0.3, 1],
-            }}
+            className={styles.waNote}
+            initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.38, ease: EASE_LUXURY }}
           >
-            <span className={styles.waIconBox}>
-              <MessageCircle size={18} strokeWidth={1.9} />
-            </span>
-            <div className={styles.badgeContent}>
-              <span className={styles.badgeTitle}>مشاوره مستقیم خرید</span>
-              <span className={styles.badgeText}>
-                گفتگو در واتس‌اپ با مدیریت
-              </span>
+            <MessageCircle
+              size={16}
+              strokeWidth={1.9}
+              className={styles.noteGreenIcon}
+            />
+            <div>
+              <span className={styles.noteTitle}>مشاوره مستقیم خرید</span>
+              <span className={styles.noteSub}>گفتگو در واتس‌اپ با مدیریت</span>
             </div>
           </motion.a>
         </div>
       </div>
 
-      {/* Minimal Scroll Indicator */}
       <motion.div
         className={styles.scrollCue}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
+        transition={{ delay: 0.65, duration: 0.55 }}
         aria-hidden="true"
       >
         <span className={styles.mouse}>
