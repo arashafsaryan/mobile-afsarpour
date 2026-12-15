@@ -58,12 +58,12 @@ export default function Header() {
                   data-active={active}
                   aria-current={active ? "page" : undefined}
                 >
-                  {item.title}
+                  <span className={styles.linkText}>{item.title}</span>
                   {active ? (
                     <motion.span
                       layoutId="nav-indicator"
                       className={styles.indicator}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
                     />
                   ) : null}
                 </Link>
@@ -78,7 +78,11 @@ export default function Header() {
               onClick={() => setSearchOpen(true)}
               aria-label="جستجو در سایت"
             >
-              <Search size={16} strokeWidth={1.8} />
+              <Search
+                size={15}
+                strokeWidth={1.9}
+                className={styles.searchIcon}
+              />
               <span className={styles.searchLabel}>جستجو</span>
               <kbd className={styles.kbd}>Ctrl K</kbd>
             </button>
@@ -88,7 +92,7 @@ export default function Header() {
               className={styles.phoneButton}
               aria-label={`تماس با ${site.phoneDisplay}`}
             >
-              <Phone size={15} strokeWidth={1.8} />
+              <Phone size={15} strokeWidth={2} />
               <span className={styles.phoneLabel}>{site.phoneDisplay}</span>
             </a>
           </div>

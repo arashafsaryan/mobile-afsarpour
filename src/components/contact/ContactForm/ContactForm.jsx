@@ -1,169 +1,275 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { AlertCircle, CheckCircle2, Send } from 'lucide-react';
-import { buildWhatsAppLink } from '@/utils/whatsapp';
-import { toPersianDigits } from '@/utils/format';
-import styles from './ContactForm.module.css';
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  AlertCircle,
+  CheckCircle2,
+  ExternalLink,
+  Headphones,
+  MessageSquarePlus,
+  Phone,
+  Send,
+  ShoppingBag,
+  Sparkles,
+  User,
+  Wrench,
+} from "lucide-react";
+import { buildWhatsAppLink } from "@/utils/whatsapp";
+import { toPersianDigits } from "@/utils/format";
+import styles from "./ContactForm.module.css";
 
-const initialValues = { name: '', phone: '', subject: 'خرید و مشاوره', message: '' };
+const initialValues = {
+  name: "",
+  phone: "",
+  subject: "خرید و مشاوره",
+  message: "",
+};
 
-const subjects = ['خرید و مشاوره', 'تعمیرات دستگاه', 'لوازم جانبی', 'سایر موارد'];
+const subjects = [
+  { label: "خرید و مشاوره", icon: ShoppingBag },
+  { label: "تعمیرات دستگاه", icon: Wrench },
+  { label: "لوازم جانبی", icon: Headphones },
+  { label: "سایر موارد", icon: Sparkles },
+];
 
 const toEnglishDigits = (value) =>
-  value.replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)));
+  value.replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
 
 export default function ContactForm() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [preparedUrl, setPreparedUrl] = useState("");
+
+  const nameInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
+  const messageInputRef = useRef(null);
 
   const update = (field) => (event) => {
     setValues((current) => ({ ...current, [field]: event.target.value }));
-    setErrors((current) => ({ ...current, [field]: '' }));
+    setErrors((current) => ({ ...current, [field]: "" }));
     setSubmitted(false);
   };
 
   const validate = () => {
     const nextErrors = {};
     if (values.name.trim().length < 3) {
-      nextErrors.name = 'نام خود را کامل بنویسید (حداقل ۳ حرف).';
+      nextErrors.name = "نام خود را کامل بنویسید (حداقل ۳ حرف).";
     }
     const phone = toEnglishDigits(values.phone.trim());
     if (!/^09\d{9}$/.test(phone)) {
-      nextErrors.phone = 'شماره موبایل را به شکل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.';
+      nextErrors.phone = "شماره موبایل را به شکل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.";
     }
     if (values.message.trim().length < 10) {
-      nextErrors.message = 'متن پیام باید حداقل ۱۰ حرف باشد.';
+      nextErrors.message = "متن پیام باید حداقل ۱۰ حرف باشد.";
     }
     return nextErrors;
+  };
+
+  const focusFirstError = (nextErrors) => {
+    if (nextErrors.name && nameInputRef.current) {
+      nameInputRef.current.focus();
+      return;
+    }
+    if (nextErrors.phone && phoneInputRef.current) {
+      phoneInputRef.current.focus();
+      return;
+    }
+    if (nextErrors.message && messageInputRef.current) {
+      messageInputRef.current.focus();
+    }
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
+
     if (Object.keys(nextErrors).length > 0) {
       setSubmitted(false);
+      focusFirstError(nextErrors);
       return;
     }
 
-    const message = `سلام، از سایت موبایل افسرپور پیام می‌دهم.\nنام: ${values.name}\nشماره تماس: ${toEnglishDigits(
-      values.phone
-    )}\nموضوع: ${values.subject}\nمتن پیام: ${values.message}`;
+    const message = `سلام، از سایت موبایل افسرپور پیام می‌دهم.\nنام: ${values.name.trim()}\nشماره تماس: ${toEnglishDigits(
+      values.phone.trim(),
+    )}\nموضوع: ${values.subject}\nمتن پیام: ${values.message.trim()}`;
 
-    window.open(buildWhatsAppLink(message), '_blank', 'noopener,noreferrer');
+    const url = buildWhatsAppLink(message);
+    setPreparedUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
     setSubmitted(true);
   };
 
   const errorCount = Object.keys(errors).filter((key) => errors[key]).length;
+  const charCount = values.message.trim().length;
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <div className={styles.topAccent} aria-hidden="true" />
+      <div className={styles.ambientGlow} aria-hidden="true" />
+
       <div className={styles.header}>
+        <span className={styles.badge}>
+          <MessageSquarePlus size={13} strokeWidth={2} />
+          <span>ارتباط مستقیم با مدیریت</span>
+        </span>
         <h2 className={styles.title}>ارسال پیام به فروشگاه</h2>
         <p className={styles.subtitle}>
-          فرم را پر کنید؛ پیام شما در واتس‌اپ آماده می‌شود تا با یک کلیک ارسال کنید.
+          جزئیات درخواست خود را وارد کنید تا پیام منظم شما در واتس‌اپ آماده شود
+          و با یک کلیک ارسال گردد.
         </p>
       </div>
 
       <div className={styles.row}>
         <label className={styles.field}>
-          <span className={styles.label}>نام و نام خانوادگی</span>
-          <input
-            type="text"
-            value={values.name}
-            onChange={update('name')}
-            className={styles.input}
-            data-error={Boolean(errors.name)}
-            placeholder="مثال: علی رضایی"
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? 'error-name' : undefined}
-          />
+          <span className={styles.labelRow}>
+            <span className={styles.label}>نام و نام خانوادگی</span>
+            <User
+              size={13}
+              strokeWidth={1.8}
+              className={styles.labelIcon}
+              aria-hidden="true"
+            />
+          </span>
+          <div className={styles.inputShell} data-error={Boolean(errors.name)}>
+            <input
+              ref={nameInputRef}
+              type="text"
+              value={values.name}
+              onChange={update("name")}
+              className={styles.input}
+              placeholder="مثال: علی رضایی"
+              autoComplete="name"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "error-name" : undefined}
+            />
+          </div>
           {errors.name ? (
             <span className={styles.error} id="error-name">
-              <AlertCircle size={12} strokeWidth={2} />
-              {errors.name}
+              <AlertCircle size={13} strokeWidth={2} />
+              <span>{errors.name}</span>
             </span>
           ) : null}
         </label>
 
         <label className={styles.field}>
-          <span className={styles.label}>شماره موبایل</span>
-          <input
-            type="tel"
-            value={values.phone}
-            onChange={update('phone')}
-            className={styles.input}
-            data-error={Boolean(errors.phone)}
-            placeholder="۰۹۱۲۳۴۵۶۷۸۹"
-            dir="ltr"
-            inputMode="tel"
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? 'error-phone' : undefined}
-          />
+          <span className={styles.labelRow}>
+            <span className={styles.label}>شماره موبایل</span>
+            <Phone
+              size={13}
+              strokeWidth={1.8}
+              className={styles.labelIcon}
+              aria-hidden="true"
+            />
+          </span>
+          <div className={styles.inputShell} data-error={Boolean(errors.phone)}>
+            <input
+              ref={phoneInputRef}
+              type="tel"
+              value={values.phone}
+              onChange={update("phone")}
+              className={`${styles.input} ${styles.ltrInput}`}
+              placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+              dir="ltr"
+              inputMode="tel"
+              autoComplete="tel"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "error-phone" : undefined}
+            />
+          </div>
           {errors.phone ? (
             <span className={styles.error} id="error-phone">
-              <AlertCircle size={12} strokeWidth={2} />
-              {errors.phone}
+              <AlertCircle size={13} strokeWidth={2} />
+              <span>{errors.phone}</span>
             </span>
           ) : null}
         </label>
       </div>
 
-      <label className={styles.field}>
-        <span className={styles.label}>موضوع پیام</span>
-        <div className={styles.subjectChips}>
-          {subjects.map((subject) => (
-            <button
-              key={subject}
-              type="button"
-              className={styles.chip}
-              data-active={values.subject === subject}
-              onClick={() => setValues((current) => ({ ...current, subject }))}
-            >
-              {subject}
-            </button>
-          ))}
+      <div
+        className={styles.field}
+        role="group"
+        aria-labelledby="subject-group-label"
+      >
+        <div className={styles.labelRow}>
+          <span id="subject-group-label" className={styles.label}>
+            موضوع پیام
+          </span>
         </div>
-      </label>
+        <div className={styles.subjectChips}>
+          {subjects.map(({ label, icon: Icon }) => {
+            const active = values.subject === label;
+            return (
+              <button
+                key={label}
+                type="button"
+                className={styles.chip}
+                data-active={active}
+                aria-pressed={active}
+                onClick={() => {
+                  setValues((current) => ({ ...current, subject: label }));
+                  setSubmitted(false);
+                }}
+              >
+                <Icon
+                  size={14}
+                  strokeWidth={1.9}
+                  className={styles.chipIcon}
+                  aria-hidden="true"
+                />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <label className={styles.field}>
-        <span className={styles.label}>متن پیام</span>
-        <textarea
-          value={values.message}
-          onChange={update('message')}
-          className={`${styles.input} ${styles.textarea}`}
-          data-error={Boolean(errors.message)}
-          placeholder="توضیح دهید چه محصولی لازم دارید یا دستگاه چه مشکلی دارد."
-          rows={5}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? 'error-message' : undefined}
-        />
+        <span className={styles.labelRow}>
+          <span className={styles.label}>متن پیام</span>
+          <span className={styles.counter} data-ready={charCount >= 10}>
+            {toPersianDigits(charCount)} حرف
+          </span>
+        </span>
+        <div className={styles.inputShell} data-error={Boolean(errors.message)}>
+          <textarea
+            ref={messageInputRef}
+            value={values.message}
+            onChange={update("message")}
+            className={`${styles.input} ${styles.textarea}`}
+            placeholder="مدل گوشی موردنظر، قطعه یا لوازم جانبی یا مشکل دستگاه را با جزئیات بنویسید..."
+            rows={5}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "error-message" : undefined}
+          />
+        </div>
         {errors.message ? (
           <span className={styles.error} id="error-message">
-            <AlertCircle size={12} strokeWidth={2} />
-            {errors.message}
+            <AlertCircle size={13} strokeWidth={2} />
+            <span>{errors.message}</span>
           </span>
         ) : null}
       </label>
 
       {errorCount > 0 ? (
-        <p className={styles.summaryError}>
-          <AlertCircle size={14} strokeWidth={2} />
-          {toPersianDigits(errorCount)} مورد نیاز به اصلاح دارد.
+        <p className={styles.summaryError} role="alert">
+          <AlertCircle size={15} strokeWidth={2} />
+          <span>{toPersianDigits(errorCount)} مورد نیاز به اصلاح دارد.</span>
         </p>
       ) : null}
 
       <div className={styles.footer}>
         <button type="submit" className={styles.submit}>
-          <Send size={16} strokeWidth={1.9} />
-          آماده‌سازی پیام در واتس‌اپ
+          <Send size={16} strokeWidth={2} className={styles.submitIcon} />
+          <span>آماده‌سازی پیام در واتس‌اپ</span>
         </button>
-        <span className={styles.hint}>
-          این فرم اطلاعات را ذخیره نمی‌کند؛ پیام در واتس‌اپ ارسال می‌شود.
-        </span>
+
+        <p className={styles.hint}>
+          اطلاعات شما در سایت ذخیره نمی‌شود و متن پیام مستقیماً در واتس‌اپ برای
+          شما ساخته می‌شود.
+        </p>
       </div>
 
       {submitted ? (
@@ -171,10 +277,30 @@ export default function ContactForm() {
           className={styles.success}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           role="status"
         >
-          <CheckCircle2 size={16} strokeWidth={2} />
-          پیام شما آماده شد. اگر پنجره واتس‌اپ باز نشد، روی دکمه بالا دوباره بزنید.
+          <div className={styles.successMain}>
+            <CheckCircle2
+              size={17}
+              strokeWidth={2}
+              className={styles.successIcon}
+            />
+            <span>
+              پیام شما آماده شد. اگر پنجره واتس‌اپ باز نشد، روی لینک زیر بزنید.
+            </span>
+          </div>
+          {preparedUrl ? (
+            <a
+              href={preparedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.reopenLink}
+            >
+              <span>باز کردن واتس‌اپ</span>
+              <ExternalLink size={13} strokeWidth={2} />
+            </a>
+          ) : null}
         </motion.div>
       ) : null}
     </form>

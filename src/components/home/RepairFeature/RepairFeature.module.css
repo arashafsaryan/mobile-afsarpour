@@ -1,194 +1,399 @@
 .section {
   position: relative;
-  padding-block: clamp(4rem, 8vw, 7rem);
-  border-block-start: 1px solid var(--color-line);
+  padding-block: clamp(4rem, 7.5vw, 6.5rem);
+  border-block-start: 1px solid rgba(214, 183, 122, 0.14);
   background:
-    radial-gradient(circle at 12% 30%, rgba(255, 138, 0, 0.07), transparent 48%),
-    linear-gradient(180deg, #0d0d0f, #0b0b0d);
-  overflow: hidden;
+    radial-gradient(
+      circle at 14% 28%,
+      rgba(255, 145, 20, 0.08),
+      transparent 50%
+    ),
+    linear-gradient(180deg, #0c0c0f 0%, #09090c 100%);
+  overflow: clip;
+  isolation: isolate;
 }
 
 .inner {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2.2rem, 5vw, 4.5rem);
+  width: 100%;
 }
 
-.media {
+/* --- تصویر آزاد و بدون کارد --- */
+.mediaColumn {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid rgba(214, 183, 122, 0.2);
-  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 410px;
+  justify-self: center;
 }
 
-.media :global(figure) {
+.mediaAura {
+  position: absolute;
+  inset-block: 12%;
+  inset-inline: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 147, 30, 0.16),
+    transparent 72%
+  );
+  filter: blur(34px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portraitFree {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+}
+
+.portraitFree :global(figure) {
   border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
 }
 
-.mediaOverlay {
+.edgeBlend {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(6, 6, 8, 0.92), rgba(6, 6, 8, 0.05) 55%);
+  background:
+    linear-gradient(
+      to top,
+      #09090c 0%,
+      rgba(9, 9, 12, 0.78) 18%,
+      transparent 38%
+    ),
+    linear-gradient(
+      to right,
+      rgba(9, 9, 12, 0.34) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(9, 9, 12, 0.34) 100%
+    );
   pointer-events: none;
 }
 
+.identityLine {
+  position: relative;
+  margin-block-start: -1.35rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  padding-block-start: 0.45rem;
+  padding-inline: 1.5rem;
+  border-block-start: 1px solid rgba(214, 183, 122, 0.24);
+}
+
 .mediaTag {
-  position: absolute;
-  inset-block-end: 1.1rem;
-  inset-inline-start: 1.1rem;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.8rem;
-  border-radius: var(--radius-pill);
-  background: rgba(12, 12, 14, 0.75);
-  border: 1px solid rgba(245, 245, 243, 0.14);
-  backdrop-filter: blur(10px);
-  font-size: 0.68rem;
-  color: rgba(245, 245, 243, 0.85);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-white, #f7f7f5);
+}
+
+.tagIcon {
+  color: var(--color-gold, #d6b77a);
+  flex-shrink: 0;
 }
 
 .mediaIndex {
-  position: absolute;
-  inset-block-start: 1rem;
-  inset-inline-end: 1.1rem;
   font-size: 0.58rem;
-  letter-spacing: 0.2em;
-  color: rgba(245, 245, 243, 0.55);
+  letter-spacing: 0.22em;
+  color: rgba(214, 183, 122, 0.76);
   direction: ltr;
 }
 
+/* --- محتوای سمت راست --- */
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-5, 1.35rem);
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
 }
 
 .eyebrow {
   display: inline-block;
+  align-self: flex-start;
   font-size: 0.66rem;
   letter-spacing: 0.3em;
-  color: var(--color-gold);
-  margin-block-end: var(--space-3);
+  color: var(--color-gold, #d6b77a);
+  margin-block-end: 0.65rem;
   direction: ltr;
 }
 
 .title {
-  font-size: clamp(1.7rem, 3.3vw, 2.65rem);
-  line-height: 1.4;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.3vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--color-white, #f7f7f5);
 }
 
 .accent {
-  color: var(--color-amber);
+  color: var(--color-amber, #ff931e);
 }
 
 .description {
-  font-size: 0.93rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.94rem;
   line-height: 2.05;
-  color: var(--color-muted);
-  max-width: 34rem;
-  margin-block-start: var(--space-3);
+  color: var(--color-muted, #a4a4ac);
+  max-width: 35rem;
 }
 
+/* --- لیست خدمات --- */
 .serviceList {
   display: flex;
   flex-direction: column;
-  border-block-start: 1px solid var(--color-line);
+  border-block-start: 1px solid rgba(245, 245, 243, 0.09);
 }
 
 .serviceList > div {
-  border-block-end: 1px solid var(--color-line);
+  border-block-end: 1px solid rgba(245, 245, 243, 0.09);
 }
 
 .serviceRow {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.9rem 0.4rem;
-  transition: background var(--dur-fast) ease;
+  gap: 0.9rem;
+  padding: 0.95rem 0.5rem;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+  transition:
+    background-color 0.22s ease,
+    padding-inline 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.serviceRow:hover {
-  background: rgba(245, 245, 243, 0.025);
+.serviceRow:hover,
+.serviceRow:focus-visible {
+  background: rgba(214, 183, 122, 0.045);
+  padding-inline: 0.85rem;
+  outline: none;
 }
 
 .serviceIcon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   border: 1px solid rgba(214, 183, 122, 0.25);
-  background: rgba(214, 183, 122, 0.06);
-  color: var(--color-gold);
+  background: rgba(214, 183, 122, 0.07);
+  color: var(--color-gold, #d6b77a);
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.serviceRow:hover .serviceIcon,
+.serviceRow:focus-visible .serviceIcon {
+  border-color: rgba(255, 165, 45, 0.5);
+  background: rgba(255, 147, 30, 0.14);
+  color: #ffb866;
 }
 
 .serviceText {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.14rem;
   flex: 1;
+  min-width: 0;
 }
 
 .serviceTitle {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-white);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-white, #f7f7f5);
 }
 
 .serviceSummary {
-  font-size: 0.72rem;
-  color: var(--color-muted);
-  line-height: 1.7;
+  font-size: 0.74rem;
+  color: var(--color-muted, #a4a4ac);
+  line-height: 1.75;
 }
 
-.serviceArrow {
-  color: rgba(245, 245, 243, 0.3);
+.arrowWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(245, 245, 243, 0.35);
   flex-shrink: 0;
-  transition: all var(--dur-mid) ease;
+  transition:
+    color 0.22s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.serviceRow:hover .serviceArrow {
-  color: var(--color-amber);
-  transform: translateX(-3px);
+.serviceRow:hover .arrowWrap,
+.serviceRow:focus-visible .arrowWrap {
+  color: var(--color-amber, #ff931e);
+  transform: translateX(-4px);
+}
+
+/* --- دکمه اقدام --- */
+.ctaWrap {
+  display: flex;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  align-self: flex-start;
-  padding: 0.8rem 1.4rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 138, 0, 0.4);
-  background: rgba(255, 138, 0, 0.08);
-  color: #ffb264;
-  font-size: 0.8rem;
-  font-weight: 600;
-  transition: all var(--dur-mid) var(--ease-soft);
+  gap: 0.55rem;
+  padding: 0.84rem 1.45rem;
+  border-radius: var(--radius-pill, 999px);
+  border: 1px solid rgba(255, 147, 30, 0.42);
+  background: rgba(255, 147, 30, 0.09);
+  color: #ffb866;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
 }
 
-.cta:hover {
-  background: rgba(255, 138, 0, 0.14);
-  gap: 0.75rem;
+.cta:hover,
+.cta:focus-visible {
+  transform: translateY(-2px);
+  background: rgba(255, 147, 30, 0.16);
+  border-color: rgba(255, 178, 84, 0.65);
+  color: #ffd096;
+  outline: none;
 }
 
-@media (max-width: 980px) {
+.ctaArrow {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  transform: translateX(-3px);
+}
+
+/* --- تبلت افقی و نمایشگرهای میانی: حفظ دو ستون بدون فضای خالی --- */
+@media (max-width: 1120px) and (min-width: 861px) {
+  .inner {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 1.85rem;
+  }
+
+  .mediaColumn {
+    max-width: 340px;
+  }
+
+  .title {
+    font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  }
+
+  .description {
+    font-size: 0.88rem;
+    line-height: 1.95;
+  }
+}
+
+/* --- تبلت عمودی و موبایل بزرگ: چیدمان متقارن و بدون فضای خالی یک‌طرفه --- */
+@media (max-width: 860px) {
   .inner {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 2.35rem;
   }
 
-  .media {
-    max-width: 30rem;
+  .mediaColumn {
+    max-width: 350px;
+    margin-inline: auto;
+  }
+
+  .content {
+    max-width: 42rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .intro {
+    align-items: center;
+    text-align: center;
+  }
+
+  .eyebrow {
+    align-self: center;
+  }
+
+  .description {
+    max-width: 38rem;
+  }
+
+  .ctaWrap {
+    justify-content: center;
   }
 }
 
+/* --- موبایل --- */
 @media (max-width: 520px) {
+  .serviceRow {
+    gap: 0.7rem;
+    padding: 0.82rem 0.25rem;
+  }
+
   .serviceSummary {
-    display: none;
+    font-size: 0.68rem;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceRow,
+  .serviceIcon,
+  .arrowWrap,
+  .cta,
+  .ctaArrow {
+    transition: none;
+  }
+
+  .serviceRow:hover,
+  .serviceRow:hover .arrowWrap,
+  .cta:hover,
+  .cta:hover .ctaArrow {
+    transform: none;
+    padding-inline: 0.5rem;
   }
 }
