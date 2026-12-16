@@ -1,0 +1,119 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.05rem 1.1rem 1rem;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow-sm);
+  overflow: hidden;
+  transition:
+    transform var(--adm-dur-fast) ease,
+    box-shadow var(--adm-dur-fast) ease,
+    border-color var(--adm-dur-fast) ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 1.1rem;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: var(--tone-color, var(--adm-border-strong));
+  opacity: 0.85;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--adm-border-strong);
+  box-shadow: var(--adm-shadow-md);
+}
+
+.card[data-tone='neutral'] {
+  --tone-color: #475467;
+  --tone-bg: #f2f4f7;
+  --tone-border: #e4e7ec;
+  --tone-ink: #344054;
+}
+
+.card[data-tone='success'] {
+  --tone-color: #12b76a;
+  --tone-bg: var(--adm-success-soft);
+  --tone-border: var(--adm-success-border);
+  --tone-ink: var(--adm-success);
+}
+
+.card[data-tone='danger'] {
+  --tone-color: #f04438;
+  --tone-bg: var(--adm-danger-soft);
+  --tone-border: var(--adm-danger-border);
+  --tone-ink: var(--adm-danger);
+}
+
+.card[data-tone='accent'] {
+  --tone-color: #f59e0b;
+  --tone-bg: var(--adm-accent-soft);
+  --tone-border: var(--adm-accent-border);
+  --tone-ink: var(--adm-accent-strong);
+}
+
+.card[data-tone='info'] {
+  --tone-color: #2e90fa;
+  --tone-bg: var(--adm-info-soft);
+  --tone-border: var(--adm-info-border);
+  --tone-ink: var(--adm-info);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.iconWrap {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--tone-bg, #f2f4f7);
+  border: 1px solid var(--tone-border, var(--adm-border));
+  color: var(--tone-ink, var(--adm-text));
+}
+
+.label {
+  font-size: var(--adm-fs-xs);
+  font-weight: 600;
+  color: var(--adm-muted);
+  line-height: 1.6;
+}
+
+.value {
+  margin: 0;
+  font-size: var(--adm-fs-kpi);
+  font-weight: 800;
+  color: var(--adm-ink);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.69rem;
+  line-height: 1.8;
+  color: var(--adm-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

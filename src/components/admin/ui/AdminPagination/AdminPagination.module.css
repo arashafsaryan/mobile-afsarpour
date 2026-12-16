@@ -1,0 +1,106 @@
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--adm-space-3);
+  padding: var(--adm-space-4) var(--adm-space-5);
+  border-block-start: 1px solid var(--adm-border);
+}
+
+.summary {
+  font-size: var(--adm-fs-xs);
+  color: var(--adm-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: var(--adm-fs-xs);
+  font-weight: 500;
+  color: var(--adm-text);
+  transition:
+    background-color var(--adm-dur-fast) ease,
+    border-color var(--adm-dur-fast) ease;
+}
+
+.navButton:hover:not(:disabled) {
+  background: var(--adm-bg-soft);
+  border-color: var(--adm-border);
+}
+
+.navButton:focus-visible,
+.pageButton:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
+
+.navButton:disabled {
+  color: var(--adm-subtle);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pageButton {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding-inline: 0.35rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: var(--adm-fs-xs);
+  font-weight: 600;
+  color: var(--adm-muted);
+  transition:
+    background-color var(--adm-dur-fast) ease,
+    color var(--adm-dur-fast) ease,
+    border-color var(--adm-dur-fast) ease;
+}
+
+.pageButton:hover {
+  background: var(--adm-bg-soft);
+  color: var(--adm-ink);
+}
+
+.pageButton[data-active='true'] {
+  background: var(--adm-ink);
+  border-color: var(--adm-ink);
+  color: #fff;
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.gap {
+  min-width: 22px;
+  text-align: center;
+  color: var(--adm-subtle);
+  font-size: var(--adm-fs-xs);
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    justify-content: center;
+    padding-inline: var(--adm-space-4);
+  }
+
+  .summary {
+    width: 100%;
+    text-align: center;
+  }
+}

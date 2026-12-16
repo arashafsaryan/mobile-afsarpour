@@ -1,0 +1,16 @@
+.card {
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  box-shadow: var(--adm-shadow-sm);
+  padding: var(--adm-space-6);
+  min-width: 0;
+}
+
+.paddingSm {
+  padding: var(--adm-space-4);
+}
+
+.paddingNone {
+  padding: 0;
+}

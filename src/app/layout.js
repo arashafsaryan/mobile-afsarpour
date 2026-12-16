@@ -1,7 +1,4 @@
 import localFont from 'next/font/local';
-import Header from '@/components/navigation/Header/Header';
-import Footer from '@/components/layout/Footer/Footer';
-import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
 import { site } from '@/config/site';
 import './globals.css';
 
@@ -59,15 +56,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fa" dir="rtl" className={vazirmatn.variable}>
-      <body>
-        <a href="#main-content" className="srOnly">
-          رفتن به محتوای اصلی
-        </a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

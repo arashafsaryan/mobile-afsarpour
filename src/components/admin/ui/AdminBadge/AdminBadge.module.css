@@ -1,0 +1,74 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.58rem;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius-pill);
+  font-family: var(--adm-font);
+  font-size: var(--adm-fs-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.sm {
+  padding: 0.1rem 0.48rem;
+  font-size: 0.68rem;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.neutral {
+  background: #f2f4f7;
+  border-color: #e4e7ec;
+  color: #475467;
+}
+
+.success {
+  background: var(--adm-success-soft);
+  border-color: var(--adm-success-border);
+  color: var(--adm-success);
+}
+
+.danger {
+  background: var(--adm-danger-soft);
+  border-color: var(--adm-danger-border);
+  color: var(--adm-danger);
+}
+
+.warning {
+  background: var(--adm-warning-soft);
+  border-color: var(--adm-warning-border);
+  color: var(--adm-warning);
+}
+
+.info {
+  background: var(--adm-info-soft);
+  border-color: var(--adm-info-border);
+  color: var(--adm-info);
+}
+
+.accent {
+  background: var(--adm-accent-soft);
+  border-color: var(--adm-accent-border);
+  color: var(--adm-accent-strong);
+}
+
+.dark {
+  background: #1d2939;
+  border-color: #1d2939;
+  color: #fff;
+}
+
+.purple {
+  background: #f4f3ff;
+  border-color: #d9d6fe;
+  color: #5925dc;
+}

@@ -1,0 +1,35 @@
+.content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--adm-space-4);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--adm-warning-soft);
+  border: 1px solid var(--adm-warning-border);
+  color: var(--adm-warning);
+}
+
+.iconDanger {
+  background: var(--adm-danger-soft);
+  border-color: var(--adm-danger-border);
+  color: var(--adm-danger);
+}
+
+.text {
+  min-width: 0;
+  flex: 1;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--adm-fs-base);
+  line-height: 2;
+  color: var(--adm-text);
+}

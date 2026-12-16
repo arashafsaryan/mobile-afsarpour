@@ -1,0 +1,166 @@
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--adm-fs-sm);
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.subtitle {
+  font-size: var(--adm-fs-xs);
+  line-height: 1.8;
+  color: var(--adm-muted);
+}
+
+.count {
+  padding: 0.18rem 0.5rem;
+  border-radius: var(--adm-radius-pill);
+  border: 1px solid var(--adm-border);
+  background: var(--adm-surface-muted);
+  font-size: 0.66rem;
+  color: var(--adm-muted);
+  white-space: nowrap;
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) 36px;
+  gap: 0.5rem;
+  padding-inline: 0.1rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--adm-subtle);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr) 36px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--adm-border-strong);
+  border-radius: 9px;
+  background: var(--adm-surface);
+  color: var(--adm-ink);
+  font-family: var(--adm-font);
+  font-size: var(--adm-fs-sm);
+  box-shadow: var(--adm-shadow-xs);
+  transition:
+    border-color var(--adm-dur-fast) ease,
+    box-shadow var(--adm-dur-fast) ease;
+}
+
+.input::placeholder {
+  color: var(--adm-subtle);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--adm-accent);
+  box-shadow: var(--adm-focus);
+}
+
+.valueInput {
+  background: var(--adm-surface-muted);
+}
+
+.removeButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-surface);
+  color: var(--adm-muted);
+  transition:
+    background-color var(--adm-dur-fast) ease,
+    color var(--adm-dur-fast) ease,
+    border-color var(--adm-dur-fast) ease;
+}
+
+.removeButton:hover:not(:disabled) {
+  background: var(--adm-danger-soft);
+  border-color: var(--adm-danger-border);
+  color: var(--adm-danger);
+}
+
+.removeButton:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
+
+.removeButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--adm-fs-xs);
+  line-height: 1.8;
+  color: var(--adm-danger);
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .tableHead {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 0.4rem;
+    padding: 0.55rem;
+    border: 1px solid var(--adm-border);
+    border-radius: 10px;
+    background: var(--adm-surface-muted);
+  }
+
+  .input:first-child {
+    grid-column: 1 / 2;
+  }
+
+  .valueInput {
+    grid-column: 1 / 2;
+    grid-row: 2;
+    background: var(--adm-surface);
+  }
+
+  .removeButton {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+}

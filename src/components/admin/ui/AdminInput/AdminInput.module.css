@@ -1,0 +1,117 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--adm-fs-sm);
+  font-weight: 600;
+  color: var(--adm-text);
+}
+
+.required {
+  color: var(--adm-danger);
+  font-weight: 700;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border-strong);
+  border-radius: var(--adm-radius-sm);
+  box-shadow: var(--adm-shadow-xs);
+  transition:
+    border-color var(--adm-dur-fast) ease,
+    box-shadow var(--adm-dur-fast) ease,
+    background-color var(--adm-dur-fast) ease;
+}
+
+.control:focus-within {
+  border-color: var(--adm-accent);
+  box-shadow: var(--adm-focus);
+}
+
+.controlError {
+  border-color: #f04438;
+  background: #fffbfa;
+}
+
+.controlError:focus-within {
+  border-color: #d92d20;
+  box-shadow: 0 0 0 4px rgba(240, 68, 56, 0.14);
+}
+
+.controlMultiline {
+  align-items: stretch;
+}
+
+.controlWithSuffix {
+  padding-inline-end: 0.85rem;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  padding: 0.68rem 0.82rem;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--adm-ink);
+  font-family: var(--adm-font);
+  font-size: var(--adm-fs-base);
+  line-height: 1.7;
+}
+
+.input::placeholder {
+  color: var(--adm-subtle);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input:disabled {
+  color: var(--adm-subtle);
+  cursor: not-allowed;
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.input[dir='ltr'] {
+  text-align: left;
+}
+
+.suffix {
+  flex-shrink: 0;
+  font-size: var(--adm-fs-xs);
+  color: var(--adm-muted);
+  white-space: nowrap;
+  border-inline-start: 1px solid var(--adm-border);
+  padding-inline-start: 0.65rem;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--adm-fs-xs);
+  line-height: 1.8;
+  color: var(--adm-muted);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--adm-fs-xs);
+  line-height: 1.8;
+  color: var(--adm-danger);
+  font-weight: 500;
+}

@@ -1,0 +1,247 @@
+.card {
+  overflow: hidden;
+}
+
+.topRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-block-end: 1px solid var(--adm-border);
+  background: var(--adm-surface-muted);
+}
+
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 11px;
+  background: #e9ecf1;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: var(--adm-fs-xs);
+  font-weight: 500;
+  color: var(--adm-muted);
+  transition:
+    background-color var(--adm-dur-fast) ease,
+    color var(--adm-dur-fast) ease,
+    box-shadow var(--adm-dur-fast) ease;
+}
+
+.tab:hover {
+  color: var(--adm-ink);
+}
+
+.tab:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
+
+.tab[data-active='true'] {
+  background: var(--adm-surface);
+  color: var(--adm-ink);
+  font-weight: 600;
+  box-shadow: var(--adm-shadow-xs);
+}
+
+.tab[data-active='true'] svg {
+  color: var(--adm-accent);
+}
+
+.tabCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding-inline: 0.3rem;
+  border-radius: 999px;
+  background: rgba(16, 24, 40, 0.06);
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.tab[data-active='true'] .tabCount {
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent-strong);
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  font-size: var(--adm-fs-xs);
+  font-weight: 500;
+  color: var(--adm-accent-strong);
+  transition: background-color var(--adm-dur-fast) ease;
+}
+
+.reset:hover {
+  background: var(--adm-accent-soft);
+}
+
+.reset:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem;
+  padding: 0.95rem 1rem 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  flex: 1 1 132px;
+  min-width: 0;
+}
+
+.searchField {
+  flex: 1.7 1 220px;
+}
+
+.fieldLabel {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: var(--adm-muted);
+  padding-inline-start: 0.15rem;
+}
+
+.searchWrap,
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  background: var(--adm-surface);
+  border: 1px solid var(--adm-border-strong);
+  border-radius: 9px;
+  box-shadow: var(--adm-shadow-xs);
+  transition:
+    border-color var(--adm-dur-fast) ease,
+    box-shadow var(--adm-dur-fast) ease;
+}
+
+.searchWrap:focus-within,
+.selectWrap:focus-within {
+  border-color: var(--adm-accent);
+  box-shadow: var(--adm-focus);
+}
+
+.searchIcon {
+  position: absolute;
+  inset-inline-start: 0.7rem;
+  color: var(--adm-subtle);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 100%;
+  padding: 0 2.2rem;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  font-family: var(--adm-font);
+  font-size: var(--adm-fs-sm);
+  color: var(--adm-ink);
+}
+
+.searchInput::placeholder {
+  color: var(--adm-subtle);
+}
+
+.searchInput:focus {
+  outline: none;
+}
+
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearSearch {
+  position: absolute;
+  inset-inline-end: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--adm-bg-soft);
+  color: var(--adm-muted);
+}
+
+.clearSearch:hover {
+  color: var(--adm-ink);
+}
+
+.select {
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 0.7rem;
+  padding-inline-end: 2rem;
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  font-family: var(--adm-font);
+  font-size: var(--adm-fs-xs);
+  color: var(--adm-text);
+  cursor: pointer;
+}
+
+.select:focus {
+  outline: none;
+}
+
+.chevron {
+  position: absolute;
+  inset-inline-end: 0.6rem;
+  color: var(--adm-subtle);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .filters {
+    padding-inline: var(--adm-space-4);
+  }
+
+  .topRow {
+    padding-inline: var(--adm-space-4);
+  }
+
+  .field {
+    flex-basis: 140px;
+  }
+
+  .searchField {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 460px) {
+  .tabs {
+    width: 100%;
+  }
+
+  .tab {
+    flex: 1;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,189 @@
+/* Shared layout primitives for admin pages only. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--adm-space-6);
+  min-height: 60vh;
+}
+
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--adm-space-4);
+}
+
+.pageHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  font-size: var(--adm-fs-xs);
+  font-weight: 600;
+  color: var(--adm-accent-strong);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--adm-fs-2xl);
+  font-weight: 800;
+  color: var(--adm-ink);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 44rem;
+  font-size: var(--adm-fs-sm);
+  line-height: 1.95;
+  color: var(--adm-muted);
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: var(--adm-space-5);
+  align-items: stretch;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  padding: 0.25rem 0.45rem;
+  margin-inline-start: -0.45rem;
+  border-radius: 7px;
+  font-size: var(--adm-fs-xs);
+  font-weight: 500;
+  color: var(--adm-muted);
+  text-decoration: none;
+  transition:
+    background-color var(--adm-dur-fast) ease,
+    color var(--adm-dur-fast) ease;
+}
+
+.backLink:hover {
+  background: var(--adm-bg-soft);
+  color: var(--adm-ink);
+}
+
+.backLink:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.paginationSpacing {
+  margin-block-start: var(--adm-space-4);
+}
+
+.confirmNote {
+  margin: 0.5rem 0 0;
+  color: var(--adm-muted);
+  font-size: var(--adm-fs-xs);
+  line-height: 1.95;
+}
+
+.loadingCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 3.5rem 1rem;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-lg);
+  background: var(--adm-surface);
+  box-shadow: var(--adm-shadow-sm);
+  color: var(--adm-muted);
+  font-size: var(--adm-fs-sm);
+}
+
+.spin {
+  color: var(--adm-accent);
+  animation: admin-page-spin 0.9s linear infinite;
+}
+
+@keyframes admin-page-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.skeletonGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--adm-space-4);
+}
+
+.skeletonCard {
+  height: 128px;
+  border-radius: var(--adm-radius-lg);
+  border: 1px solid var(--adm-border);
+  background:
+    linear-gradient(90deg, #f2f4f7 25%, #f9fafb 37%, #f2f4f7 63%);
+  background-size: 400% 100%;
+  animation: admin-shimmer 1.4s ease infinite;
+}
+
+@keyframes admin-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .skeletonGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.35rem;
+  }
+
+  .page {
+    gap: var(--adm-space-5);
+  }
+
+  .skeletonGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonCard,
+  .spin {
+    animation: none;
+  }
+}

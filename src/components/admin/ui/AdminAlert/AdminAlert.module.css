@@ -1,0 +1,83 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: var(--adm-radius-md);
+  font-size: var(--adm-fs-sm);
+  line-height: 1.9;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-block-start: 0.22rem;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.message {
+  color: inherit;
+  opacity: 0.92;
+}
+
+.message p {
+  margin: 0;
+}
+
+.info {
+  background: var(--adm-info-soft);
+  border-color: var(--adm-info-border);
+  color: #1849a9;
+}
+
+.success {
+  background: var(--adm-success-soft);
+  border-color: var(--adm-success-border);
+  color: var(--adm-success);
+}
+
+.warning {
+  background: var(--adm-warning-soft);
+  border-color: var(--adm-warning-border);
+  color: var(--adm-warning);
+}
+
+.danger {
+  background: var(--adm-danger-soft);
+  border-color: var(--adm-danger-border);
+  color: var(--adm-danger);
+}
+
+.dismiss {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin-block-start: 0.15rem;
+  border-radius: 7px;
+  color: inherit;
+  opacity: 0.65;
+  transition:
+    opacity var(--adm-dur-fast) ease,
+    background-color var(--adm-dur-fast) ease;
+}
+
+.dismiss:hover {
+  opacity: 1;
+  background: rgba(16, 24, 40, 0.06);
+}
+
+.dismiss:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
