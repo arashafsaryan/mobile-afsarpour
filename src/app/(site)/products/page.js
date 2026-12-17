@@ -1,21 +1,60 @@
 import ProductExplorer from '@/components/products/ProductExplorer/ProductExplorer';
+import JsonLd from '@/components/seo/JsonLd';
 import { site } from '@/config/site';
 import { getCategory } from '@/data/categories';
+import { getPublicCatalog } from '@/lib/server/catalog';
+import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
 import styles from './products.module.css';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'فروشگاه محصولات',
   description:
-    'فهرست گوشی موبایل، شارژر، هندزفری، گلس، قاب و لوازم جانبی در فروشگاه موبایل افسرپور دهدشت.',
+    'فهرست گوشی موبایل، شارژر، هندزفری، گلس، قاب و لوازم جانبی در فروشگاه موبایل افسرپور دهدشت. قیمت و موجودی به‌روز را ببینید.',
+  keywords: ['خرید گوشی دهدشت', 'لوازم جانبی موبایل دهدشت', 'فروشگاه موبایل دهدشت', 'قیمت گوشی'],
   alternates: { canonical: '/products' },
+  openGraph: {
+    title: 'فروشگاه محصولات | موبایل افسرپور',
+    description:
+      'گوشی موبایل، شارژر، هندزفری، گلس، قاب و لوازم جانبی در فروشگاه موبایل افسرپور دهدشت.',
+    url: '/products',
+  },
 };
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
   const initialCategory = getCategory(params?.category) ? params.category : 'all';
+  const products = getPublicCatalog();
+
+  const graph = buildGraph([
+    buildBreadcrumbSchema([
+      { name: 'خانه', path: '/' },
+      { name: 'فروشگاه', path: '/products' },
+    ]),
+    {
+      '@type': 'CollectionPage',
+      '@id': absoluteUrl('/products#page'),
+      name: 'فروشگاه محصولات موبایل افسرپور',
+      description: 'فهرست محصولات فروشگاه موبایل افسرپور در دهدشت',
+      url: absoluteUrl('/products'),
+      isPartOf: { '@id': `${site.url}/#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: products.length,
+        itemListElement: products.slice(0, 50).map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.name,
+          url: absoluteUrl(`/products/${product.slug}`),
+        })),
+      },
+    },
+  ]);
 
   return (
     <div className={styles.page}>
+      <JsonLd data={graph} />
       <section className={styles.hero}>
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className={`container ${styles.heroInner}`}>
@@ -36,10 +75,14 @@ export default async function ProductsPage({ searchParams }) {
       </section>
 
       <section className={`container ${styles.body}`}>
-        <ProductExplorer initialCategory={initialCategory} initialQuery={params?.q || ''} />
+        <ProductExplorer
+          products={products}
+          initialCategory={initialCategory}
+          initialQuery={params?.q || ''}
+        />
         <p className={styles.disclaimer}>
-          محصولات و قیمت‌های این صفحه نمونه‌های قابل ویرایش هستند و به‌عنوان قیمت قطعی فروشگاه
-          اعلام نمی‌شوند. برای تأیید موجودی و قیمت، با فروشگاه در تماس باشید.
+          قیمت‌ها و موجودی به‌طور دوره‌ای به‌روزرسانی می‌شوند؛ برای تأیید موجودی و قیمت نهایی، با
+          فروشگاه در تماس باشید.
         </p>
       </section>
     </div>

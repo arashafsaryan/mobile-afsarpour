@@ -46,10 +46,30 @@
 }
 
 .artLayer {
+  position: relative;
   width: 100%;
   height: 100%;
   display: grid;
   place-items: center;
+}
+
+.photoLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.thumbArtPhoto {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.thumbPhoto {
+  object-fit: cover;
 }
 
 .artTransform {

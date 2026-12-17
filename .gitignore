@@ -6,3 +6,6 @@ build
 *.log
 .env*.local
 .vercel
+
+# Local database and uploaded images
+data

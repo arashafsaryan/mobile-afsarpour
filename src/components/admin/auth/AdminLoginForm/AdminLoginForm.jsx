@@ -66,15 +66,15 @@ export default function AdminLoginForm() {
     setSubmitting(true);
     setFormError('');
 
-    // Development preview only: simulates a short request before opening the UI.
-    await new Promise((resolve) => {
-      setTimeout(resolve, 600);
+    const result = await login({
+      username: values.username.trim(),
+      password: values.password,
+      remember,
     });
 
-    const saved = login();
-    if (!saved) {
+    if (!result?.ok) {
       setSubmitting(false);
-      setFormError('ثبت نشست پیش‌نمایش ممکن نشد. ذخیره‌سازی مرورگر را بررسی کنید.');
+      setFormError(result?.error || 'ورود ممکن نشد. دوباره تلاش کنید.');
       return;
     }
 
@@ -106,11 +106,6 @@ export default function AdminLoginForm() {
               عمومی ندارد.
             </p>
           </div>
-
-          <AdminAlert tone="warning" title="حالت پیش‌نمایش طراحی">
-            این ورود موقت است و امنیت واقعی ایجاد نمی‌کند. در این نسخه هر نام کاربری و رمز عبور
-            معتبری وارد کنید. ورود امن سمت سرور در مرحله بعد اضافه می‌شود.
-          </AdminAlert>
 
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
             {formError ? <AdminAlert tone="danger">{formError}</AdminAlert> : null}
@@ -166,7 +161,7 @@ export default function AdminLoginForm() {
                 />
                 <span>مرا به خاطر بسپار</span>
               </label>
-              <span className={styles.rememberHint}>فقط یک ترجیح نمایشی است</span>
+              <span className={styles.rememberHint}>ورود تا ۳۰ روز فعال می‌ماند</span>
             </div>
 
             <AdminButton
@@ -185,7 +180,7 @@ export default function AdminLoginForm() {
           </form>
 
           <p className={styles.footnote}>
-            نسخه پیش‌نمایش رابط کاربری · داده‌ها و تصاویر فعلاً در مرورگر نگه داشته می‌شوند.
+            نشست ورود با کوکی امن نگهداری می‌شود و اطلاعات محصولات روی سرور ذخیره می‌شود.
           </p>
         </div>
       </div>
@@ -226,7 +221,7 @@ export default function AdminLoginForm() {
 
         <div className={styles.visualFooter}>
           <span className={styles.visualDot} aria-hidden="true" />
-          داده‌های نمایشی بر پایه کاتالوگ فعلی فروشگاه
+مدیریت محصولات، تصاویر و اطلاعات فروشگاه
         </div>
       </aside>
     </div>

@@ -3,17 +3,29 @@ import { ArrowRight, Search } from 'lucide-react';
 import Header from '@/components/navigation/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
+import { getPublicCatalog } from '@/lib/server/catalog';
+import { ownerImages } from '@/utils/assets';
 import styles from './not-found.module.css';
 
-export const metadata = { title: 'صفحه پیدا نشد' };
+export const metadata = {
+  title: 'صفحه پیدا نشد',
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
+  let products = [];
+  try {
+    products = getPublicCatalog();
+  } catch {
+    products = [];
+  }
+
   return (
     <>
       <a href="#main-content" className="srOnly">
         رفتن به محتوای اصلی
       </a>
-      <Header />
+      <Header products={products} logoSrc={ownerImages.logo} />
       <main id="main-content">
         <section className={styles.wrapper}>
           <div className={`container ${styles.inner}`}>

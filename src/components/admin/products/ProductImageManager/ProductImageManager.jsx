@@ -14,22 +14,23 @@ import {
 import AdminAlert from '@/components/admin/ui/AdminAlert/AdminAlert';
 import AdminBadge from '@/components/admin/ui/AdminBadge/AdminBadge';
 import { getImageFileError } from '@/lib/admin/validation';
+import { uploadProductImage } from '@/services/admin/productService';
 import { formatFileSize, toPersianDigits } from '@/utils/admin/formatPrice';
 import {
   ALLOWED_IMAGE_TYPES,
-  createImageEntry,
   PRODUCT_LIMITS,
 } from '@/utils/admin/productHelpers';
 import styles from './ProductImageManager.module.css';
 
 /**
- * Local image picker for the admin form. Supports 1–3 images, previews,
+ * Product image picker for the admin form. Supports 1–3 images, previews,
  * primary image selection, ordering, replacement and removal.
- * All previews are temporary browser URLs. Nothing is uploaded in this phase.
+ * Files are uploaded to the server and served from /api/uploads/*.
  */
 export default function ProductImageManager({ images = [], onChange, error = null }) {
   const [feedback, setFeedback] = useState(null);
   const [dragging, setDragging] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const addInputRef = useRef(null);
   const replaceInputRef = useRef(null);
   const replaceIndexRef = useRef(null);
@@ -37,7 +38,8 @@ export default function ProductImageManager({ images = [], onChange, error = nul
   const maxImages = PRODUCT_LIMITS.MAX_IMAGES;
   const remaining = Math.max(0, maxImages - images.length);
 
-  const handleFiles = (fileList, replaceAt = null) => {
+  const handleFiles = async (fileList, replaceAt = null) => {
+    if (uploading) return;
     const files = Array.from(fileList || []);
     if (files.length === 0) return;
 
@@ -60,7 +62,7 @@ export default function ProductImageManager({ images = [], onChange, error = nul
         problems.push(`«${file.name}»: ${fileError}`);
         return;
       }
-      accepted.push(createImageEntry(file));
+      accepted.push(file);
     });
 
     if (accepted.length === 0) {
@@ -68,19 +70,36 @@ export default function ProductImageManager({ images = [], onChange, error = nul
       return;
     }
 
-    if (replaceAt !== null) {
-      const next = [...images];
-      next[replaceAt] = accepted[0];
-      onChange(next);
-      setFeedback({ tone: 'success', message: 'تصویر انتخاب‌شده جایگزین شد.' });
-    } else {
-      onChange([...images, ...accepted]);
+    setUploading(true);
+    try {
+      const uploaded = [];
+      for (const file of accepted) {
+        // Upload one by one so a single bad file does not hide earlier successes.
+        // eslint-disable-next-line no-await-in-loop
+        uploaded.push(await uploadProductImage(file));
+      }
+
+      if (replaceAt !== null) {
+        const next = [...images];
+        next[replaceAt] = uploaded[0];
+        onChange(next);
+        setFeedback({ tone: 'success', message: 'تصویر انتخاب‌شده جایگزین و روی سرور ذخیره شد.' });
+      } else {
+        onChange([...images, ...uploaded]);
+        setFeedback({
+          tone: problems.length ? 'warning' : 'success',
+          message: problems.length
+            ? `${toPersianDigits(uploaded.length)} تصویر ذخیره شد. ${problems.join(' ')}`
+            : `${toPersianDigits(uploaded.length)} تصویر ذخیره شد. تصویر اول تصویر اصلی محصول است.`,
+        });
+      }
+    } catch (uploadError) {
       setFeedback({
-        tone: problems.length ? 'warning' : 'success',
-        message: problems.length
-          ? `${toPersianDigits(accepted.length)} تصویر اضافه شد. ${problems.join(' ')}`
-          : `${toPersianDigits(accepted.length)} تصویر اضافه شد. تصویر اول تصویر اصلی محصول است.`,
+        tone: 'danger',
+        message: uploadError?.message || 'بارگذاری تصویر ممکن نشد. دوباره تلاش کنید.',
       });
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -112,6 +131,7 @@ export default function ProductImageManager({ images = [], onChange, error = nul
   const handleDrop = (event) => {
     event.preventDefault();
     setDragging(false);
+    if (uploading) return;
     if (remaining === 0) {
       setFeedback({ tone: 'warning', message: 'حداکثر ۳ تصویر برای هر محصول مجاز است.' });
       return;
@@ -161,8 +181,8 @@ export default function ProductImageManager({ images = [], onChange, error = nul
       <div className={styles.notice}>
         <Info size={15} strokeWidth={1.9} aria-hidden="true" />
         <span>
-          تصاویر در این مرحله فقط به‌صورت موقت در مرورگر پیش‌نمایش داده می‌شوند؛ روی سرور ذخیره
-          نمی‌شوند و پس از بارگذاری مجدد صفحه باقی نمی‌مانند.
+          تصاویر بلافاصله روی سرور ذخیره می‌شوند و در فروشگاه عمومی نمایش داده خواهند شد.
+          {uploading ? ' در حال بارگذاری تصویر…' : ''}
         </span>
       </div>
 
@@ -209,7 +229,6 @@ export default function ProductImageManager({ images = [], onChange, error = nul
             return (
               <li key={image.id} className={styles.item} data-main={isMain}>
                 <div className={styles.preview}>
-                  {/* Temporary local preview URL; storage will replace this later. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={image.url} alt={`پیش‌نمایش ${image.name}`} className={styles.image} />
                   <span className={styles.indexBadge}>
@@ -308,11 +327,16 @@ export default function ProductImageManager({ images = [], onChange, error = nul
           </span>
           <div className={styles.dropText}>
             <strong>تصویر محصول را اینجا رها کنید</strong>
-            <span>یا از دستگاه انتخاب کنید · JPG، PNG یا WebP · حداکثر ۵ مگابایت</span>
+            <span>یا از دستگاه انتخاب کنید · JPG، PNG یا WebP · حداکثر ۵ مگابایت · حداکثر ۳ تصویر</span>
           </div>
-          <button type="button" className={styles.addButton} onClick={openAddPicker}>
+          <button
+            type="button"
+            className={styles.addButton}
+            onClick={openAddPicker}
+            disabled={uploading}
+          >
             <ImagePlus size={16} strokeWidth={1.9} aria-hidden="true" />
-            <span>افزودن تصویر</span>
+            <span>{uploading ? 'در حال بارگذاری…' : 'افزودن تصویر'}</span>
           </button>
         </div>
       ) : (

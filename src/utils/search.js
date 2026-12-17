@@ -1,11 +1,12 @@
-import { products } from '@/data/products';
+import { products as seedProducts } from '@/data/products';
 import { categories } from '@/data/categories';
 import { services } from '@/data/services';
 import { brands } from '@/data/brands';
+import { site } from '@/config/site';
 import { normalizeText } from '@/utils/format';
 
-/** Flat search index built from local data — no backend required. */
-export const searchIndex = [
+/** Builds the flat search index from the given catalog and static site content. */
+export const buildSearchIndex = (products = seedProducts) => [
   ...products.map((product) => ({
     id: `product-${product.slug}`,
     type: 'product',
@@ -43,8 +44,8 @@ export const searchIndex = [
     type: 'page',
     group: 'صفحات',
     title: 'تماس با ما',
-    subtitle: `${'دهدشت، روبه‌روی شهرداری'} · ۰۹۱۷۸۴۴۸۷۳۸`,
-    keywords: ['تماس', 'شماره', 'آدرس', 'واتساپ', 'دهدشت'],
+    subtitle: `${site.address} · ${site.phoneDisplay}`,
+    keywords: ['تماس', 'شماره', 'آدرس', 'واتساپ', 'روبیکا', 'دهدشت'],
     href: '/contact',
     meta: 'page',
   },
@@ -53,12 +54,14 @@ export const searchIndex = [
     type: 'page',
     group: 'صفحات',
     title: 'درباره موبایل افسرپور',
-    subtitle: 'احمدرضا افسرپور · دهدشت',
+    subtitle: `${site.owner} · ${site.city}`,
     keywords: ['درباره', 'افسرپور', 'فروشگاه', 'احمدرضا'],
     href: '/about',
     meta: 'page',
   },
 ];
+
+export const searchIndex = buildSearchIndex();
 
 const scoreItem = (item, query) => {
   const title = normalizeText(item.title);
@@ -70,10 +73,10 @@ const scoreItem = (item, query) => {
   return 0;
 };
 
-export const searchLocal = (rawQuery, limit = 8) => {
+export const searchLocal = (rawQuery, limit = 8, index = searchIndex) => {
   const query = normalizeText(rawQuery);
   if (!query) return [];
-  return searchIndex
+  return index
     .map((item) => ({ ...item, score: scoreItem(item, query) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score)

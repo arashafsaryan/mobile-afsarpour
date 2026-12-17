@@ -5,14 +5,13 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Info } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
-import { getFeaturedProducts } from "@/data/products";
 import styles from "./FeaturedProducts.module.css";
 
 const EASE_LUXURY = [0.16, 1, 0.3, 1];
 
-export default function FeaturedProducts() {
+export default function FeaturedProducts({ products = [] }) {
   const prefersReduced = useReducedMotion();
-  const featured = getFeaturedProducts(4);
+  const featured = Array.isArray(products) ? products.slice(0, 4) : [];
 
   if (!Array.isArray(featured) || featured.length === 0) {
     return null;
@@ -96,8 +95,8 @@ export default function FeaturedProducts() {
               aria-hidden="true"
             />
             <span>
-              قیمت‌ها نمایشی و قابل ویرایش هستند و به‌عنوان قیمت قطعی فروشگاه
-              اعلام نمی‌شوند.
+              قیمت‌ها و موجودی به‌طور دوره‌ای به‌روزرسانی می‌شوند؛ برای تأیید نهایی با
+              فروشگاه تماس بگیرید.
             </span>
           </p>
         </div>

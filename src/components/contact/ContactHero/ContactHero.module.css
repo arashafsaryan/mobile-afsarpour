@@ -135,6 +135,26 @@
   border-color: rgba(37, 211, 102, 0.5);
 }
 
+.rubika {
+  color: #b7afff;
+  background: rgba(124, 110, 245, 0.1);
+  border-color: rgba(124, 110, 245, 0.35);
+}
+
+.rubika:hover {
+  background: rgba(124, 110, 245, 0.18);
+  border-color: rgba(124, 110, 245, 0.65);
+}
+
+.detailLink {
+  word-break: break-all;
+  transition: color var(--dur-fast) ease;
+}
+
+.detailLink:hover {
+  color: var(--color-gold);
+}
+
 .details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

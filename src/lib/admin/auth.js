@@ -1,56 +1,53 @@
 /**
- * DEVELOPMENT-ONLY mock session for previewing the admin interface.
- *
- * This is NOT authentication and must not be treated as security.
- * It stores a small preview flag in sessionStorage; no password or credential
- * is stored anywhere. The production version will replace these helpers with
- * secure server-side single-admin authentication (signed HTTP-only cookie,
- * database-backed session, rate limiting and route protection).
+ * Admin session helpers for the browser.
+ * The session lives in an HTTP-only cookie set by the server; no token or
+ * password is stored in browser storage.
  */
-export const MOCK_SESSION_KEY = 'afsarpour_admin_preview_session';
 
-const getStorage = () => {
-  if (typeof window === 'undefined') return null;
+export const fetchAdminSession = async () => {
   try {
-    return window.sessionStorage;
+    const response = await fetch('/api/admin/auth/session', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+    });
+    if (!response.ok) return { authed: false, user: null };
+    const data = await response.json();
+    return { authed: Boolean(data.authed), user: data.user || null };
   } catch {
-    return null;
+    return { authed: false, user: null };
   }
 };
 
-export const startMockSession = () => {
-  const storage = getStorage();
-  if (!storage) return false;
+export const loginAdmin = async ({ username, password, remember = false }) => {
   try {
-    storage.setItem(
-      MOCK_SESSION_KEY,
-      JSON.stringify({ preview: true, startedAt: Date.now() }),
-    );
-    return true;
+    const response = await fetch('/api/admin/auth/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password, remember }),
+    });
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      data = null;
+    }
+    if (!response.ok) {
+      return { ok: false, error: data?.error || 'ورود ممکن نشد. دوباره تلاش کنید.' };
+    }
+    return { ok: true, user: data?.user || null };
   } catch {
-    return false;
+    return { ok: false, error: 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید.' };
   }
 };
 
-export const readMockSession = () => {
-  const storage = getStorage();
-  if (!storage) return false;
+export const logoutAdmin = async () => {
   try {
-    const raw = storage.getItem(MOCK_SESSION_KEY);
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    return Boolean(parsed?.preview);
+    await fetch('/api/admin/auth/logout', {
+      method: 'POST',
+      credentials: 'same-origin',
+    });
   } catch {
-    return false;
-  }
-};
-
-export const clearMockSession = () => {
-  const storage = getStorage();
-  if (!storage) return;
-  try {
-    storage.removeItem(MOCK_SESSION_KEY);
-  } catch {
-    /* Nothing else to clean up. */
+    /* The cookie is cleared on the next successful request. */
   }
 };

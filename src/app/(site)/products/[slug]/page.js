@@ -14,30 +14,58 @@ import ProductGallery from "@/components/products/ProductGallery/ProductGallery"
 import ProductActions from "@/components/products/ProductActions/ProductActions";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
-import { getProduct, getRelatedProducts, products } from "@/data/products";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPublicCatalogProduct, getRelatedCatalogProducts } from "@/lib/server/catalog";
 import { getBrand } from "@/data/brands";
 import { getCategory } from "@/data/categories";
 import { formatPrice, toPersianDigits } from "@/utils/format";
 import { site } from "@/config/site";
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+  buildGraph,
+  buildProductSchema,
+} from "@/lib/seo";
 import styles from "./product.module.css";
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = getProduct(slug);
-  if (!product) return { title: "محصول پیدا نشد" };
+  const product = getPublicCatalogProduct(slug);
+  if (!product) return { title: "محصول پیدا نشد", robots: { index: false, follow: false } };
+
+  const brand = getBrand(product.brand);
+  const category = getCategory(product.category);
+  const images = (product.images || []).map((image) => ({
+    url: absoluteUrl(image.url),
+    alt: `${product.name}${brand?.titleFa ? ` — ${brand.titleFa}` : ""}`,
+  }));
 
   return {
     title: product.name,
     description: `${product.shortDescription} — ${site.name}، ${site.address}.`,
+    keywords: [
+      product.name,
+      product.nameLatin,
+      brand?.titleFa,
+      brand?.title,
+      category?.title,
+      `خرید ${product.name} در دهدشت`,
+    ].filter(Boolean),
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title: `${product.name} | ${site.name}`,
       description: product.shortDescription,
       url: `/products/${product.slug}`,
+      type: "website",
+      ...(images.length ? { images } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | ${site.name}`,
+      description: product.shortDescription,
+      ...(images.length ? { images: images.map((image) => image.url) } : {}),
     },
   };
 }
@@ -52,40 +80,37 @@ function getDiscountPercent(price, oldPrice) {
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = getPublicCatalogProduct(slug);
   if (!product) notFound();
 
   const brand = getBrand(product.brand);
   const category = getCategory(product.category);
-  const related = getRelatedProducts(product, 4);
+  const related = getRelatedCatalogProducts(product, 4);
   const discountPercent = getDiscountPercent(product.price, product.oldPrice);
   const categoryHref = product.category
     ? `/products?category=${product.category}`
     : "/products";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.shortDescription,
-    brand: { "@type": "Brand", name: brand?.title || product.brand },
-    offers: {
-      "@type": "Offer",
-      price: product.price,
-      priceCurrency: "IRR",
-      availability: product.inStock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      seller: { "@type": "Organization", name: site.name },
-    },
-  };
+  const breadcrumbItems = [
+    { name: "خانه", path: "/" },
+    { name: "فروشگاه", path: "/products" },
+    ...(category?.title
+      ? [{ name: category.title, path: categoryHref }]
+      : []),
+    { name: product.name, path: `/products/${product.slug}` },
+  ];
+
+  const jsonLd = buildGraph([
+    buildProductSchema(product, {
+      brandName: brand?.title || product.brand,
+      categoryName: category?.title || product.category,
+    }),
+    buildBreadcrumbSchema(breadcrumbItems),
+  ]);
 
   return (
     <div className={styles.page}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <div className={`container ${styles.crumbs}`}>
         <nav aria-label="مسیر صفحه" className={styles.breadcrumb}>

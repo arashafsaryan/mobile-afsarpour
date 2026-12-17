@@ -1,20 +1,23 @@
 import { site } from '@/config/site';
-import { products } from '@/data/products';
+import { getPublicCatalog } from '@/lib/server/catalog';
+
+export const dynamic = 'force-dynamic';
 
 export default function sitemap() {
   const base = site.url;
+  const now = new Date();
   const pages = ['', '/products', '/services', '/about', '/contact'].map((path) => ({
     url: `${base}${path}`,
-    lastModified: new Date(),
+    lastModified: now,
     changeFrequency: path === '' ? 'weekly' : 'monthly',
     priority: path === '' ? 1 : 0.8,
   }));
 
-  const productPages = products.map((product) => ({
+  const productPages = getPublicCatalog().map((product) => ({
     url: `${base}/products/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: 0.6,
+    lastModified: product.updatedAt ? new Date(product.updatedAt) : now,
+    changeFrequency: 'weekly',
+    priority: 0.7,
   }));
 
   return [...pages, ...productPages];

@@ -1,3 +1,7 @@
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mobile-afsarpour.example').replace(/\/+$/, '');
+const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || 'https://rubika.ir/09178448738';
+const openingDays = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
+
 export const site = {
   name: 'موبایل افسرپور',
   nameLatin: 'MOBILE AFSARPOUR',
@@ -8,13 +12,21 @@ export const site = {
   phone: '09178448738',
   phoneDisplay: '09178448738',
   whatsapp: '989178448738',
+  rubika: rubikaUrl,
+  email: 'ahmadreza.a5182479@gmail.com',
   address: 'دهدشت، روبه‌روی شهرداری',
   city: 'دهدشت',
   province: 'کهگیلویه و بویراحمد',
-  url: 'https://mobile-afsarpour.example',
+  country: 'IR',
+  url: siteUrl,
   locale: 'fa_IR',
-  emailPlaceholder: '—',
-  hoursPlaceholder: 'ساعات کاری: در حال تکمیل',
+  hours: 'شنبه تا پنجشنبه، ۹ تا ۱۳ و ۱۶ تا ۲۱',
+  hoursShort: 'شنبه تا پنجشنبه · ۹ تا ۱۳ و ۱۶ تا ۲۱',
+  openingHours: [
+    { days: openingDays, opens: '09:00', closes: '13:00' },
+    { days: openingDays, opens: '16:00', closes: '21:00' },
+  ],
+  priceRange: '$$',
   mapUrl: 'https://maps.google.com/?q=دهدشت+شهرداری',
 };
 
@@ -36,5 +48,6 @@ export const navLinks = [
 
 export const socials = [
   { title: 'واتس‌اپ', href: `https://wa.me/${site.whatsapp}`, icon: 'whatsapp' },
+  { title: 'روبیکا', href: site.rubika, icon: 'rubika' },
   { title: 'تماس تلفنی', href: `tel:${site.phone}`, icon: 'phone' },
 ];

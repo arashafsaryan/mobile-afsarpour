@@ -1,4 +1,4 @@
-import { ArrowUpLeft, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpLeft, MessageCircle, Phone, Send } from 'lucide-react';
 import Reveal from '@/components/common/Reveal/Reveal';
 import { site } from '@/config/site';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
@@ -24,8 +24,8 @@ export default function WhatsAppBanner() {
               <span className={styles.accent}>همین حالا پیام بدهید.</span>
             </h2>
             <p className={styles.text}>
-              سؤال خود را در واتس‌اپ بفرستید تا سریع‌تر راهنمایی بگیرید. برای تماس مستقیم هم شماره
-              فروشگاه در دسترس است.
+              سؤال خود را در واتس‌اپ یا روبیکا بفرستید تا سریع‌تر راهنمایی بگیرید. برای تماس مستقیم
+              هم شماره فروشگاه در دسترس است.
             </p>
           </div>
 
@@ -40,11 +40,22 @@ export default function WhatsAppBanner() {
               گفتگو در واتس‌اپ
               <ArrowUpLeft size={15} strokeWidth={2} />
             </a>
+            <a
+              href={site.rubika}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.secondary} ${styles.rubika}`}
+            >
+              <Send size={16} strokeWidth={1.8} />
+              گفتگو در روبیکا
+            </a>
             <a href={`tel:${site.phone}`} className={styles.secondary}>
               <Phone size={17} strokeWidth={1.8} />
               <span dir="ltr">{site.phoneDisplay}</span>
             </a>
-            <span className={styles.address}>{site.address}</span>
+            <span className={styles.address}>
+              {site.address} · {site.hoursShort}
+            </span>
           </div>
         </Reveal>
       </div>

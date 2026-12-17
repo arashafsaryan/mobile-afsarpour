@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react';
 import { productService } from '@/services/admin/productService';
+import { useAdminAuth } from '@/components/admin/auth/AdminAuthProvider/AdminAuthProvider';
 
 const AdminProductsContext = createContext(null);
 
@@ -19,6 +20,7 @@ const AdminProductsContext = createContext(null);
  * replaced by PostgreSQL-backed server actions without changing components.
  */
 export function AdminProductsProvider({ children }) {
+  const { status } = useAdminAuth();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -26,6 +28,17 @@ export function AdminProductsProvider({ children }) {
 
   useEffect(() => {
     let active = true;
+    if (status !== 'authed') {
+      setProducts([]);
+      setError(null);
+      setLoading(status === 'loading');
+      return () => {
+        active = false;
+      };
+    }
+
+    setLoading(true);
+    setError(null);
     productService
       .listProducts()
       .then((list) => {
@@ -41,7 +54,7 @@ export function AdminProductsProvider({ children }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [status]);
 
   const showFlash = useCallback((message, type = 'success') => {
     setFlash({ message, type, id: Date.now() });

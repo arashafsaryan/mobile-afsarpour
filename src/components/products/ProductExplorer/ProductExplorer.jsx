@@ -5,7 +5,6 @@ import { Filter, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
 import { categories } from "@/data/categories";
 import { brands } from "@/data/brands";
-import { products } from "@/data/products";
 import { useProductFilters } from "@/hooks/useProductFilters";
 import { toPersianDigits } from "@/utils/format";
 import styles from "./ProductExplorer.module.css";
@@ -18,6 +17,7 @@ const sortOptions = [
 ];
 
 export default function ProductExplorer({
+  products = [],
   initialCategory = "all",
   initialQuery = "",
 }) {
@@ -189,7 +189,7 @@ export default function ProductExplorer({
           <p className={styles.emptyTitle}>محصولی با این مشخصات پیدا نشد</p>
           <p className={styles.emptyText}>
             فیلترها را تغییر دهید یا همه فیلترها را حذف کنید. اگر محصول خاصی را
-            پیدا نمی‌کنید، در واتس‌اپ بپرسید.
+            پیدا نمی‌کنید، در واتس‌اپ یا روبیکا بپرسید.
           </p>
           <button type="button" className={styles.emptyButton} onClick={reset}>
             نمایش همه محصولات

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
 import ProductArt from "@/components/common/ProductArt/ProductArt";
@@ -9,6 +10,7 @@ export default function ProductCard({ product, priority = false }) {
   if (!product) return null;
 
   const brand = getBrand(product.brand);
+  const mainImage = product.images?.[0]?.url || "";
   const isFeatured = Boolean(product.featured);
   const isNew = Boolean(product.isNew);
   const isInStock = Boolean(product.inStock);
@@ -32,8 +34,23 @@ export default function ProductCard({ product, priority = false }) {
             </div>
           )}
 
-          <div className={styles.artWrap} data-priority={priority}>
-            <ProductArt type={product.art} accent={product.accent} />
+          <div
+            className={styles.artWrap}
+            data-priority={priority}
+            data-photo={Boolean(mainImage)}
+          >
+            {mainImage ? (
+              <Image
+                src={mainImage}
+                alt={product.name}
+                fill
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 320px"
+                className={styles.photo}
+                priority={priority}
+              />
+            ) : (
+              <ProductArt type={product.art} accent={product.accent} />
+            )}
           </div>
 
           <span className={styles.availability} data-instock={isInStock}>

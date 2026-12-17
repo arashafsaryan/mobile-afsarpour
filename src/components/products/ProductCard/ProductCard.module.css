@@ -84,6 +84,22 @@
   transform: translate3d(0, -6px, 0) scale(1.04);
 }
 
+.artWrap[data-photo='true'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: none;
+}
+
+.card:hover .artWrap[data-photo='true'],
+.card:focus-within .artWrap[data-photo='true'] {
+  transform: none;
+}
+
+.photo {
+  object-fit: cover;
+}
+
 /* --- بج‌ها --- */
 .badges {
   position: absolute;

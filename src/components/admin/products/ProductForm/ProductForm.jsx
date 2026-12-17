@@ -174,9 +174,13 @@ export default function ProductForm({
 
     try {
       await onSubmit(payload);
-    } catch {
+    } catch (error) {
       setSubmitting(false);
-      setFormError('ذخیره محصول ممکن نشد. لطفاً دوباره تلاش کنید.');
+      if (error?.errors && typeof error.errors === 'object') {
+        setErrors(error.errors);
+        setSummaryError(true);
+      }
+      setFormError(error?.message || 'ذخیره محصول ممکن نشد. لطفاً دوباره تلاش کنید.');
     }
   };
 
@@ -430,8 +434,8 @@ export default function ProductForm({
 
       <div className={styles.actionBar}>
         <span className={styles.actionHint}>
-          فیلدهای دارای <span aria-hidden="true">*</span> الزامی هستند. پس از ذخیره، اطلاعات در
-          همین مرورگر نگه داشته می‌شود.
+          فیلدهای دارای <span aria-hidden="true">*</span> الزامی هستند. پس از ذخیره، اطلاعات
+          روی سرور ثبت و در فروشگاه عمومی نمایش داده می‌شود.
         </span>
         <div className={styles.actionButtons}>
           <AdminButton variant="secondary" href={cancelHref}>

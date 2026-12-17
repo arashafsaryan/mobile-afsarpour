@@ -1,12 +1,24 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Instagram, MapPin, MessageCircle, Phone, ArrowUpLeft } from 'lucide-react';
+import {
+  ArrowUpLeft,
+  Clock,
+  Instagram,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Send,
+} from 'lucide-react';
 import { navigation } from '@/data/navigation';
 import { site } from '@/config/site';
+import { ownerImages } from '@/utils/assets';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
 import styles from './Footer.module.css';
 
 export default function Footer() {
   const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date());
+  const logoSrc = ownerImages.logo;
 
   return (
     <footer className={styles.footer}>
@@ -14,8 +26,20 @@ export default function Footer() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.top}>
           <div className={styles.brandCol}>
-            <Link href="/" className={styles.brand}>
-              <span className={styles.mark}>MA</span>
+            <Link href="/" className={styles.brand} aria-label={`${site.name} — صفحه اصلی`}>
+              <span className={styles.mark} data-logo={Boolean(logoSrc)}>
+                {logoSrc ? (
+                  <Image
+                    src={logoSrc}
+                    alt="نشان فروشگاه موبایل افسرپور"
+                    width={42}
+                    height={42}
+                    className={styles.logoImage}
+                  />
+                ) : (
+                  'MA'
+                )}
+              </span>
               <span>
                 <span className={styles.brandName}>{site.name}</span>
                 <span className={styles.brandSub}>MOBILE AFSARPOUR</span>
@@ -29,6 +53,16 @@ export default function Footer() {
                 <Phone size={15} strokeWidth={1.7} />
                 <span dir="ltr">{site.phoneDisplay}</span>
               </a>
+              <a href={`mailto:${site.email}`} className={styles.contactItem}>
+                <Mail size={15} strokeWidth={1.7} />
+                <span dir="ltr" className={styles.emailText}>
+                  {site.email}
+                </span>
+              </a>
+              <span className={styles.contactItem}>
+                <Clock size={15} strokeWidth={1.7} />
+                <span>{site.hoursShort}</span>
+              </span>
               <a href={site.mapUrl} target="_blank" rel="noopener noreferrer" className={styles.contactItem}>
                 <MapPin size={15} strokeWidth={1.7} />
                 <span>{site.address}</span>
@@ -56,16 +90,28 @@ export default function Footer() {
 
         <div className={styles.middle}>
           <p className={styles.ctaText}>برای مشاوره خرید یا تعمیر دستگاه، مستقیم پیام بدهید.</p>
-          <a
-            href={buildWhatsAppLink(generalInquiryMessage())}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.cta}
-          >
-            <MessageCircle size={17} strokeWidth={1.8} />
-            واتس‌اپ موبایل افسرپور
-            <ArrowUpLeft size={15} strokeWidth={1.8} />
-          </a>
+          <div className={styles.middleActions}>
+            <a
+              href={buildWhatsAppLink(generalInquiryMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.cta}
+            >
+              <MessageCircle size={17} strokeWidth={1.8} />
+              واتس‌اپ موبایل افسرپور
+              <ArrowUpLeft size={15} strokeWidth={1.8} />
+            </a>
+            <a
+              href={site.rubika}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.cta} ${styles.ctaRubika}`}
+            >
+              <Send size={16} strokeWidth={1.8} />
+              روبیکا موبایل افسرپور
+              <ArrowUpLeft size={15} strokeWidth={1.8} />
+            </a>
+          </div>
         </div>
 
         <div className={styles.bottom}>
@@ -77,10 +123,19 @@ export default function Footer() {
               href={buildWhatsAppLink(generalInquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="واتس‌اپ"
+              aria-label="واتس‌اپ موبایل افسرپور"
               className={styles.social}
             >
               <MessageCircle size={16} strokeWidth={1.7} />
+            </a>
+            <a
+              href={site.rubika}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="روبیکا موبایل افسرپور"
+              className={`${styles.social} ${styles.socialRubika}`}
+            >
+              <Send size={15} strokeWidth={1.7} />
             </a>
             <a
               href={`tel:${site.phone}`}
@@ -88,6 +143,13 @@ export default function Footer() {
               className={styles.social}
             >
               <Phone size={16} strokeWidth={1.7} />
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              aria-label="ارسال ایمیل به موبایل افسرپور"
+              className={styles.social}
+            >
+              <Mail size={16} strokeWidth={1.7} />
             </a>
             <span className={styles.socialMuted} title="شبکه اجتماعی ثبت نشده است">
               <Instagram size={16} strokeWidth={1.7} />

@@ -53,8 +53,8 @@ export default function ProductActions({ product }) {
       </div>
 
       <p className={styles.priceNote}>
-        قیمت نمایشی: {formatNumber(product.price)} تومان — قیمت نهایی
-        را در واتس‌اپ تأیید کنید.
+        قیمت: {formatNumber(product.price)} تومان — برای تأیید موجودی و قیمت نهایی، در واتس‌اپ یا
+        روبیکا پیام بدهید.
       </p>
     </div>
   );

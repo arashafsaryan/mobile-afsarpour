@@ -58,9 +58,13 @@ export default function LocationSection() {
               </div>
               <div className={styles.row}>
                 <span className={styles.rowLabel}>ساعات کاری</span>
-                <span className={styles.rowValue} data-placeholder="true">
-                  {site.hoursPlaceholder}
-                </span>
+                <span className={styles.rowValue}>{site.hours}</span>
+              </div>
+              <div className={styles.row}>
+                <span className={styles.rowLabel}>ایمیل</span>
+                <a href={`mailto:${site.email}`} className={styles.rowValue} dir="ltr">
+                  {site.email}
+                </a>
               </div>
             </Reveal>
           </div>

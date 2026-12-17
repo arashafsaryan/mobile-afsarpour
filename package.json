@@ -7,9 +7,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
     "framer-motion": "^12.23.12",
     "lucide-react": "^0.544.0",
     "next": "^15.5.9",

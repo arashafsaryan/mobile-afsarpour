@@ -1,14 +1,25 @@
 import Header from '@/components/navigation/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
+import JsonLd from '@/components/seo/JsonLd';
+import { getPublicCatalog } from '@/lib/server/catalog';
+import { buildGraph, buildStoreSchema, buildWebsiteSchema } from '@/lib/seo';
+import { ownerImages } from '@/utils/assets';
+
+export const dynamic = 'force-dynamic';
 
 export default function SiteLayout({ children }) {
+  const products = getPublicCatalog();
+  const logoSrc = ownerImages.logo;
+  const siteSchema = buildGraph([buildStoreSchema({ logo: logoSrc }), buildWebsiteSchema()]);
+
   return (
     <>
+      <JsonLd data={siteSchema} />
       <a href="#main-content" className="srOnly">
         رفتن به محتوای اصلی
       </a>
-      <Header />
+      <Header products={products} logoSrc={logoSrc} />
       <main id="main-content">{children}</main>
       <Footer />
       <FloatingWhatsApp />

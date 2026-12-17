@@ -66,9 +66,9 @@ function AdminShell({ children }) {
     return <FullPageLoader label="در حال انتقال به صفحه ورود…" />;
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setMobileOpen(false);
-    logout();
+    await logout();
     router.replace('/admin');
   };
 
@@ -87,7 +87,7 @@ function AdminShell({ children }) {
         </main>
         <footer className={styles.footer}>
           <span>موبایل افسرپور · پنل مدیریت</span>
-          <span className={styles.footerPreview}>نسخه پیش‌نمایش رابط کاربری</span>
+          <span className={styles.footerPreview}>متصل به فروشگاه</span>
         </footer>
       </div>
     </div>

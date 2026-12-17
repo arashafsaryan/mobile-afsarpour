@@ -125,8 +125,8 @@ export default function AdminSidebar({ open, onClose, onLogout }) {
           <div className={styles.previewNote}>
             <span className={styles.previewDot} aria-hidden="true" />
             <span>
-              نسخه پیش‌نمایش
-              <small>تغییرات فعلاً در همین مرورگر ذخیره می‌شود.</small>
+              نسخه فروشگاه
+              <small>تغییرات روی سرور ذخیره می‌شود.</small>
             </span>
           </div>
 

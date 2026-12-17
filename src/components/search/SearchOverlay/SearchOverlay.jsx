@@ -13,8 +13,7 @@ import {
   LayoutGrid,
   FileText,
 } from 'lucide-react';
-import { searchLocal, searchSuggestions } from '@/utils/search';
-import { searchIndex } from '@/utils/search';
+import { buildSearchIndex, searchLocal, searchSuggestions } from '@/utils/search';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import styles from './SearchOverlay.module.css';
 
@@ -25,7 +24,7 @@ const typeIcon = {
   page: FileText,
 };
 
-export default function SearchOverlay({ onClose }) {
+export default function SearchOverlay({ onClose, products = [] }) {
   const router = useRouter();
   const inputRef = useRef(null);
   const prefersReduced = useReducedMotion();
@@ -34,10 +33,14 @@ export default function SearchOverlay({ onClose }) {
 
   useLockBodyScroll(true);
 
-  const results = useMemo(() => searchLocal(query, 9), [query]);
+  const searchIndex = useMemo(
+    () => buildSearchIndex(products.length > 0 ? products : undefined),
+    [products],
+  );
+  const results = useMemo(() => searchLocal(query, 9, searchIndex), [query, searchIndex]);
   const popular = useMemo(
     () => searchIndex.filter((item) => item.type === 'product').slice(0, 3),
-    []
+    [searchIndex]
   );
 
   useEffect(() => {

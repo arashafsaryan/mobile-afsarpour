@@ -9,15 +9,21 @@ import WhyUs from "@/components/home/WhyUs/WhyUs";
 import Testimonials from "@/components/home/Testimonials/Testimonials";
 import WhatsAppBanner from "@/components/home/WhatsAppBanner/WhatsAppBanner";
 import { ownerImages } from "@/utils/assets";
+import { getPublicCatalog } from "@/lib/server/catalog";
+
+export const dynamic = "force-dynamic";
 
 export default function HomePage() {
+  const products = getPublicCatalog();
+  const featured = products.filter((product) => product.featured).slice(0, 4);
+
   return (
     <>
-      <Hero portraitSrc="/images/owner/hero-portrait.webp" />;
+      <Hero portraitSrc={ownerImages.hero || "/images/owner/hero-portrait.webp"} />
       <BrandStrip />
-      <FeaturedProducts />
+      <FeaturedProducts products={featured} />
       <CategoryShowcase />
-      <AccessoriesShowcase />
+      <AccessoriesShowcase products={products} />
       <RepairFeature />
       <AboutFeature />
       <WhyUs />

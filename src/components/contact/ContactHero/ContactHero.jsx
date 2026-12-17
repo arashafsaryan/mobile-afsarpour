@@ -1,4 +1,4 @@
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import { site } from "@/config/site";
 import { buildWhatsAppLink, contactInquiryMessage } from "@/utils/whatsapp";
@@ -50,6 +50,16 @@ export default function ContactHero() {
               <MessageCircle size={18} strokeWidth={1.9} />
               پیام در واتس‌اپ
             </a>
+
+            <a
+              href={site.rubika}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.secondary} ${styles.rubika}`}
+            >
+              <Send size={17} strokeWidth={1.9} />
+              پیام در روبیکا
+            </a>
           </div>
 
           <div className={styles.details}>
@@ -71,9 +81,24 @@ export default function ContactHero() {
 
               <div className={styles.detailContent}>
                 <span className={styles.detailLabel}>ساعات کاری</span>
-                <span className={styles.detailValue} data-placeholder="true">
-                  {site.hoursPlaceholder}
-                </span>
+                <span className={styles.detailValue}>{site.hours}</span>
+              </div>
+            </div>
+
+            <div className={styles.detailItem}>
+              <span className={styles.detailIcon}>
+                <Mail size={18} strokeWidth={1.8} />
+              </span>
+
+              <div className={styles.detailContent}>
+                <span className={styles.detailLabel}>ایمیل</span>
+                <a
+                  href={`mailto:${site.email}`}
+                  className={`${styles.detailValue} ${styles.detailLink}`}
+                  dir="ltr"
+                >
+                  {site.email}
+                </a>
               </div>
             </div>
           </div>
@@ -114,6 +139,16 @@ export default function ContactHero() {
             >
               <MessageCircle size={16} strokeWidth={1.9} />
               گفتگو در واتس‌اپ
+            </a>
+
+            <a
+              href={site.rubika}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.cardWa}
+            >
+              <Send size={15} strokeWidth={1.9} />
+              گفتگو در روبیکا
             </a>
           </div>
 

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpLeft, Check, Sparkles } from "lucide-react";
 import ProductArt from "@/components/common/ProductArt/ProductArt";
 import Reveal from "@/components/common/Reveal/Reveal";
-import { products } from "@/data/products";
 import { formatPrice, toPersianDigits } from "@/utils/format";
 import styles from "./AccessoriesShowcase.module.css";
 
@@ -19,7 +18,7 @@ const categoryLabels = {
   cases: "محافظ و گلس",
 };
 
-export default function AccessoriesShowcase() {
+export default function AccessoriesShowcase({ products = [] }) {
   const pickSlugs = ["anker-65w-charger", "jbl-tune-buds", "smart-watch-band"];
   const picks = pickSlugs
     .map((slug) => products.find((product) => product.slug === slug))
@@ -99,7 +98,17 @@ export default function AccessoriesShowcase() {
                   </div>
 
                   <div className={styles.tileArt}>
-                    <ProductArt type={product.art} accent={product.accent} />
+                    {product.images?.[0]?.url ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={product.images[0].url}
+                        alt={product.name}
+                        className={styles.tilePhoto}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <ProductArt type={product.art} accent={product.accent} />
+                    )}
                   </div>
 
                   <div className={styles.tileFooter}>

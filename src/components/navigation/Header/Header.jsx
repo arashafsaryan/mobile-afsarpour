@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,7 +13,7 @@ import SearchOverlay from "@/components/search/SearchOverlay/SearchOverlay";
 import MobileMenu from "@/components/navigation/MobileMenu/MobileMenu";
 import styles from "./Header.module.css";
 
-export default function Header() {
+export default function Header({ products = [], logoSrc = "" }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -35,8 +36,19 @@ export default function Header() {
             className={styles.brand}
             aria-label={`${site.name} — صفحه اصلی`}
           >
-            <span className={styles.mark} aria-hidden="true">
-              <span>MA</span>
+            <span className={styles.mark} data-logo={Boolean(logoSrc)} aria-hidden="true">
+              {logoSrc ? (
+                <Image
+                  src={logoSrc}
+                  alt=""
+                  width={38}
+                  height={38}
+                  className={styles.logoImage}
+                  priority
+                />
+              ) : (
+                <span>MA</span>
+              )}
             </span>
             <span className={styles.brandText}>
               <span className={styles.brandName}>{site.name}</span>
@@ -104,7 +116,11 @@ export default function Header() {
 
       <AnimatePresence>
         {searchOpen ? (
-          <SearchOverlay key="search" onClose={() => setSearchOpen(false)} />
+          <SearchOverlay
+            key="search"
+            products={products}
+            onClose={() => setSearchOpen(false)}
+          />
         ) : null}
       </AnimatePresence>
     </>

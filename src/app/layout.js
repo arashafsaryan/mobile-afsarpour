@@ -1,5 +1,6 @@
 import localFont from 'next/font/local';
 import { site } from '@/config/site';
+import { ownerImages } from '@/utils/assets';
 import './globals.css';
 
 const vazirmatn = localFont({
@@ -16,8 +17,13 @@ const vazirmatn = localFont({
   fallback: ['Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
 });
 
+const logoSrc = ownerImages.logo;
+const ogImage = logoSrc || ownerImages.store || '/images/owner/store.webp';
+const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
 export const metadata = {
   metadataBase: new URL(site.url),
+  applicationName: site.name,
   title: {
     default: `${site.name} | خرید موبایل و تعمیرات تخصصی در دهدشت`,
     template: `%s | ${site.name}`,
@@ -29,28 +35,70 @@ export const metadata = {
     'فروشگاه موبایل دهدشت',
     'تعمیرات موبایل دهدشت',
     'لوازم جانبی موبایل',
+    'خرید موبایل کهگیلویه و بویراحمد',
+    'تعمیر گوشی دهدشت',
+    'آیفون در دهدشت',
+    'سامسونگ در دهدشت',
+    'شارژر و هندزفری دهدشت',
   ],
-  alternates: { canonical: '/' },
+  authors: [{ name: site.owner, url: site.url }],
+  creator: site.owner,
+  publisher: site.name,
+  category: 'technology',
+  alternates: {
+    canonical: '/',
+  },
   openGraph: {
     type: 'website',
     locale: site.locale,
     url: site.url,
     siteName: site.name,
-    title: `${site.name} | انتخابی هوشمندانه، تجربه‌ای متفاوت`,
+    title: `${site.name} | ${site.tagline}`,
     description: site.description,
+    images: [
+      {
+        url: ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.tagline}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: site.name,
+    title: `${site.name} | ${site.tagline}`,
     description: site.description,
+    images: [ogImage],
   },
-  robots: { index: true, follow: true },
+  icons: {
+    icon: logoSrc || '/icon.svg',
+    apple: logoSrc || '/icon.svg',
+  },
+  manifest: '/manifest.webmanifest',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  ...(verification ? { verification: { google: verification } } : {}),
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: true,
+  },
 };
 
 export const viewport = {
   themeColor: '#0B0B0D',
   width: 'device-width',
   initialScale: 1,
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }) {

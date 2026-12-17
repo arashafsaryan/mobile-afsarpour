@@ -127,6 +127,17 @@
   color: var(--color-gold);
 }
 
+.rubika {
+  border-color: rgba(124, 110, 245, 0.4);
+  background: rgba(124, 110, 245, 0.1);
+  color: #b7afff;
+}
+
+.rubika:hover {
+  border-color: rgba(124, 110, 245, 0.7);
+  color: #d3ceff;
+}
+
 .address {
   font-size: 0.7rem;
   color: rgba(245, 245, 243, 0.4);

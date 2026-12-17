@@ -59,6 +59,23 @@
   direction: ltr;
 }
 
+.mark[data-logo='true'] {
+  padding: 0;
+  overflow: hidden;
+  background: #0b0b0d;
+}
+
+.logoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.emailText {
+  word-break: break-all;
+}
+
 .brandName {
   display: block;
   font-size: 1.02rem;
@@ -156,6 +173,28 @@
 .ctaText {
   font-size: 0.88rem;
   color: rgba(245, 245, 243, 0.78);
+}
+
+.middleActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ctaRubika {
+  border-color: rgba(124, 110, 245, 0.4);
+  background: rgba(124, 110, 245, 0.12);
+  color: #b7afff;
+}
+
+.ctaRubika:hover {
+  background: rgba(124, 110, 245, 0.2);
+  border-color: rgba(124, 110, 245, 0.65);
+}
+
+.socialRubika {
+  color: #b7afff;
 }
 
 .cta {
