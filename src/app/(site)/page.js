@@ -6,7 +6,6 @@ import AccessoriesShowcase from "@/components/home/AccessoriesShowcase/Accessori
 import RepairFeature from "@/components/home/RepairFeature/RepairFeature";
 import AboutFeature from "@/components/home/AboutFeature/AboutFeature";
 import WhyUs from "@/components/home/WhyUs/WhyUs";
-import Testimonials from "@/components/home/Testimonials/Testimonials";
 import WhatsAppBanner from "@/components/home/WhatsAppBanner/WhatsAppBanner";
 import { ownerImages } from "@/utils/assets";
 import { getPublicCatalog } from "@/lib/server/catalog";
@@ -27,7 +26,6 @@ export default function HomePage() {
       <RepairFeature />
       <AboutFeature />
       <WhyUs />
-      <Testimonials />
       <WhatsAppBanner />
     </>
   );

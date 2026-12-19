@@ -99,8 +99,9 @@
 .mark[data-logo='true'] {
   padding: 0;
   overflow: hidden;
-  background: #0b0b0d;
-  border-color: rgba(214, 183, 122, 0.5);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .logoImage {

@@ -51,7 +51,7 @@ npm start
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | حساب مدیر اولیه |
 | `DATA_DIR` | مسیر دیسک پایدار برای دیتابیس (پیش‌فرض: `data`) |
 | `UPLOAD_DIR` | مسیر ذخیره تصاویر (پیش‌فرض: `data/uploads`) |
-| `NEXT_PUBLIC_RUBIKA_URL` | لینک روبیکا (پیش‌فرض: `https://rubika.ir/09178448738`) |
+| `NEXT_PUBLIC_RUBIKA_URL` | لینک روبیکا (پیش‌فرض: `https://rubika.ir/rsalan2000`) |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | کد تأیید گوگل سرچ کنسول (اختیاری) |
 
 > در هاست، `DATA_DIR` و `UPLOAD_DIR` را روی دیسک پایدار قرار دهید تا محصولات و تصاویر بعد از
@@ -85,7 +85,7 @@ src/components/products/  ProductCard، ProductExplorer، ProductGallery، Produ
 src/components/services/  بخش‌های صفحه خدمات
 src/components/about/     بخش‌های صفحه درباره ما
 src/components/contact/   بخش‌های صفحه تماس
-src/data/                 داده اولیه محصولات، دسته‌ها، برندها، خدمات، نظرات، منو
+src/data/                 داده اولیه محصولات، دسته‌ها، برندها، خدمات، منو
 src/config/               اطلاعات فروشگاه و تنظیمات حرکت
 src/hooks/                هوک‌های جستجو، فیلتر، قفل اسکرول و مدیریت محصولات
 src/lib/server/           دیتابیس، احراز هویت، اعتبارسنجی و کاتالوگ سمت سرور
@@ -104,7 +104,6 @@ scripts/create-admin.mjs  ساخت یا تغییر رمز حساب مدیر
   فقط داده اولیه برای ساخت اولیه دیتابیس است.
 - **دسته‌ها و برندها:** `src/data/categories.js` و `src/data/brands.js`
 - **خدمات و سوالات متداول:** `src/data/services.js`
-- **نظرات مشتریان:** `src/data/testimonials.js` (محتوای فعلی نمونه است)
 - **اطلاعات فروشگاه (تلفن، آدرس، ایمیل، ساعات کاری، واتس‌اپ، روبیکا):** `src/config/site.js`
 
 ساعات کاری فروشگاه: شنبه تا پنجشنبه، ۹ تا ۱۳ و ۱۶ تا ۲۱.

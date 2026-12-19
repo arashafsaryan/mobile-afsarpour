@@ -12,6 +12,7 @@ import {
   Wrench,
   LayoutGrid,
   FileText,
+  X,
 } from 'lucide-react';
 import { buildSearchIndex, searchLocal, searchSuggestions } from '@/utils/search';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
@@ -121,7 +122,8 @@ export default function SearchOverlay({ onClose, products = [] }) {
             autoComplete="off"
           />
           <button type="button" className={styles.esc} onClick={onClose} aria-label="بستن">
-            Esc
+            <X size={17} strokeWidth={2} className={styles.closeIcon} aria-hidden="true" />
+            <span className={styles.escText}>Esc</span>
           </button>
         </div>
 

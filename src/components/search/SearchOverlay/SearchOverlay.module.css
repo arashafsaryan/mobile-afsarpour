@@ -73,8 +73,16 @@
   border-color: rgba(245, 245, 243, 0.3);
 }
 
+.closeIcon {
+  display: none;
+}
+
 .body {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 0.65rem;
 }
 
@@ -246,18 +254,52 @@
 @media (max-width: 640px) {
   .overlay {
     padding: 0;
-    align-items: flex-end;
+    align-items: stretch;
   }
 
   .panel {
     width: 100%;
-    max-height: 88vh;
-    border-radius: 20px 20px 0 0;
-    border-inline: none;
-    border-block-end: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .inputRow {
+    padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 1rem 0.85rem;
+  }
+
+  .input {
+    font-size: 1rem;
+  }
+
+  .esc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .escText {
+    display: none;
+  }
+
+  .closeIcon {
+    display: block;
+  }
+
+  .result {
+    padding: 0.8rem 0.75rem;
   }
 
   .resultType {
     display: none;
+  }
+
+  .footer {
+    padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
   }
 }

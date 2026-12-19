@@ -15,6 +15,7 @@ import {
   User,
   Wrench,
 } from "lucide-react";
+import { site } from "@/config/site";
 import { buildWhatsAppLink } from "@/utils/whatsapp";
 import { toPersianDigits } from "@/utils/format";
 import styles from "./ContactForm.module.css";
@@ -270,6 +271,19 @@ export default function ContactForm() {
           اطلاعات شما در سایت ذخیره نمی‌شود و متن پیام مستقیماً در واتس‌اپ برای
           شما ساخته می‌شود.
         </p>
+      </div>
+
+      <div className={styles.altContact}>
+        <span className={styles.altText}>ترجیح می‌دهید در روبیکا پیام بدهید؟</span>
+        <a
+          href={site.rubika}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.rubikaLink}
+        >
+          <Send size={13} strokeWidth={2} aria-hidden="true" />
+          <span>پیام در روبیکا ({site.rubikaHandle})</span>
+        </a>
       </div>
 
       {submitted ? (

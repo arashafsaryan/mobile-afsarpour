@@ -1,5 +1,5 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mobile-afsarpour.example').replace(/\/+$/, '');
-const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || 'https://rubika.ir/09178448738';
+const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || 'https://rubika.ir/rsalan2000';
 const openingDays = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 
 export const site = {
@@ -13,6 +13,7 @@ export const site = {
   phoneDisplay: '09178448738',
   whatsapp: '989178448738',
   rubika: rubikaUrl,
+  rubikaHandle: 'rsalan2000',
   email: 'ahmadreza.a5182479@gmail.com',
   address: 'دهدشت، روبه‌روی شهرداری',
   city: 'دهدشت',
