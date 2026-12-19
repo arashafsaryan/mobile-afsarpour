@@ -266,12 +266,12 @@ export default function ContactForm() {
         <div className={styles.actions}>
           <button type="submit" className={styles.submit}>
             <Send size={16} strokeWidth={2} className={styles.submitIcon} />
-            <span>آماده‌سازی پیام در واتس‌اپ</span>
+            <span> آماده سازی پیام در واتس‌اپ</span>
           </button>
 
           <RubikaLink className={styles.rubikaBtn} aria-label={`پیام در روبیکا (${site.rubikaHandle})`}>
             <Send size={15} strokeWidth={2} aria-hidden="true" />
-            <span>پیام در روبیکا</span>
+            <span> آماده سازی پیام در روبیکا</span>
           </RubikaLink>
         </div>
 
