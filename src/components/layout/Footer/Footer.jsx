@@ -10,6 +10,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
+import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import { navigation } from '@/data/navigation';
 import { site } from '@/config/site';
 import { ownerImages } from '@/utils/assets';
@@ -101,16 +102,11 @@ export default function Footer() {
               واتس‌اپ موبایل افسرپور
               <ArrowUpLeft size={15} strokeWidth={1.8} />
             </a>
-            <a
-              href={site.rubika}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.cta} ${styles.ctaRubika}`}
-            >
+            <RubikaLink className={`${styles.cta} ${styles.ctaRubika}`}>
               <Send size={16} strokeWidth={1.8} />
               روبیکا موبایل افسرپور
               <ArrowUpLeft size={15} strokeWidth={1.8} />
-            </a>
+            </RubikaLink>
           </div>
         </div>
 
@@ -128,15 +124,12 @@ export default function Footer() {
             >
               <MessageCircle size={16} strokeWidth={1.7} />
             </a>
-            <a
-              href={site.rubika}
-              target="_blank"
-              rel="noopener noreferrer"
+            <RubikaLink
               aria-label="روبیکا موبایل افسرپور"
               className={`${styles.social} ${styles.socialRubika}`}
             >
               <Send size={15} strokeWidth={1.7} />
-            </a>
+            </RubikaLink>
             <a
               href={`tel:${site.phone}`}
               aria-label="تماس تلفنی"

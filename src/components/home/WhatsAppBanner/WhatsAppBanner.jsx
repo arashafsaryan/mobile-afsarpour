@@ -1,5 +1,6 @@
 import { ArrowUpLeft, MessageCircle, Phone, Send } from 'lucide-react';
 import Reveal from '@/components/common/Reveal/Reveal';
+import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import { site } from '@/config/site';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
 import styles from './WhatsAppBanner.module.css';
@@ -40,15 +41,10 @@ export default function WhatsAppBanner() {
               گفتگو در واتس‌اپ
               <ArrowUpLeft size={15} strokeWidth={2} />
             </a>
-            <a
-              href={site.rubika}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.secondary} ${styles.rubika}`}
-            >
+            <RubikaLink className={`${styles.secondary} ${styles.rubika}`}>
               <Send size={16} strokeWidth={1.8} />
               گفتگو در روبیکا
-            </a>
+            </RubikaLink>
             <a href={`tel:${site.phone}`} className={styles.secondary}>
               <Phone size={17} strokeWidth={1.8} />
               <span dir="ltr">{site.phoneDisplay}</span>

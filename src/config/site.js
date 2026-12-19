@@ -1,5 +1,6 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mobile-afsarpour.example').replace(/\/+$/, '');
-const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || 'https://rubika.ir/rsalan2000';
+const rubikaHandle = 'rsalan2000';
+const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || `https://rubika.ir/${rubikaHandle}`;
 const openingDays = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 
 export const site = {
@@ -13,7 +14,9 @@ export const site = {
   phoneDisplay: '09178448738',
   whatsapp: '989178448738',
   rubika: rubikaUrl,
-  rubikaHandle: 'rsalan2000',
+  rubikaHandle,
+  // Deep link that opens the chat with this username inside the Rubika app.
+  rubikaDeepLink: `rubika://r.rubika.ir/${rubikaHandle}`,
   email: 'ahmadreza.a5182479@gmail.com',
   address: 'دهدشت، روبه‌روی شهرداری',
   city: 'دهدشت',

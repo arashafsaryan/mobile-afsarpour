@@ -1,5 +1,6 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
+import RubikaLink from "@/components/common/RubikaLink/RubikaLink";
 import { site } from "@/config/site";
 import { buildWhatsAppLink, contactInquiryMessage } from "@/utils/whatsapp";
 import { ownerImages } from "@/utils/assets";
@@ -51,15 +52,10 @@ export default function ContactHero() {
               پیام در واتس‌اپ
             </a>
 
-            <a
-              href={site.rubika}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles.secondary} ${styles.rubika}`}
-            >
+            <RubikaLink className={`${styles.secondary} ${styles.rubika}`}>
               <Send size={17} strokeWidth={1.9} />
               پیام در روبیکا
-            </a>
+            </RubikaLink>
           </div>
 
           <div className={styles.details}>
@@ -141,15 +137,10 @@ export default function ContactHero() {
               گفتگو در واتس‌اپ
             </a>
 
-            <a
-              href={site.rubika}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.cardWa}
-            >
+            <RubikaLink className={styles.cardWa}>
               <Send size={15} strokeWidth={1.9} />
               گفتگو در روبیکا
-            </a>
+            </RubikaLink>
           </div>
 
           <span className={styles.cardDecoration} aria-hidden="true" />
