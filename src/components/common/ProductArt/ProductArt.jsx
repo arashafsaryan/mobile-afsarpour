@@ -4,7 +4,7 @@ import styles from './ProductArt.module.css';
  * Lightweight SVG "studio" render for each product type.
  * Keeps the catalog independent of external photography while staying premium.
  */
-export default function ProductArt({ type = 'phone', accent = '#d6b77a', className = '' }) {
+export default function ProductArt({ type = 'phone', accent = '#93c5fd', className = '' }) {
   const id = `art-${type}-${accent.replace('#', '')}`;
 
   return (

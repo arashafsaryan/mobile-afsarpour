@@ -16,9 +16,9 @@
   overflow: hidden;
   background: radial-gradient(
     ellipse at 76% 22%,
-    #1a1714 0%,
-    #0b0b0e 52%,
-    #060608 100%
+    var(--surface-2) 0%,
+    var(--surface-solid) 52%,
+    var(--bg) 100%
   );
 }
 
@@ -26,8 +26,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(245, 245, 243, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 245, 243, 0.028) 1px, transparent 1px);
+    linear-gradient(rgba(var(--ink-rgb), 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--ink-rgb), 0.028) 1px, transparent 1px);
   background-size: 76px 76px;
   mask-image: radial-gradient(ellipse at 52% 38%, #000 18%, transparent 76%);
   pointer-events: none;
@@ -43,8 +43,8 @@
   max-height: 680px;
   background: radial-gradient(
     circle,
-    rgba(255, 145, 20, 0.14) 0%,
-    rgba(214, 183, 122, 0.04) 45%,
+    rgba(var(--accent-rgb), 0.14) 0%,
+    rgba(var(--accent-rgb), 0.04) 45%,
     transparent 70%
   );
   filter: blur(28px);
@@ -59,7 +59,7 @@
   height: 65vh;
   background: linear-gradient(
     160deg,
-    rgba(214, 183, 122, 0.08),
+    rgba(var(--accent-rgb), 0.08),
     transparent 65%
   );
   transform: rotate(-18deg);
@@ -71,8 +71,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 115%, rgba(6, 6, 8, 0.96), transparent 58%),
-    radial-gradient(ellipse at 50% -15%, rgba(6, 6, 8, 0.65), transparent 50%);
+    radial-gradient(ellipse at 50% 115%, rgba(var(--panel-rgb), 0.96), transparent 58%),
+    radial-gradient(ellipse at 50% -15%, rgba(var(--panel-rgb), 0.65), transparent 50%);
   pointer-events: none;
 }
 
@@ -103,26 +103,26 @@
   gap: 0.55rem;
   padding: 0.42rem 0.95rem 0.42rem 0.85rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(214, 183, 122, 0.32);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
   background: linear-gradient(
     135deg,
-    rgba(214, 183, 122, 0.11) 0%,
-    rgba(24, 22, 18, 0.72) 100%
+    rgba(var(--accent-rgb), 0.11) 0%,
+    rgba(var(--panel-rgb), 0.72) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 200, 0.14),
-    0 8px 24px rgba(0, 0, 0, 0.32);
+    inset 0 1px 0 rgba(var(--accent-rgb), 0.14),
+    0 8px 24px rgba(var(--shadow-rgb), 0.32);
   font-size: 0.74rem;
   font-weight: 500;
-  color: #edd8a6;
+  color: var(--accent);
 }
 
 .liveDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #ff9d2e;
-  box-shadow: 0 0 8px rgba(255, 157, 46, 0.65);
+  background: var(--accent-hover);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.65);
   animation: pulseDot 2.6s ease-in-out infinite;
 }
 
@@ -149,7 +149,7 @@
   font-weight: 850;
   line-height: 1.24;
   letter-spacing: -0.025em;
-  color: #f7f7f5;
+  color: var(--text);
 }
 
 .titleLine {
@@ -161,10 +161,10 @@
   color: transparent;
   background: linear-gradient(
     105deg,
-    #fff0cc 0%,
-    #e5c17b 38%,
-    #ff9d3b 75%,
-    #ffe3a8 100%
+    var(--accent) 0%,
+    var(--accent) 38%,
+    var(--accent-hover) 75%,
+    var(--accent) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -175,11 +175,11 @@
   max-width: 34.5rem;
   font-size: clamp(0.92rem, 1.04vw, 1.04rem);
   line-height: 2;
-  color: #a9a9ae;
+  color: var(--text-muted);
 }
 
 .ownerName {
-  color: #ece7db;
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -212,18 +212,18 @@
 }
 
 .primaryCta {
-  background: linear-gradient(135deg, #ffc168 0%, #ff931e 55%, #e67600 100%);
-  color: #160b00;
+  background: var(--btn-gradient);
+  color: var(--on-accent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 14px 34px -8px rgba(255, 138, 0, 0.35);
+    inset 0 1px 0 rgba(var(--ink-rgb), 0.45),
+    0 14px 34px -8px rgba(var(--accent-rgb), 0.35);
 }
 
 .primaryCta:hover {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 20px 44px -8px rgba(255, 138, 0, 0.46);
+    inset 0 1px 0 rgba(var(--ink-rgb), 0.55),
+    0 20px 44px -8px rgba(var(--accent-rgb), 0.46);
 }
 
 .ctaIconWrap {
@@ -233,7 +233,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(22, 11, 0, 0.14);
+  background: rgba(var(--panel-rgb), 0.14);
   transition: transform 0.25s ease;
 }
 
@@ -242,10 +242,10 @@
 }
 
 .secondaryCta {
-  border: 1px solid rgba(245, 245, 243, 0.16);
-  color: #f3f3f1;
-  background: rgba(255, 255, 255, 0.035);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--ink-rgb), 0.16);
+  color: var(--text);
+  background: rgba(var(--ink-rgb), 0.035);
+  box-shadow: inset 0 1px 0 rgba(var(--ink-rgb), 0.06);
 }
 
 .secondaryIcon {
@@ -254,9 +254,9 @@
 }
 
 .secondaryCta:hover {
-  border-color: rgba(214, 183, 122, 0.52);
-  background: rgba(214, 183, 122, 0.08);
-  color: #f7e6be;
+  border-color: rgba(var(--accent-rgb), 0.52);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -277,7 +277,7 @@
   align-items: center;
   gap: 0.45rem;
   font-size: 0.78rem;
-  color: #c8c5bd;
+  color: var(--text-muted);
 }
 
 .trustItem svg {
@@ -292,7 +292,7 @@
   align-items: center;
   gap: 0.85rem;
   padding-block-start: 0.9rem;
-  border-block-start: 1px solid rgba(245, 245, 243, 0.09);
+  border-block-start: 1px solid rgba(var(--ink-rgb), 0.09);
 }
 
 .quickItem {
@@ -300,12 +300,12 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8rem;
-  color: rgba(245, 245, 243, 0.7);
+  color: rgba(var(--ink-rgb), 0.7);
   transition: color 0.2s ease;
 }
 
 .quickItem:hover {
-  color: #f1d89c;
+  color: var(--accent);
 }
 
 .quickIcon {
@@ -315,8 +315,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(214, 183, 122, 0.08);
-  border: 1px solid rgba(214, 183, 122, 0.2);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   color: var(--color-gold);
 }
 
@@ -328,7 +328,7 @@
 .divider {
   width: 1px;
   height: 16px;
-  background: rgba(245, 245, 243, 0.14);
+  background: rgba(var(--ink-rgb), 0.14);
 }
 
 /* --- پرتره آزاد بدون کادر و بدون کارد --- */
@@ -347,8 +347,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 42%,
-    rgba(214, 183, 122, 0.16) 0%,
-    rgba(255, 140, 10, 0.07) 48%,
+    rgba(var(--accent-rgb), 0.16) 0%,
+    rgba(var(--accent-rgb), 0.07) 48%,
     transparent 74%
   );
   filter: blur(36px);
@@ -366,16 +366,16 @@
   width: 100%;
   -webkit-mask-image: linear-gradient(
     to bottom,
-    #000 0%,
-    #000 68%,
-    rgba(0, 0, 0, 0.45) 86%,
+    var(--bg) 0%,
+    var(--bg) 68%,
+    rgba(var(--shadow-rgb), 0.45) 86%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
-    #000 0%,
-    #000 68%,
-    rgba(0, 0, 0, 0.45) 86%,
+    var(--bg) 0%,
+    var(--bg) 68%,
+    rgba(var(--shadow-rgb), 0.45) 86%,
     transparent 100%
   );
   will-change: transform;
@@ -393,8 +393,8 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    #060608 0%,
-    rgba(6, 6, 8, 0.78) 18%,
+    var(--bg) 0%,
+    rgba(var(--panel-rgb), 0.78) 18%,
     transparent 38%
   );
   pointer-events: none;
@@ -415,12 +415,12 @@
 .identityName {
   font-size: 0.96rem;
   font-weight: 700;
-  color: #f7f2e6;
+  color: var(--accent);
 }
 
 .identityRole {
   font-size: 0.7rem;
-  color: rgba(232, 208, 154, 0.8);
+  color: rgba(var(--accent-rgb), 0.8);
 }
 
 /* --- نشان‌های مینیمال پایین --- */
@@ -441,7 +441,7 @@
 .repairNote {
   inset-block-end: 0.55rem;
   inset-inline-start: 0;
-  border-block-end: 1px solid rgba(214, 183, 122, 0.32);
+  border-block-end: 1px solid rgba(var(--accent-rgb), 0.32);
 }
 
 .waNote {
@@ -460,7 +460,7 @@
 }
 
 .noteGreenIcon {
-  color: #5ee892;
+  color: var(--success);
   flex-shrink: 0;
 }
 
@@ -474,13 +474,13 @@
 .noteTitle {
   font-size: 0.76rem;
   font-weight: 700;
-  color: #f5f5f3;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .noteSub {
   font-size: 0.64rem;
-  color: #9f9fa6;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -494,7 +494,7 @@
   align-items: center;
   gap: 0.55rem;
   font-size: 0.65rem;
-  color: rgba(245, 245, 243, 0.38);
+  color: rgba(var(--ink-rgb), 0.38);
 }
 
 .mouse {
@@ -503,7 +503,7 @@
   width: 18px;
   height: 28px;
   border-radius: 10px;
-  border: 1px solid rgba(214, 183, 122, 0.32);
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
   padding-block-start: 5px;
 }
 

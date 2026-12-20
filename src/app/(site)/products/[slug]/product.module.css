@@ -16,26 +16,26 @@
   gap: 0.45rem;
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill, 999px);
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(245, 245, 243, 0.08);
+  background: rgba(var(--ink-rgb), 0.025);
+  border: 1px solid rgba(var(--ink-rgb), 0.08);
   font-size: 0.72rem;
-  color: rgba(245, 245, 243, 0.48);
+  color: rgba(var(--ink-rgb), 0.48);
 }
 
 .breadcrumb a {
-  color: rgba(245, 245, 243, 0.65);
+  color: rgba(var(--ink-rgb), 0.65);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .breadcrumb a:hover,
 .breadcrumb a:focus-visible {
-  color: var(--color-gold, #d6b77a);
+  color: var(--color-gold, var(--accent));
   outline: none;
 }
 
 .breadcrumb span[aria-current] {
-  color: var(--color-white, #f7f7f5);
+  color: var(--color-white, var(--text));
   font-weight: 600;
 }
 
@@ -76,14 +76,14 @@
   align-items: center;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #f0d394;
+  color: var(--accent);
   padding: 0.28rem 0.75rem;
   border-radius: var(--radius-pill, 999px);
-  border: 1px solid rgba(214, 183, 122, 0.34);
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
   background: linear-gradient(
     135deg,
-    rgba(214, 183, 122, 0.14),
-    rgba(255, 147, 30, 0.05)
+    rgba(var(--accent-rgb), 0.14),
+    rgba(var(--accent-rgb), 0.05)
   );
 }
 
@@ -92,11 +92,11 @@
   align-items: center;
   font-size: 0.72rem;
   font-weight: 500;
-  color: rgba(245, 245, 243, 0.62);
+  color: rgba(var(--ink-rgb), 0.62);
   padding: 0.26rem 0.7rem;
   border-radius: var(--radius-pill, 999px);
-  border: 1px solid rgba(245, 245, 243, 0.1);
-  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  background: rgba(var(--ink-rgb), 0.025);
   text-decoration: none;
   transition:
     border-color 0.2s ease,
@@ -106,9 +106,9 @@
 
 .category:hover,
 .category:focus-visible {
-  border-color: rgba(214, 183, 122, 0.45);
-  background: rgba(214, 183, 122, 0.07);
-  color: #f3d79b;
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.07);
+  color: var(--accent);
   outline: none;
 }
 
@@ -124,7 +124,7 @@
   font-weight: 850;
   line-height: 1.32;
   letter-spacing: -0.02em;
-  color: var(--color-white, #f7f7f5);
+  color: var(--color-white, var(--text));
 }
 
 .latin {
@@ -132,7 +132,7 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: rgba(245, 245, 243, 0.42);
+  color: rgba(var(--ink-rgb), 0.42);
   direction: ltr;
 }
 
@@ -143,15 +143,15 @@
   gap: 0.75rem;
   padding: 1rem 1.15rem;
   border-radius: 16px;
-  border: 1px solid rgba(214, 183, 122, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   background:
     radial-gradient(
       ellipse 85% 60% at 90% 10%,
-      rgba(255, 147, 30, 0.09),
+      rgba(var(--accent-rgb), 0.09),
       transparent 65%
     ),
-    linear-gradient(160deg, rgba(24, 24, 29, 0.9), rgba(14, 14, 18, 0.92));
-  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.07);
+    linear-gradient(160deg, rgba(var(--panel-rgb), 0.9), rgba(var(--panel-rgb), 0.92));
+  box-shadow: inset 0 1px 0 rgba(var(--accent-rgb), 0.07);
 }
 
 .priceRow {
@@ -164,22 +164,22 @@
 .price {
   font-size: clamp(1.45rem, 2.5vw, 1.95rem);
   font-weight: 850;
-  color: #f5d693;
+  color: var(--accent);
   letter-spacing: -0.01em;
 }
 
 .oldPrice {
   font-size: 0.86rem;
-  color: rgba(245, 245, 243, 0.38);
+  color: rgba(var(--ink-rgb), 0.38);
   text-decoration: line-through;
 }
 
 .discountBadge {
   padding: 0.22rem 0.6rem;
   border-radius: var(--radius-pill, 999px);
-  background: rgba(255, 147, 30, 0.16);
-  border: 1px solid rgba(255, 165, 45, 0.38);
-  color: #ffb866;
+  background: rgba(var(--accent-rgb), 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  color: var(--accent-hover);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -190,7 +190,7 @@
   align-items: center;
   gap: 0.75rem 1.15rem;
   padding-block-start: 0.65rem;
-  border-block-start: 1px solid rgba(245, 245, 243, 0.07);
+  border-block-start: 1px solid rgba(var(--ink-rgb), 0.07);
 }
 
 .status {
@@ -199,11 +199,11 @@
   gap: 0.42rem;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6ce29a;
+  color: var(--success);
 }
 
 .status[data-instock="false"] {
-  color: #ff9d9d;
+  color: var(--danger);
 }
 
 .statusMuted {
@@ -211,11 +211,11 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.74rem;
-  color: rgba(245, 245, 243, 0.62);
+  color: rgba(var(--ink-rgb), 0.62);
 }
 
 .statusMuted svg {
-  color: var(--color-gold, #d6b77a);
+  color: var(--color-gold, var(--accent));
   flex-shrink: 0;
 }
 
@@ -223,7 +223,7 @@
   margin: 0;
   font-size: 0.92rem;
   line-height: 2;
-  color: var(--color-muted, #a7a7b0);
+  color: var(--color-muted, var(--text-muted));
 }
 
 /* --- رنگ‌ها --- */
@@ -238,7 +238,7 @@
 .colorsLabel {
   font-size: 0.74rem;
   font-weight: 600;
-  color: rgba(245, 245, 243, 0.56);
+  color: rgba(var(--ink-rgb), 0.56);
 }
 
 .colorChips {
@@ -255,16 +255,16 @@
   font-weight: 500;
   padding: 0.34rem 0.75rem;
   border-radius: var(--radius-pill, 999px);
-  border: 1px solid rgba(245, 245, 243, 0.12);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(245, 245, 243, 0.86);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
+  background: rgba(var(--ink-rgb), 0.03);
+  color: rgba(var(--ink-rgb), 0.86);
 }
 
 .colorDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-gold, #d6b77a);
+  background: var(--color-gold, var(--accent));
   flex-shrink: 0;
 }
 
@@ -280,8 +280,8 @@
   margin-block-start: 0.25rem;
   padding: 0.95rem 1.05rem;
   border-radius: 14px;
-  border: 1px solid rgba(214, 183, 122, 0.18);
-  background: rgba(214, 183, 122, 0.04);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+  background: rgba(var(--accent-rgb), 0.04);
 }
 
 .promiseItem {
@@ -289,7 +289,7 @@
   align-items: center;
   gap: 0.6rem;
   font-size: 0.76rem;
-  color: rgba(245, 245, 243, 0.78);
+  color: rgba(var(--ink-rgb), 0.78);
   line-height: 1.65;
 }
 
@@ -300,9 +300,9 @@
   height: 28px;
   flex-shrink: 0;
   border-radius: 8px;
-  background: rgba(214, 183, 122, 0.1);
-  border: 1px solid rgba(214, 183, 122, 0.24);
-  color: var(--color-gold, #d6b77a);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.24);
+  color: var(--color-gold, var(--accent));
 }
 
 /* --- بخش مشخصات فنی و توضیحات --- */
@@ -313,16 +313,16 @@
   align-items: start;
   margin-block-start: clamp(3rem, 6vw, 4.75rem);
   padding-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
-  border-block-start: 1px solid rgba(214, 183, 122, 0.14);
+  border-block-start: 1px solid rgba(var(--accent-rgb), 0.14);
 }
 
 .specsBlock,
 .descBlock {
   padding: clamp(1.25rem, 2.4vw, 1.85rem);
   border-radius: 20px;
-  border: 1px solid rgba(245, 245, 243, 0.09);
-  background: linear-gradient(165deg, #16161b 0%, #0e0e12 100%);
-  box-shadow: 0 20px 46px -26px rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(var(--ink-rgb), 0.09);
+  background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface-solid) 100%);
+  box-shadow: 0 20px 46px -26px rgba(var(--shadow-rgb), 0.65);
   min-width: 0;
 }
 
@@ -339,9 +339,9 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(214, 183, 122, 0.1);
-  border: 1px solid rgba(214, 183, 122, 0.25);
-  color: var(--color-gold, #d6b77a);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  color: var(--color-gold, var(--accent));
   flex-shrink: 0;
 }
 
@@ -349,7 +349,7 @@
   margin: 0;
   font-size: 1.12rem;
   font-weight: 800;
-  color: var(--color-white, #f7f7f5);
+  color: var(--color-white, var(--text));
 }
 
 .specs {
@@ -366,29 +366,29 @@
   gap: 1rem;
   padding: 0.85rem 0.95rem;
   border-radius: 12px;
-  border: 1px solid rgba(245, 245, 243, 0.07);
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(var(--ink-rgb), 0.07);
+  background: rgba(var(--ink-rgb), 0.02);
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease;
 }
 
 .specRow:hover {
-  background: rgba(214, 183, 122, 0.05);
-  border-color: rgba(214, 183, 122, 0.22);
+  background: rgba(var(--accent-rgb), 0.05);
+  border-color: rgba(var(--accent-rgb), 0.22);
 }
 
 .specLabel {
   font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(245, 245, 243, 0.56);
+  color: rgba(var(--ink-rgb), 0.56);
   flex-shrink: 0;
 }
 
 .specValue {
   margin: 0;
   font-size: 0.84rem;
-  color: var(--color-white, #f7f7f5);
+  color: var(--color-white, var(--text));
   font-weight: 600;
   text-align: left;
   unicode-bidi: plaintext;
@@ -398,7 +398,7 @@
   margin: 0;
   font-size: 0.9rem;
   line-height: 2.1;
-  color: rgba(245, 245, 243, 0.78);
+  color: rgba(var(--ink-rgb), 0.78);
 }
 
 .descNote {
@@ -408,12 +408,12 @@
   margin-block-start: 1.25rem;
   padding: 0.9rem 1rem;
   border-radius: 12px;
-  border: 1px solid rgba(214, 183, 122, 0.22);
-  background: rgba(214, 183, 122, 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
+  background: rgba(var(--accent-rgb), 0.05);
 }
 
 .noteIcon {
-  color: var(--color-gold, #d6b77a);
+  color: var(--color-gold, var(--accent));
   flex-shrink: 0;
   margin-block-start: 0.2rem;
 }
@@ -422,7 +422,7 @@
   margin: 0;
   font-size: 0.74rem;
   line-height: 1.85;
-  color: rgba(245, 245, 243, 0.64);
+  color: rgba(var(--ink-rgb), 0.64);
 }
 
 /* --- محصولات مرتبط --- */
@@ -507,12 +507,12 @@
     gap: 0.32rem;
     padding: 0.8rem 0.9rem;
     border-radius: 12px;
-    border-inline-start: 2.5px solid rgba(214, 183, 122, 0.55);
+    border-inline-start: 2.5px solid rgba(var(--accent-rgb), 0.55);
   }
 
   .specLabel {
     font-size: 0.7rem;
-    color: rgba(214, 183, 122, 0.82);
+    color: rgba(var(--accent-rgb), 0.82);
   }
 
   .specValue {

@@ -30,14 +30,14 @@
 }
 
 .primary {
-  background: linear-gradient(135deg, #ffa034, var(--color-amber));
-  color: #140c02;
-  box-shadow: 0 12px 30px rgba(255, 138, 0, 0.22);
+  background: var(--btn-gradient);
+  color: var(--on-accent);
+  box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.22);
 }
 
 .primary:hover {
-  box-shadow: 0 16px 40px rgba(255, 138, 0, 0.32);
-  background: linear-gradient(135deg, #ffb057, #ff9419);
+  box-shadow: 0 16px 40px rgba(var(--accent-rgb), 0.32);
+  background: var(--btn-gradient-hover);
 }
 
 .secondary {
@@ -47,24 +47,24 @@
 }
 
 .secondary:hover {
-  border-color: rgba(214, 183, 122, 0.55);
+  border-color: rgba(var(--accent-rgb), 0.55);
   color: var(--color-gold);
-  background: rgba(214, 183, 122, 0.05);
+  background: rgba(var(--accent-rgb), 0.05);
 }
 
 .ghost {
-  background: rgba(245, 245, 243, 0.05);
+  background: rgba(var(--ink-rgb), 0.05);
   color: var(--color-white);
   border-color: transparent;
 }
 
 .ghost:hover {
-  background: rgba(245, 245, 243, 0.09);
+  background: rgba(var(--ink-rgb), 0.09);
 }
 
 .whatsapp {
   background: rgba(37, 211, 102, 0.12);
-  color: #5fe08e;
+  color: var(--success);
   border-color: rgba(37, 211, 102, 0.32);
 }
 
@@ -80,7 +80,7 @@
 }
 
 .dark:hover {
-  background: #000;
+  background: var(--bg);
 }
 
 .icon {

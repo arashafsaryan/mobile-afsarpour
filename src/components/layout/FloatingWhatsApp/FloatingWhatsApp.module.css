@@ -8,11 +8,11 @@
   gap: 0.55rem;
   padding: 0.5rem 0.85rem 0.5rem 0.6rem;
   border-radius: var(--radius-pill);
-  background: rgba(10, 18, 13, 0.85);
+  background: rgba(var(--success-rgb), 0.85);
   border: 1px solid rgba(37, 211, 102, 0.35);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 40px rgba(var(--shadow-rgb), 0.5);
   backdrop-filter: blur(14px);
-  color: #6ce29a;
+  color: var(--success);
 }
 
 .iconWrap {
@@ -22,8 +22,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(140deg, #2fdc78, #1aa85a);
-  color: #04120a;
+  background: var(--wa-gradient);
+  color: var(--wa-ink);
 }
 
 .pulse {
@@ -33,7 +33,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(47, 220, 120, 0.45);
+  background: rgba(var(--success-rgb), 0.45);
   animation: pulse 2.4s ease-out infinite;
 }
 

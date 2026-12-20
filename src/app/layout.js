@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import { site } from '@/config/site';
 import { ownerImages } from '@/utils/assets';
+import ThemeProvider from '@/components/common/ThemeProvider/ThemeProvider';
 import './globals.css';
 
 const vazirmatn = localFont({
@@ -20,6 +21,9 @@ const vazirmatn = localFont({
 const logoSrc = ownerImages.logo;
 const ogImage = logoSrc || ownerImages.store || '/images/owner/store.webp';
 const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+
+/* Runs before first paint. Light is always the default; only a saved choice overrides it. */
+const themeInitScript = `(function(){try{var k='mobile-afsarpour-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -95,16 +99,24 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#0B0B0D',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F8FAFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#111827' },
+  ],
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'dark',
+  colorScheme: 'light dark',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
-      <body>{children}</body>
+    <html lang="fa" dir="rtl" className={vazirmatn.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

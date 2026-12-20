@@ -10,9 +10,9 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(rgba(245, 245, 243, 0.025) 1px, transparent 1px) 0 0 / 100%
+    linear-gradient(rgba(var(--ink-rgb), 0.025) 1px, transparent 1px) 0 0 / 100%
       76px,
-    radial-gradient(ellipse at 72% 15%, #191817 0%, #0b0b0d 65%);
+    radial-gradient(ellipse at 72% 15%, var(--surface-2) 0%, var(--bg) 65%);
 }
 
 .glow {
@@ -22,7 +22,7 @@
   width: 38rem;
   height: 38rem;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 138, 0, 0.12), transparent 68%);
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.12), transparent 68%);
   pointer-events: none;
 }
 
@@ -74,7 +74,7 @@
 
 .lead {
   max-width: 570px;
-  color: rgba(245, 245, 243, 0.63);
+  color: rgba(var(--ink-rgb), 0.63);
   font-size: var(--fs-lead);
   line-height: 2.15;
 }
@@ -106,25 +106,26 @@
 }
 
 .primary {
-  color: #180d00;
-  background: linear-gradient(135deg, #ffb75f, var(--color-amber));
-  box-shadow: 0 10px 30px rgba(255, 138, 0, 0.17);
+  color: var(--on-accent);
+  background: var(--btn-gradient);
+  box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.17);
 }
 
 .primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 15px 35px rgba(255, 138, 0, 0.25);
+  background: var(--btn-gradient-hover);
+  box-shadow: 0 15px 35px rgba(var(--accent-rgb), 0.25);
 }
 
 .phoneNumber {
   padding-inline-start: 0.75rem;
-  border-inline-start: 1px solid rgba(24, 13, 0, 0.22);
+  border-inline-start: 1px solid rgba(var(--panel-rgb), 0.22);
   font-size: 0.8rem;
   font-weight: 700;
 }
 
 .secondary {
-  color: #72e3a0;
+  color: var(--success);
   background: rgba(37, 211, 102, 0.07);
   border: 1px solid rgba(37, 211, 102, 0.25);
 }
@@ -136,14 +137,14 @@
 }
 
 .rubika {
-  color: #b7afff;
-  background: rgba(124, 110, 245, 0.1);
-  border-color: rgba(124, 110, 245, 0.35);
+  color: var(--accent);
+  background: rgba(var(--accent-2-rgb), 0.1);
+  border-color: rgba(var(--accent-2-rgb), 0.35);
 }
 
 .rubika:hover {
-  background: rgba(124, 110, 245, 0.18);
-  border-color: rgba(124, 110, 245, 0.65);
+  background: rgba(var(--accent-2-rgb), 0.18);
+  border-color: rgba(var(--accent-2-rgb), 0.65);
 }
 
 .detailLink {
@@ -180,8 +181,8 @@
   height: 40px;
   border-radius: 12px;
   color: var(--color-gold);
-  background: rgba(214, 183, 122, 0.07);
-  border: 1px solid rgba(214, 183, 122, 0.13);
+  background: rgba(var(--accent-rgb), 0.07);
+  border: 1px solid rgba(var(--accent-rgb), 0.13);
 }
 
 .detailContent {
@@ -192,19 +193,19 @@
 }
 
 .detailLabel {
-  color: rgba(245, 245, 243, 0.43);
+  color: rgba(var(--ink-rgb), 0.43);
   font-size: 0.68rem;
 }
 
 .detailValue {
-  color: rgba(245, 245, 243, 0.88);
+  color: rgba(var(--ink-rgb), 0.88);
   font-size: 0.8rem;
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
 
 .detailValue[data-placeholder="true"] {
-  color: rgba(245, 245, 243, 0.48);
+  color: rgba(var(--ink-rgb), 0.48);
 }
 
 /* Owner card */
@@ -220,16 +221,16 @@
   justify-self: center;
   padding: 0.85rem;
   overflow: hidden;
-  border: 1px solid rgba(214, 183, 122, 0.2);
+  border: 1px solid rgba(var(--accent-rgb), 0.2);
   border-radius: 24px;
   background: linear-gradient(
     145deg,
-    rgba(34, 31, 25, 0.96),
-    rgba(17, 17, 19, 0.98)
+    rgba(var(--panel-rgb), 0.96),
+    rgba(var(--panel-rgb), 0.98)
   );
   box-shadow:
-    0 25px 70px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    0 25px 70px rgba(var(--shadow-rgb), 0.3),
+    inset 0 1px 0 rgba(var(--ink-rgb), 0.035);
 }
 
 .cardPhoto {
@@ -240,7 +241,7 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 17px;
-  background: #222;
+  background: var(--surface-2);
 }
 
 .cardPhoto :global(figure) {
@@ -280,13 +281,13 @@
 }
 
 .cardName {
-  color: #f5f5f3;
+  color: var(--text);
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 750;
 }
 
 .cardRole {
-  color: rgba(245, 245, 243, 0.48);
+  color: rgba(var(--ink-rgb), 0.48);
   font-size: 0.68rem;
   line-height: 1.8;
 }
@@ -309,7 +310,7 @@
   border: 1px solid rgba(37, 211, 102, 0.25);
   border-radius: 12px;
   background: rgba(37, 211, 102, 0.08);
-  color: #72e3a0;
+  color: var(--success);
   font-size: 0.72rem;
   font-weight: 650;
   transition:
@@ -330,7 +331,7 @@
   width: 12rem;
   height: 12rem;
   border-radius: 50%;
-  background: rgba(214, 183, 122, 0.06);
+  background: rgba(var(--accent-rgb), 0.06);
   filter: blur(35px);
   pointer-events: none;
 }

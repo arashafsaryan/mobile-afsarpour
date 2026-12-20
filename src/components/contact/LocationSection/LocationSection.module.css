@@ -16,14 +16,14 @@
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-line);
   overflow: hidden;
-  background: linear-gradient(160deg, #16161a, #0d0d10);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface-solid));
 }
 
 .mapPattern {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(245, 245, 243, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 245, 243, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(var(--ink-rgb), 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--ink-rgb), 0.05) 1px, transparent 1px);
   background-size: 46px 46px;
   opacity: 0.6;
 }
@@ -33,8 +33,8 @@
   inset-block-start: 38%;
   inset-inline: -5%;
   height: 14px;
-  background: rgba(214, 183, 122, 0.12);
-  border-block: 1px dashed rgba(214, 183, 122, 0.3);
+  background: rgba(var(--accent-rgb), 0.12);
+  border-block: 1px dashed rgba(var(--accent-rgb), 0.3);
   transform: rotate(-8deg);
 }
 
@@ -44,7 +44,7 @@
   inset-block-end: -5%;
   inset-inline-start: 62%;
   width: 10px;
-  background: rgba(245, 245, 243, 0.06);
+  background: rgba(var(--ink-rgb), 0.06);
 }
 
 .pin {
@@ -57,9 +57,9 @@
   height: 42px;
   border-radius: 50% 50% 50% 4px;
   transform: rotate(-45deg) translate(-50%, 50%);
-  background: linear-gradient(140deg, #ffab48, var(--color-amber));
-  color: #1a0e00;
-  box-shadow: 0 12px 30px rgba(255, 138, 0, 0.35);
+  background: linear-gradient(140deg, var(--accent-hover), var(--color-amber));
+  color: var(--on-accent);
+  box-shadow: 0 12px 30px rgba(var(--accent-rgb), 0.35);
 }
 
 .pin svg {
@@ -74,7 +74,7 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 1.2rem;
-  background: linear-gradient(to top, rgba(8, 8, 10, 0.95), rgba(8, 8, 10, 0.6) 60%, transparent);
+  background: linear-gradient(to top, rgba(var(--panel-rgb), 0.95), rgba(var(--panel-rgb), 0.6) 60%, transparent);
 }
 
 .mapLabel {
@@ -147,19 +147,19 @@
 
 .rowLabel {
   font-size: 0.72rem;
-  color: rgba(245, 245, 243, 0.4);
+  color: rgba(var(--ink-rgb), 0.4);
   flex-shrink: 0;
 }
 
 .rowValue {
   font-size: 0.8rem;
-  color: rgba(245, 245, 243, 0.85);
+  color: rgba(var(--ink-rgb), 0.85);
   text-align: start;
 }
 
 .rowValue[data-placeholder='true'] {
-  color: rgba(245, 245, 243, 0.45);
-  border-block-end: 1px dashed rgba(245, 245, 243, 0.22);
+  color: rgba(var(--ink-rgb), 0.45);
+  border-block-end: 1px dashed rgba(var(--ink-rgb), 0.22);
 }
 
 @media (max-width: 900px) {

@@ -11,6 +11,7 @@ import { site } from "@/config/site";
 import { useSearchShortcut } from "@/hooks/useSearchShortcut";
 import SearchOverlay from "@/components/search/SearchOverlay/SearchOverlay";
 import MobileMenu from "@/components/navigation/MobileMenu/MobileMenu";
+import ThemeToggle from "@/components/common/ThemeToggle/ThemeToggle";
 import styles from "./Header.module.css";
 
 export default function Header({ products = [], logoSrc = "" }) {
@@ -84,6 +85,8 @@ export default function Header({ products = [], logoSrc = "" }) {
           </nav>
 
           <div className={styles.actions}>
+            <ThemeToggle />
+
             <button
               type="button"
               className={styles.searchButton}

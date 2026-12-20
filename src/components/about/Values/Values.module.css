@@ -1,7 +1,7 @@
 .section {
   padding-block: clamp(3.5rem, 7vw, 6rem);
   border-block-start: 1px solid var(--color-line);
-  background: linear-gradient(180deg, #0d0d0f, #0b0b0d);
+  background: linear-gradient(180deg, var(--surface-solid), var(--bg));
 }
 
 .grid {
@@ -18,13 +18,18 @@
   gap: 0.5rem;
   padding: 1.5rem 1.1rem;
   border-radius: 14px;
-  border: 1px solid var(--color-line);
-  background: rgba(23, 23, 25, 0.4);
-  transition: border-color var(--dur-mid) ease;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  transition: border-color var(--dur-mid) ease, box-shadow var(--dur-mid) ease, transform var(--dur-mid) ease;
 }
 
 .item:hover {
-  border-color: rgba(214, 183, 122, 0.3);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-3px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-deep);
 }
 
 .icon {
@@ -33,8 +38,8 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 1px solid rgba(214, 183, 122, 0.25);
-  background: rgba(214, 183, 122, 0.05);
+  border: 1px solid rgba(var(--accent-rgb), 0.25);
+  background: rgba(var(--accent-rgb), 0.05);
   color: var(--color-gold);
   margin-block-end: 0.3rem;
 }

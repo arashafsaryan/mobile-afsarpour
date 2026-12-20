@@ -11,7 +11,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(245, 245, 243, 0.12);
+  border: 1px solid rgba(var(--ink-rgb), 0.12);
   border-top-color: var(--color-amber);
   animation: spin 0.9s linear infinite;
 }

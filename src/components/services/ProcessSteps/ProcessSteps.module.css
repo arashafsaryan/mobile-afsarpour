@@ -1,7 +1,7 @@
 .section {
   padding-block: clamp(3.5rem, 7vw, 6rem);
   border-block: 1px solid var(--color-line);
-  background: linear-gradient(180deg, #0e0e11, #0b0b0d);
+  background: linear-gradient(180deg, var(--surface-solid), var(--bg));
 }
 
 .steps {
@@ -16,7 +16,7 @@
   flex-direction: column;
   gap: 0.45rem;
   padding-block-start: var(--space-4);
-  border-block-start: 1px solid rgba(214, 183, 122, 0.28);
+  border-block-start: 1px solid rgba(var(--accent-rgb), 0.28);
 }
 
 .stepNum {
@@ -24,7 +24,7 @@
   inset-block-start: -0.85rem;
   inset-inline-start: 0;
   padding-inline-end: 0.5rem;
-  background: #0c0c0e;
+  background: var(--surface-solid);
   font-size: 0.68rem;
   color: var(--color-gold);
   letter-spacing: 0.08em;

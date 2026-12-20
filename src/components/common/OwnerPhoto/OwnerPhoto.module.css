@@ -3,7 +3,7 @@
   width: 100%;
   aspect-ratio: var(--photo-aspect, 3 / 4);
   overflow: hidden;
-  background: radial-gradient(circle at 50% 30%, #26241c, #101013 62%);
+  background: radial-gradient(circle at 50% 30%, var(--surface-3), var(--surface-solid) 62%);
   border-radius: var(--radius-md);
   isolation: isolate;
 }
@@ -25,13 +25,13 @@
   justify-items: center;
   gap: var(--space-3);
   background:
-    radial-gradient(circle at 50% 38%, rgba(255, 138, 0, 0.16), transparent 62%),
+    radial-gradient(circle at 50% 38%, rgba(var(--accent-rgb), 0.16), transparent 62%),
     repeating-linear-gradient(
       135deg,
-      rgba(245, 245, 243, 0.03) 0 1px,
+      rgba(var(--ink-rgb), 0.03) 0 1px,
       transparent 1px 14px
     ),
-    linear-gradient(160deg, #1b1a16, #0c0c0f 70%);
+    linear-gradient(160deg, var(--surface-2), var(--surface-solid) 70%);
   border: 1px solid var(--color-line);
 }
 
@@ -47,7 +47,7 @@
 .plateLabel {
   font-size: var(--fs-xs);
   letter-spacing: 0.42em;
-  color: rgba(245, 245, 243, 0.42);
+  color: rgba(var(--ink-rgb), 0.42);
   direction: ltr;
 }
 
@@ -57,6 +57,6 @@
   bottom: 0;
   padding: var(--space-4);
   font-size: var(--fs-xs);
-  color: rgba(245, 245, 243, 0.78);
-  background: linear-gradient(to top, rgba(6, 6, 8, 0.9), transparent);
+  color: rgba(var(--ink-rgb), 0.78);
+  background: linear-gradient(to top, rgba(var(--panel-rgb), 0.9), transparent);
 }

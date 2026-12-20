@@ -71,11 +71,11 @@
 }
 
 .light .description {
-  color: #5d5d5f;
+  color: var(--text-soft);
 }
 
 .light .eyebrow {
-  color: #a8863f;
+  color: var(--accent);
 }
 
 @media (max-width: 640px) {

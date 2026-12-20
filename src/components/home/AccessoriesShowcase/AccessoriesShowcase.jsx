@@ -75,7 +75,7 @@ export default function AccessoriesShowcase({ products = [] }) {
           {picks.map((product, index) => {
             const badgeText =
               categoryLabels[product.category] || "انتخاب منتخب";
-            const glowColor = product.accent || "#ff931e";
+            const glowColor = product.accent || "var(--accent)";
 
             return (
               <Reveal

@@ -1,14 +1,14 @@
 .section {
   position: relative;
   padding-block: clamp(2.75rem, 5vw, 4.25rem);
-  border-block: 1px solid rgba(214, 183, 122, 0.14);
+  border-block: 1px solid rgba(var(--accent-rgb), 0.14);
   background:
     radial-gradient(
       ellipse 70% 100% at 50% 0%,
-      rgba(214, 183, 122, 0.05),
+      rgba(var(--accent-rgb), 0.05),
       transparent 70%
     ),
-    linear-gradient(180deg, #09090b 0%, #0d0d10 50%, #09090b 100%);
+    linear-gradient(180deg, var(--bg) 0%, var(--surface-solid) 50%, var(--bg) 100%);
   overflow: clip;
   isolation: isolate;
 }
@@ -21,7 +21,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(235, 198, 126, 0.45),
+    rgba(var(--accent-rgb), 0.45),
     transparent
   );
   pointer-events: none;
@@ -48,11 +48,11 @@
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #e6c685;
+  color: var(--accent);
   padding: 0.22rem 0.65rem;
   border-radius: var(--radius-pill, 999px);
-  background: rgba(214, 183, 122, 0.08);
-  border: 1px solid rgba(214, 183, 122, 0.22);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid rgba(var(--accent-rgb), 0.22);
 }
 
 .label {
@@ -62,7 +62,7 @@
   margin: 0;
   font-size: clamp(0.82rem, 1.1vw, 0.92rem);
   font-weight: 600;
-  color: rgba(245, 245, 243, 0.84);
+  color: rgba(var(--ink-rgb), 0.84);
 }
 
 .line {
@@ -70,8 +70,8 @@
   height: 1px;
   background: linear-gradient(
     90deg,
-    var(--color-gold, #d6b77a),
-    rgba(214, 183, 122, 0.25)
+    var(--color-gold, var(--accent)),
+    rgba(var(--accent-rgb), 0.25)
   );
   flex-shrink: 0;
 }
@@ -80,7 +80,7 @@
   margin: 0;
   font-size: 0.72rem;
   line-height: 1.7;
-  color: rgba(245, 245, 243, 0.44);
+  color: rgba(var(--ink-rgb), 0.44);
 }
 
 /* --- نوار متحرک بی‌نقص و روان --- */
@@ -92,15 +92,15 @@
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    #000 9%,
-    #000 91%,
+    var(--bg) 9%,
+    var(--bg) 91%,
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    #000 9%,
-    #000 91%,
+    var(--bg) 9%,
+    var(--bg) 91%,
     transparent 100%
   );
 }
@@ -134,7 +134,7 @@
   padding: 0.65rem 1.35rem;
   border-radius: 14px;
   text-decoration: none;
-  color: rgba(245, 245, 243, 0.36);
+  color: rgba(var(--ink-rgb), 0.36);
   background: transparent;
   border: 1px solid transparent;
   transition:
@@ -146,9 +146,9 @@
 
 .item:hover,
 .item:focus-visible {
-  color: #f6dca3;
-  background: rgba(214, 183, 122, 0.06);
-  border-color: rgba(214, 183, 122, 0.24);
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
+  border-color: rgba(var(--accent-rgb), 0.24);
   transform: translateY(-2px);
   outline: none;
 }
@@ -165,7 +165,7 @@
 .meta {
   font-size: 0.6rem;
   letter-spacing: 0.08em;
-  color: rgba(214, 183, 122, 0.72);
+  color: rgba(var(--accent-rgb), 0.72);
   opacity: 0;
   transform: translateY(2px);
   transition:
@@ -192,8 +192,8 @@
   width: 5px;
   height: 5px;
   transform: rotate(45deg);
-  background: rgba(214, 183, 122, 0.28);
-  border: 1px solid rgba(214, 183, 122, 0.45);
+  background: rgba(var(--accent-rgb), 0.28);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
 }
 
 @keyframes brandScroll {
