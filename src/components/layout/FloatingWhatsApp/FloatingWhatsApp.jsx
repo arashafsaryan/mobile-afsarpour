@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
 import styles from './FloatingWhatsApp.module.css';
@@ -17,21 +16,20 @@ export default function FloatingWhatsApp() {
   }, []);
 
   return (
-    <motion.a
+    <a
       href={buildWhatsAppLink(generalInquiryMessage())}
       target="_blank"
       rel="noopener noreferrer"
       className={styles.float}
+      data-visible={visible}
       aria-label="ارتباط با موبایل افسرپور در واتس‌اپ"
-      initial={false}
-      animate={{ opacity: visible ? 1 : 0, y: visible ? 0 : 16, pointerEvents: visible ? 'auto' : 'none' }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
     >
-      <span className={styles.pulse} aria-hidden="true" />
       <span className={styles.iconWrap}>
-        <MessageCircle size={20} strokeWidth={1.9} />
+        <MessageCircle size={19} strokeWidth={1.9} aria-hidden="true" />
       </span>
       <span className={styles.label}>مشاوره در واتس‌اپ</span>
-    </motion.a>
+    </a>
   );
 }
