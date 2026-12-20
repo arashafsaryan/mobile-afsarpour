@@ -52,7 +52,10 @@ export default function ContactHero() {
               پیام در واتس‌اپ
             </a>
 
-            <RubikaLink className={`${styles.secondary} ${styles.rubika}`}>
+            <RubikaLink
+              message={contactInquiryMessage()}
+              className={`${styles.secondary} ${styles.rubika}`}
+            >
               <Send size={17} strokeWidth={1.9} />
               پیام در روبیکا
             </RubikaLink>
@@ -137,7 +140,7 @@ export default function ContactHero() {
               گفتگو در واتس‌اپ
             </a>
 
-            <RubikaLink className={styles.cardWa}>
+            <RubikaLink message={contactInquiryMessage()} className={styles.cardWa}>
               <Send size={15} strokeWidth={1.9} />
               گفتگو در روبیکا
             </RubikaLink>

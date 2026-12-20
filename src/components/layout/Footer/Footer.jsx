@@ -102,7 +102,10 @@ export default function Footer() {
               واتس‌اپ موبایل افسرپور
               <ArrowUpLeft size={15} strokeWidth={1.8} />
             </a>
-            <RubikaLink className={`${styles.cta} ${styles.ctaRubika}`}>
+            <RubikaLink
+              message={generalInquiryMessage()}
+              className={`${styles.cta} ${styles.ctaRubika}`}
+            >
               <Send size={16} strokeWidth={1.8} />
               روبیکا موبایل افسرپور
               <ArrowUpLeft size={15} strokeWidth={1.8} />
@@ -125,6 +128,7 @@ export default function Footer() {
               <MessageCircle size={16} strokeWidth={1.7} />
             </a>
             <RubikaLink
+              message={generalInquiryMessage()}
               aria-label="روبیکا موبایل افسرپور"
               className={`${styles.social} ${styles.socialRubika}`}
             >

@@ -41,7 +41,10 @@ export default function WhatsAppBanner() {
               گفتگو در واتس‌اپ
               <ArrowUpLeft size={15} strokeWidth={2} />
             </a>
-            <RubikaLink className={`${styles.secondary} ${styles.rubika}`}>
+            <RubikaLink
+              message={generalInquiryMessage()}
+              className={`${styles.secondary} ${styles.rubika}`}
+            >
               <Send size={16} strokeWidth={1.8} />
               گفتگو در روبیکا
             </RubikaLink>

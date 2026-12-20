@@ -3,6 +3,7 @@ import { ArrowRight, Search } from 'lucide-react';
 import Header from '@/components/navigation/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
+import FloatingRubika from '@/components/layout/FloatingRubika/FloatingRubika';
 import { getPublicCatalog } from '@/lib/server/catalog';
 import { ownerImages } from '@/utils/assets';
 import styles from './not-found.module.css';
@@ -50,6 +51,7 @@ export default function NotFound() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <FloatingRubika />
     </>
   );
 }

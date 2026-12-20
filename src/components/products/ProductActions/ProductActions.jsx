@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy, MessageCircle, Phone } from 'lucide-react';
+import { Check, Copy, MessageCircle, Phone, Send } from 'lucide-react';
+import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import { site } from '@/config/site';
 import { buildWhatsAppLink, productInquiryMessage } from '@/utils/whatsapp';
 import { formatNumber } from '@/utils/format';
@@ -9,14 +10,16 @@ import styles from './ProductActions.module.css';
 
 export default function ProductActions({ product }) {
   const [copied, setCopied] = useState(false);
+  const productUrl = `${site.url}/products/${product.slug}`;
+  const rubikaMessage = productInquiryMessage(product, productUrl);
 
   const order = () => {
-    const url = typeof window !== 'undefined' ? window.location.href : `${site.url}/products/${product.slug}`;
+    const url = typeof window !== 'undefined' ? window.location.href : productUrl;
     window.open(buildWhatsAppLink(productInquiryMessage(product, url)), '_blank', 'noopener,noreferrer');
   };
 
   const copyLink = async () => {
-    const url = typeof window !== 'undefined' ? window.location.href : `${site.url}/products/${product.slug}`;
+    const url = typeof window !== 'undefined' ? window.location.href : productUrl;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -44,12 +47,21 @@ export default function ProductActions({ product }) {
         </a>
       </div>
 
+      <RubikaLink
+        message={rubikaMessage}
+        className={styles.rubikaOrder}
+        aria-label={`ثبت سفارش ${product.name} در روبیکا`}
+      >
+        <Send size={17} strokeWidth={1.9} aria-hidden="true" />
+        {product.inStock ? 'ثبت سفارش در روبیکا' : 'پرسش موجودی در روبیکا'}
+      </RubikaLink>
+
       <div className={styles.secondaryRow}>
         <button type="button" className={styles.copy} onClick={copyLink}>
           {copied ? <Check size={14} strokeWidth={2.2} /> : <Copy size={14} strokeWidth={1.8} />}
           {copied ? 'لینک کپی شد' : 'کپی لینک محصول'}
         </button>
-        <span className={styles.note}>پرداخت آنلاین ندارد؛ سفارش در واتس‌اپ نهایی می‌شود.</span>
+        <span className={styles.note}>پرداخت آنلاین ندارد؛ سفارش در واتس‌اپ یا روبیکا نهایی می‌شود.</span>
       </div>
 
       <p className={styles.priceNote}>

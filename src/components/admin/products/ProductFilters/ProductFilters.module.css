@@ -131,6 +131,7 @@
   background: var(--adm-surface);
   border: 1px solid var(--adm-border-strong);
   border-radius: 9px;
+  color-scheme: light;
   box-shadow: var(--adm-shadow-xs);
   transition:
     border-color var(--adm-dur-fast) ease,
@@ -204,6 +205,16 @@
   font-size: var(--adm-fs-xs);
   color: var(--adm-text);
   cursor: pointer;
+}
+
+.select option {
+  background-color: var(--adm-surface);
+  color: var(--adm-ink);
+}
+
+.select option:checked {
+  background-color: var(--adm-accent-soft);
+  color: var(--adm-ink);
 }
 
 .select:focus {

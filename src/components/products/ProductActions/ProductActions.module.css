@@ -38,6 +38,40 @@
   cursor: pointer;
 }
 
+.rubikaOrder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.88rem 1.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(var(--accent-2-rgb), 0.42);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-2-rgb), 0.2) 0%,
+    rgba(var(--accent-2-rgb), 0.08) 100%
+  );
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition:
+    transform var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.rubikaOrder:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--accent-2-rgb), 0.75);
+  box-shadow: 0 14px 32px -12px rgba(var(--accent-2-rgb), 0.45);
+}
+
+.rubikaOrder:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--accent-2-rgb), 0.3);
+}
+
 .call {
   display: grid;
   place-items: center;
@@ -90,12 +124,20 @@
 }
 
 @media (max-width: 480px) {
-  .order {
+  .order,
+  .rubikaOrder {
     font-size: 0.82rem;
     padding-inline: 1rem;
   }
 
   .note {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order:hover:not(:disabled),
+  .rubikaOrder:hover {
+    transform: none;
   }
 }

@@ -53,10 +53,21 @@
   border-radius: inherit;
   background: transparent;
   color: var(--adm-ink);
+  color-scheme: light;
   font-family: var(--adm-font);
   font-size: var(--adm-fs-base);
   line-height: 1.7;
   cursor: pointer;
+}
+
+.select option {
+  background-color: var(--adm-surface);
+  color: var(--adm-ink);
+}
+
+.select option:checked {
+  background-color: var(--adm-accent-soft);
+  color: var(--adm-ink);
 }
 
 .select:focus {

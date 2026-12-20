@@ -18,6 +18,7 @@ import {
 import RubikaLink from "@/components/common/RubikaLink/RubikaLink";
 import { site } from "@/config/site";
 import { buildWhatsAppLink } from "@/utils/whatsapp";
+import { buildRubikaLink } from "@/utils/rubika";
 import { toPersianDigits } from "@/utils/format";
 import styles from "./ContactForm.module.css";
 
@@ -43,6 +44,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [preparedUrl, setPreparedUrl] = useState("");
+  const [preparedChannel, setPreparedChannel] = useState("whatsapp");
 
   const nameInputRef = useRef(null);
   const phoneInputRef = useRef(null);
@@ -83,24 +85,40 @@ export default function ContactForm() {
     }
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const nextErrors = validate();
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) {
-      setSubmitted(false);
-      focusFirstError(nextErrors);
-      return;
-    }
-
-    const message = `سلام، از سایت موبایل افسرپور پیام می‌دهم.\nنام: ${values.name.trim()}\nشماره تماس: ${toEnglishDigits(
+  const buildMessage = () =>
+    `سلام، از سایت موبایل افسرپور پیام می‌دهم.\nنام: ${values.name.trim()}\nشماره تماس: ${toEnglishDigits(
       values.phone.trim(),
     )}\nموضوع: ${values.subject}\nمتن پیام: ${values.message.trim()}`;
 
-    const url = buildWhatsAppLink(message);
+  const validateForSend = () => {
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setSubmitted(false);
+      focusFirstError(nextErrors);
+      return false;
+    }
+    return true;
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (!validateForSend()) return;
+
+    const url = buildWhatsAppLink(buildMessage());
+    setPreparedChannel("whatsapp");
     setPreparedUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
+    setSubmitted(true);
+  };
+
+  const handleRubikaClick = (event) => {
+    if (!validateForSend()) {
+      event.preventDefault();
+      return;
+    }
+    setPreparedChannel("rubika");
+    setPreparedUrl(buildRubikaLink(buildMessage()));
     setSubmitted(true);
   };
 
@@ -269,7 +287,12 @@ export default function ContactForm() {
             <span> آماده سازی پیام در واتس‌اپ</span>
           </button>
 
-          <RubikaLink className={styles.rubikaBtn} aria-label={`پیام در روبیکا (${site.rubikaHandle})`}>
+          <RubikaLink
+            message={buildMessage()}
+            onClick={handleRubikaClick}
+            className={styles.rubikaBtn}
+            aria-label={`پیام در روبیکا (${site.rubikaHandle})`}
+          >
             <Send size={15} strokeWidth={2} aria-hidden="true" />
             <span> آماده سازی پیام در روبیکا</span>
           </RubikaLink>
@@ -296,7 +319,8 @@ export default function ContactForm() {
               className={styles.successIcon}
             />
             <span>
-              پیام شما آماده شد. اگر پنجره واتس‌اپ باز نشد، روی لینک زیر بزنید.
+              پیام شما آماده شد. اگر پنجره {preparedChannel === "rubika" ? "روبیکا" : "واتس‌اپ"} باز
+              نشد، روی لینک زیر بزنید.
             </span>
           </div>
           {preparedUrl ? (
@@ -306,7 +330,7 @@ export default function ContactForm() {
               rel="noopener noreferrer"
               className={styles.reopenLink}
             >
-              <span>باز کردن واتس‌اپ</span>
+              <span>باز کردن {preparedChannel === "rubika" ? "روبیکا" : "واتس‌اپ"}</span>
               <ExternalLink size={13} strokeWidth={2} />
             </a>
           ) : null}

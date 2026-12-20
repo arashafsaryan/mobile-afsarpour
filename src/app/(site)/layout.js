@@ -1,6 +1,7 @@
 import Header from '@/components/navigation/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
+import FloatingRubika from '@/components/layout/FloatingRubika/FloatingRubika';
 import JsonLd from '@/components/seo/JsonLd';
 import { getPublicCatalog } from '@/lib/server/catalog';
 import { buildGraph, buildStoreSchema, buildWebsiteSchema } from '@/lib/seo';
@@ -23,6 +24,7 @@ export default function SiteLayout({ children }) {
       <main id="main-content">{children}</main>
       <Footer />
       <FloatingWhatsApp />
+      <FloatingRubika />
     </>
   );
 }
