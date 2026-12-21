@@ -9,6 +9,8 @@ import { services, repairFaq } from '@/data/services';
 import { site } from '@/config/site';
 import { absoluteUrl, buildBreadcrumbSchema, buildFaqSchema, buildGraph } from '@/lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'خدمات تعمیرات تخصصی موبایل',
   description:

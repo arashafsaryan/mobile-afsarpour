@@ -1,10 +1,32 @@
-import { Check, CircuitBoard, Cpu, SearchCheck, Wrench } from 'lucide-react';
+import Image from 'next/image';
+import {
+  BatteryCharging,
+  Check,
+  CircuitBoard,
+  Droplets,
+  PowerOff,
+  ShieldAlert,
+  Smartphone,
+  Wrench,
+} from 'lucide-react';
 import SectionHeading from '@/components/common/SectionHeading/SectionHeading';
 import Reveal from '@/components/common/Reveal/Reveal';
 import { services } from '@/data/services';
+import { resolveServiceImage } from '@/utils/serviceImages';
 import styles from './ServiceGrid.module.css';
 
-const icons = { Wrench, SearchCheck, CircuitBoard, Cpu };
+const icons = {
+  Droplets,
+  PowerOff,
+  ShieldAlert,
+  Smartphone,
+  CircuitBoard,
+  BatteryCharging,
+  Wrench,
+};
+
+const toPersianNumber = (value) =>
+  String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 
 export default function ServiceGrid() {
   return (
@@ -19,30 +41,62 @@ export default function ServiceGrid() {
         <div className={styles.grid}>
           {services.map((service, index) => {
             const Icon = icons[service.icon] || Wrench;
+            const image = resolveServiceImage(service.image);
+            const number = toPersianNumber(String(index + 1).padStart(2, '0'));
+
             return (
-              <Reveal key={service.slug} delay={index * 0.06} className={styles.cardWrap}>
+              <Reveal key={service.slug} delay={index * 0.05} className={styles.cardWrap}>
                 <article id={service.slug} className={styles.card}>
-                  <div className={styles.cardTop}>
-                    <span className={styles.icon}>
-                      <Icon size={22} strokeWidth={1.5} />
-                    </span>
-                    <span className={styles.index}>{`0${index + 1}`}</span>
+                  <div className={styles.media}>
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={`${service.title} در موبایل افسرپور`}
+                        fill
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                        className={styles.image}
+                      />
+                    ) : (
+                      <div className={styles.placeholder} aria-hidden="true">
+                        <Icon size={46} strokeWidth={1.2} />
+                      </div>
+                    )}
+                    <span className={styles.index}>{number}</span>
                   </div>
-                  <h3 className={styles.title}>{service.title}</h3>
-                  <p className={styles.detail}>{service.detail}</p>
-                  <ul className={styles.points}>
-                    {service.points.map((point) => (
-                      <li key={point}>
-                        <Check size={12} strokeWidth={2.6} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+
+                  <div className={styles.body}>
+                    <div className={styles.head}>
+                      <span className={styles.icon} aria-hidden="true">
+                        <Icon size={20} strokeWidth={1.6} />
+                      </span>
+                      <h3 className={styles.title}>{service.title}</h3>
+                    </div>
+
+                    <p className={styles.summary}>{service.summary}</p>
+
+                    <ul className={styles.points}>
+                      {service.points.map((point) => (
+                        <li key={point}>
+                          <Check size={13} strokeWidth={2.6} aria-hidden="true" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               </Reveal>
             );
           })}
         </div>
+
+        <Reveal delay={0.08}>
+          <p className={styles.note}>
+            <Wrench size={18} strokeWidth={1.9} aria-hidden="true" />
+            <span>
+              برای حل تمام مشکلات سخت‌افزاری گوشی، فقط کافی است به موبایل افسرپور مراجعه کنید.
+            </span>
+          </p>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,10 +1,14 @@
 import Link from "next/link";
 import {
   ArrowLeft,
-  Microscope,
-  SearchCheck,
+  BatteryCharging,
   CircuitBoard,
-  Cpu,
+  Droplets,
+  Microscope,
+  PowerOff,
+  ShieldAlert,
+  Smartphone,
+  Wrench,
 } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import Reveal from "@/components/common/Reveal/Reveal";
@@ -12,7 +16,15 @@ import { services } from "@/data/services";
 import { ownerImages } from "@/utils/assets";
 import styles from "./RepairFeature.module.css";
 
-const icons = { Microscope, SearchCheck, CircuitBoard, Cpu };
+const icons = {
+  Droplets,
+  PowerOff,
+  ShieldAlert,
+  Smartphone,
+  CircuitBoard,
+  BatteryCharging,
+  Wrench,
+};
 const REPAIR_IMAGE_SRC =
   ownerImages?.repair || "/images/owner/repair-workshop.webp";
 
