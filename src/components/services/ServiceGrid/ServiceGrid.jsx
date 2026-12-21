@@ -1,14 +1,19 @@
 import Image from 'next/image';
 import {
+  Apple,
   BatteryCharging,
   Check,
   CircuitBoard,
   Droplets,
   MessageCircle,
   PowerOff,
+  RefreshCw,
   Send,
+  Settings,
   ShieldAlert,
+  ShieldCheck,
   Smartphone,
+  UserRound,
   Wrench,
 } from 'lucide-react';
 import SectionHeading from '@/components/common/SectionHeading/SectionHeading';
@@ -20,30 +25,38 @@ import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
 import styles from './ServiceGrid.module.css';
 
 const icons = {
+  Apple,
+  BatteryCharging,
+  CircuitBoard,
   Droplets,
   PowerOff,
+  RefreshCw,
+  Settings,
   ShieldAlert,
+  ShieldCheck,
   Smartphone,
-  CircuitBoard,
-  BatteryCharging,
+  UserRound,
   Wrench,
 };
 
 const toPersianNumber = (value) =>
   String(value).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 
-export default function ServiceGrid() {
+export default function ServiceGrid({
+  items = services,
+  id = 'services',
+  eyebrow = 'WHAT WE DO',
+  title = 'خدمات تعمیرات',
+  description = 'خدمات در سطح عمومی و بر اساس بررسی دستگاه ارائه می‌شود. برای شرایط دقیق دستگاه خود، تماس بگیرید.',
+  note = '',
+}) {
   return (
-    <section id="services" className={styles.section}>
+    <section id={id} className={styles.section}>
       <div className="container">
-        <SectionHeading
-          eyebrow="WHAT WE DO"
-          title="خدمات تعمیرات"
-          description="خدمات در سطح عمومی و بر اساس بررسی دستگاه ارائه می‌شود. برای شرایط دقیق دستگاه خود، تماس بگیرید."
-        />
+        <SectionHeading eyebrow={eyebrow} title={title} description={description} />
 
         <div className={styles.grid}>
-          {services.map((service, index) => {
+          {items.map((service, index) => {
             const Icon = icons[service.icon] || Wrench;
             const image = resolveServiceImage(service.image);
             const number = toPersianNumber(String(index + 1).padStart(2, '0'));
@@ -114,14 +127,14 @@ export default function ServiceGrid() {
           })}
         </div>
 
-        <Reveal delay={0.08}>
-          <p className={styles.note}>
-            <Wrench size={18} strokeWidth={1.9} aria-hidden="true" />
-            <span>
-              برای حل تمام مشکلات سخت‌افزاری گوشی، فقط کافی است به موبایل افسرپور مراجعه کنید.
-            </span>
-          </p>
-        </Reveal>
+        {note ? (
+          <Reveal delay={0.08}>
+            <p className={styles.note}>
+              <Wrench size={18} strokeWidth={1.9} aria-hidden="true" />
+              <span>{note}</span>
+            </p>
+          </Reveal>
+        ) : null}
       </div>
     </section>
   );

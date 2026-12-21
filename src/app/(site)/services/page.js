@@ -5,7 +5,7 @@ import RepairReasons from '@/components/services/RepairReasons/RepairReasons';
 import FaqAccordion from '@/components/services/FaqAccordion/FaqAccordion';
 import ServiceCTA from '@/components/services/ServiceCTA/ServiceCTA';
 import JsonLd from '@/components/seo/JsonLd';
-import { services, repairFaq } from '@/data/services';
+import { services, softwareServices, repairFaq } from '@/data/services';
 import { site } from '@/config/site';
 import { absoluteUrl, buildBreadcrumbSchema, buildFaqSchema, buildGraph } from '@/lib/seo';
 
@@ -42,7 +42,7 @@ export default function ServicesPage() {
       { name: 'خانه', path: '/' },
       { name: 'خدمات تعمیرات', path: '/services' },
     ]),
-    ...services.map((service) => ({
+    ...[...services, ...softwareServices].map((service) => ({
       '@type': 'Service',
       name: service.title,
       description: service.detail,
@@ -58,7 +58,17 @@ export default function ServicesPage() {
     <>
       <JsonLd data={graph} />
       <ServicesHero />
-      <ServiceGrid />
+      <ServiceGrid
+        note="برای حل تمام مشکلات سخت‌افزاری گوشی، فقط کافی است به موبایل افسرپور مراجعه کنید."
+      />
+      <ServiceGrid
+        id="software-services"
+        items={softwareServices}
+        eyebrow="SOFTWARE SERVICES"
+        title="خدمات نرم‌افزاری"
+        description="از راه‌اندازی اپل آیدی و حساب‌های کاربری تا فلش، رفع مشکلات نرم‌افزاری و مدیریت اطلاعات گوشی."
+        note="برای حل تمام مشکلات نرم‌افزاری گوشی، فقط کافی است به موبایل افسرپور مراجعه کنید."
+      />
       <ProcessSteps />
       <RepairReasons />
       <FaqAccordion />

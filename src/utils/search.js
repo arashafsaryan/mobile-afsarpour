@@ -1,6 +1,6 @@
 import { products as seedProducts } from '@/data/products';
 import { categories as defaultCategories } from '@/data/categories';
-import { services } from '@/data/services';
+import { services, softwareServices } from '@/data/services';
 import { brands } from '@/data/brands';
 import { site } from '@/config/site';
 import { normalizeText } from '@/utils/format';
@@ -32,7 +32,7 @@ export const buildSearchIndex = (
     href: `/products?category=${category.slug}`,
     meta: 'category',
   })),
-  ...services.map((service) => ({
+  ...[...services, ...softwareServices].map((service) => ({
     id: `service-${service.slug}`,
     type: 'service',
     group: 'خدمات',
