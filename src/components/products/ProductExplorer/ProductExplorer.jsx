@@ -1,12 +1,15 @@
 "use client";
 
-import { Filter, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown, Filter, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
 import { categories as defaultCategories } from "@/data/categories";
 import { brands } from "@/data/brands";
 import { useProductFilters } from "@/hooks/useProductFilters";
 import { toPersianDigits } from "@/utils/format";
 import styles from "./ProductExplorer.module.css";
+
+const PAGE_SIZE = 20;
 
 const sortOptions = [
   { value: "featured", label: "پیشنهاد فروشگاه" },
@@ -37,6 +40,15 @@ export default function ProductExplorer({
     filtered,
     reset,
   } = useProductFilters(products, initialCategory, initialQuery);
+
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [query, category, brand, sort, onlyAvailable]);
+
+  const visible = filtered.slice(0, visibleCount);
+  const remaining = filtered.length - visible.length;
 
   const activeFilters = [
     category !== "all",
@@ -169,13 +181,28 @@ export default function ProductExplorer({
       </div>
 
       {filtered.length > 0 ? (
-        <div className={styles.grid}>
-          {filtered.map((product) => (
-            <div key={product.slug} className={styles.gridItem}>
-              <ProductCard product={product} />
+        <>
+          <div className={styles.grid}>
+            {visible.map((product) => (
+              <div key={product.slug} className={styles.gridItem}>
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+
+          {remaining > 0 ? (
+            <div className={styles.moreWrap}>
+              <button
+                type="button"
+                className={styles.moreButton}
+                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+              >
+                نمایش محصولات بیشتر ({toPersianDigits(remaining)})
+                <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+              </button>
             </div>
-          ))}
-        </div>
+          ) : null}
+        </>
       ) : (
         <div className={styles.empty}>
           <Search size={28} strokeWidth={1.4} />
