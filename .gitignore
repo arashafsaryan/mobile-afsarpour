@@ -9,4 +9,4 @@ build
 .vercel
 
 # Local database and uploaded images
-data
+/data
