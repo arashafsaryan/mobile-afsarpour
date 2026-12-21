@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 export default function sitemap() {
   const base = site.url;
   const now = new Date();
-  const pages = ['', '/products', '/services', '/about', '/contact'].map((path) => ({
+  const pages = ['', '/products', '/vpn', '/services', '/about', '/contact'].map((path) => ({
     url: `${base}${path}`,
     lastModified: now,
     changeFrequency: path === '' ? 'weekly' : 'monthly',

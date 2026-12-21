@@ -1,4 +1,5 @@
 import { site } from '@/config/site';
+import { formatNumber } from '@/utils/format';
 
 /** Builds an encoded wa.me link with a Persian pre-filled message. */
 export const buildWhatsAppLink = (message) =>
@@ -16,6 +17,14 @@ export const serviceInquiryMessage = (serviceTitle) =>
   serviceTitle
     ? `سلام، از سایت موبایل افسرپور درباره «${serviceTitle}» سؤال دارم. لطفاً راهنمایی کنید.`
     : 'سلام، از سایت موبایل افسرپور درباره خدمات تعمیرات موبایل سؤال دارم. لطفاً راهنمایی کنید.';
+
+export const vpnOrderMessage = (plan, tier) =>
+  `سلام، از سایت موبایل افسرپور برای خرید «${plan.name}» با حجم ${tier.label} (${formatNumber(
+    tier.price,
+  )} تومان) درخواست ثبت سفارش دارم. لطفاً راهنمایی کنید.`;
+
+export const vpnHelpMessage = () =>
+  'سلام، از سایت موبایل افسرپور درباره انتخاب و خرید فیلترشکن سؤال دارم. لطفاً راهنمایی کنید.';
 
 export const contactInquiryMessage = () =>
   'سلام، از صفحه تماس سایت موبایل افسرپور پیام می‌دهم. لطفاً برای راهنمایی پاسخ دهید.';

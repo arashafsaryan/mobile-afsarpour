@@ -1,4 +1,5 @@
 import ProductExplorer from '@/components/products/ProductExplorer/ProductExplorer';
+import VpnPromoCard from '@/components/vpn/VpnPromoCard/VpnPromoCard';
 import JsonLd from '@/components/seo/JsonLd';
 import { site } from '@/config/site';
 import { getPublicCatalog, getPublicCategories } from '@/lib/server/catalog';
@@ -77,6 +78,7 @@ export default async function ProductsPage({ searchParams }) {
       </section>
 
       <section className={`container ${styles.body}`}>
+        <VpnPromoCard />
         <ProductExplorer
           products={products}
           categories={categories}

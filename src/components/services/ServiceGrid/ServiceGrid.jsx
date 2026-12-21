@@ -4,15 +4,19 @@ import {
   Check,
   CircuitBoard,
   Droplets,
+  MessageCircle,
   PowerOff,
+  Send,
   ShieldAlert,
   Smartphone,
   Wrench,
 } from 'lucide-react';
 import SectionHeading from '@/components/common/SectionHeading/SectionHeading';
 import Reveal from '@/components/common/Reveal/Reveal';
+import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import { services } from '@/data/services';
 import { resolveServiceImage } from '@/utils/serviceImages';
+import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
 import styles from './ServiceGrid.module.css';
 
 const icons = {
@@ -82,6 +86,27 @@ export default function ServiceGrid() {
                         </li>
                       ))}
                     </ul>
+
+                    <div className={styles.actions}>
+                      <a
+                        href={buildWhatsAppLink(serviceInquiryMessage(service.title))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.whatsapp}
+                        aria-label={`پرسش درباره ${service.title} در واتس‌اپ`}
+                      >
+                        <MessageCircle size={15} strokeWidth={1.9} aria-hidden="true" />
+                        پیام در واتس‌اپ
+                      </a>
+                      <RubikaLink
+                        message={serviceInquiryMessage(service.title)}
+                        className={styles.rubika}
+                        aria-label={`پرسش درباره ${service.title} در روبیکا`}
+                      >
+                        <Send size={14} strokeWidth={1.9} aria-hidden="true" />
+                        پیام در روبیکا
+                      </RubikaLink>
+                    </div>
                   </div>
                 </article>
               </Reveal>

@@ -43,6 +43,16 @@ export const buildSearchIndex = (
     meta: 'service',
   })),
   {
+    id: 'page-vpn',
+    type: 'page',
+    group: 'صفحات',
+    title: 'خرید فیلترشکن',
+    subtitle: 'V2Ray و WireGuard · از ۱۰ گیگ تا نامحدود',
+    keywords: ['فیلترشکن', 'فیلتر شکن', 'vpn', 'v2ray', 'wireguard', 'وی پی ان'],
+    href: '/vpn',
+    meta: 'page',
+  },
+  {
     id: 'page-contact',
     type: 'page',
     group: 'صفحات',

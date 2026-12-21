@@ -1,0 +1,464 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(6rem, 12vh, 8.5rem) clamp(3rem, 6vw, 5rem);
+  border-block-end: 1px solid rgba(96, 165, 250, 0.25);
+  background:
+    radial-gradient(90% 120% at 85% 0%, rgba(14, 165, 233, 0.35), transparent 55%),
+    radial-gradient(70% 100% at 0% 100%, rgba(99, 102, 241, 0.35), transparent 60%),
+    linear-gradient(160deg, #06122c 0%, #0b2456 48%, #0a1e44 100%);
+  color: #eaf3ff;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbOne,
+.orbTwo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.7;
+}
+
+.orbOne {
+  inset-block-start: -18%;
+  inset-inline-end: 8%;
+  width: 28rem;
+  height: 28rem;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.5), transparent 62%);
+  animation: floatOne 11s ease-in-out infinite alternate;
+}
+
+.orbTwo {
+  inset-block-end: -30%;
+  inset-inline-start: -6%;
+  width: 26rem;
+  height: 26rem;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.45), transparent 62%);
+  animation: floatTwo 13s ease-in-out infinite alternate;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(80% 80% at 60% 30%, #000 20%, transparent 85%);
+  -webkit-mask-image: radial-gradient(80% 80% at 60% 30%, #000 20%, transparent 85%);
+}
+
+.beam {
+  position: absolute;
+  inset-block-start: -30%;
+  inset-inline-start: 35%;
+  width: 2px;
+  height: 160%;
+  background: linear-gradient(180deg, transparent, rgba(125, 211, 252, 0.55), transparent);
+  transform: rotate(24deg);
+  animation: scan 6s linear infinite;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3, 0.9rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: rgba(8, 25, 60, 0.55);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #7dd3fc;
+  direction: ltr;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: ping 1.8s ease-out infinite;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.accent {
+  display: block;
+  background: linear-gradient(90deg, #7dd3fc, #a5b4fc, #67e8f9, #7dd3fc);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(0.9rem, 1.3vw, 1.02rem);
+  line-height: 2.05;
+  color: rgba(214, 232, 255, 0.82);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-start: 0.4rem;
+}
+
+.primary,
+.secondary,
+.rubika {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: transform var(--dur-mid) var(--ease-soft), background-color var(--dur-mid) ease, border-color var(--dur-mid) ease, box-shadow var(--dur-mid) ease;
+}
+
+.primary {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #fff;
+  box-shadow: 0 16px 34px -14px rgba(56, 189, 248, 0.85);
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px -12px rgba(56, 189, 248, 0.95);
+}
+
+.secondary,
+.rubika {
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  background: rgba(10, 28, 66, 0.55);
+  color: #dbeafe;
+}
+
+.secondary:hover,
+.rubika:hover {
+  border-color: rgba(147, 197, 253, 0.7);
+  background: rgba(20, 48, 104, 0.7);
+}
+
+.arrow {
+  transition: transform var(--dur-mid) var(--ease-soft);
+}
+
+.primary:hover .arrow {
+  transform: translateX(-4px);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: rgba(214, 232, 255, 0.85);
+}
+
+.facts svg {
+  color: #7dd3fc;
+}
+
+/* --- Visual --- */
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+}
+
+.radar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(12rem, 22vw, 16rem);
+  aspect-ratio: 1;
+}
+
+.radarRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  animation: ripple 3.6s ease-out infinite;
+}
+
+.radarRing:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.radarRing:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+.radarCore {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #4f46e5);
+  color: #fff;
+  box-shadow: 0 0 0 10px rgba(56, 189, 248, 0.12), 0 24px 50px -18px rgba(56, 189, 248, 0.9);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.signalCard {
+  position: absolute;
+  inset-block-end: -1rem;
+  inset-inline-start: 0;
+  width: min(17rem, 100%);
+  padding: 0.85rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(147, 197, 253, 0.3);
+  background: rgba(8, 22, 54, 0.78);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: bob 5s ease-in-out infinite alternate;
+}
+
+.signalHead {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  color: #dbeafe;
+}
+
+.signalDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: ping 1.8s ease-out infinite;
+}
+
+.signalTag {
+  margin-inline-start: auto;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(74, 222, 128, 0.15);
+  color: #86efac;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 3.2rem;
+  margin-block: 0.7rem;
+}
+
+.bars span {
+  flex: 1;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #7dd3fc, #2563eb);
+  height: 40%;
+  animation: level 1.6s ease-in-out infinite alternate;
+}
+
+.bars span:nth-child(3n) {
+  animation-delay: 0.15s;
+}
+.bars span:nth-child(3n + 1) {
+  animation-delay: 0.35s;
+}
+.bars span:nth-child(4n) {
+  animation-delay: 0.55s;
+}
+.bars span:nth-child(5n) {
+  animation-delay: 0.75s;
+}
+
+.signalFoot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  color: rgba(191, 219, 254, 0.7);
+}
+
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: -220% center;
+  }
+}
+
+@keyframes floatOne {
+  from {
+    transform: translate3d(-8%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(10%, 12%, 0) scale(1.1);
+  }
+}
+
+@keyframes floatTwo {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(12%, -10%, 0) scale(1.12);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateX(-18rem) rotate(24deg);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(24rem) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes level {
+  from {
+    height: 24%;
+  }
+  to {
+    height: 92%;
+  }
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    min-height: 16rem;
+    padding-block-end: 2rem;
+  }
+
+  .signalCard {
+    inset-inline: 0;
+    margin-inline: auto;
+    animation: none;
+  }
+}
+
+@media (hover: none), (max-width: 1024px), (update: slow) {
+  .primary:hover,
+  .arrow {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary,
+  .rubika,
+  .arrow {
+    transition: none;
+  }
+
+  .orbOne,
+  .orbTwo,
+  .beam,
+  .liveDot,
+  .accent,
+  .radarRing,
+  .radarCore,
+  .signalCard,
+  .signalDot,
+  .bars span {
+    animation: none;
+  }
+
+  .bars span {
+    height: 62%;
+  }
+}

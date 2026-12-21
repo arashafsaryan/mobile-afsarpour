@@ -152,6 +152,55 @@
   flex-shrink: 0;
 }
 
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-block-start: 0.85rem;
+}
+
+.whatsapp,
+.rubika {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background-color var(--dur-mid) ease, border-color var(--dur-mid) ease;
+}
+
+.whatsapp {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+}
+
+.whatsapp:hover {
+  background: var(--accent-hover);
+}
+
+.rubika {
+  border: 1px solid rgba(var(--accent-rgb), 0.32);
+  background: rgba(var(--accent-rgb), 0.06);
+  color: var(--accent-strong);
+}
+
+.rubika:hover {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+@media (max-width: 360px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 .note {
   display: flex;
   align-items: center;
