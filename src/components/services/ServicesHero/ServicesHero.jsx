@@ -1,4 +1,4 @@
-import { ArrowLeft, MessageCircle, Microscope } from "lucide-react";
+import { Code2, Cpu, MessageCircle, Microscope } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import { buildWhatsAppLink, serviceInquiryMessage } from "@/utils/whatsapp";
 import { ownerImages } from "@/utils/assets";
@@ -44,13 +44,14 @@ export default function ServicesHero() {
               <span>پرسش درباره تعمیرات</span>
             </a>
 
+            <a href="#software-services" className={styles.secondary}>
+              <Code2 size={16} strokeWidth={1.9} />
+              <span>خدمات نرم‌افزاری</span>
+            </a>
+
             <a href="#services" className={styles.secondary}>
-              <span>مشاهده خدمات</span>
-              <ArrowLeft
-                size={16}
-                strokeWidth={1.9}
-                className={styles.arrowIcon}
-              />
+              <Cpu size={16} strokeWidth={1.9} />
+              <span>خدمات سخت‌افزاری</span>
             </a>
           </div>
 
