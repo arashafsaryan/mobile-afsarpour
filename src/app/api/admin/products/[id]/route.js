@@ -8,6 +8,7 @@ import {
   updateProductRecord,
 } from '@/lib/server/products';
 import { validateProductPayload } from '@/lib/server/productValidation';
+import { listCategories } from '@/lib/server/categories';
 import { HOMEPAGE_FEATURED_SLUGS } from '@/config/homepage';
 
 export const runtime = 'nodejs';
@@ -54,6 +55,7 @@ export async function PATCH(request, context) {
     products: listAllProducts(),
     id,
     mode: 'edit',
+    categories: listCategories(),
   });
   if (result.formError) return jsonError(result.formError, 400);
   if (result.errors) {

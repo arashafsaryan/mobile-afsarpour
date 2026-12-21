@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import {
   AlertCircle,
   CheckCircle2,
@@ -37,7 +36,24 @@ const subjects = [
 ];
 
 const toEnglishDigits = (value) =>
-  value.replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+  String(value ?? "")
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+
+/** Accepts 09123456789, 9123456789, +989123456789, 00989123456789 and 989123456789. */
+const normalizePhone = (value) => {
+  let digits = toEnglishDigits(String(value || "")).replace(/[\s\-()_.]/g, "");
+  if (digits.startsWith("+")) digits = digits.slice(1);
+  if (digits.startsWith("0098")) {
+    digits = digits.slice(4);
+  } else if (digits.startsWith("98") && digits.length === 12) {
+    digits = digits.slice(2);
+  }
+  if (digits.length === 10 && digits.startsWith("9")) {
+    digits = `0${digits}`;
+  }
+  return digits;
+};
 
 export default function ContactForm() {
   const [values, setValues] = useState(initialValues);
@@ -61,9 +77,10 @@ export default function ContactForm() {
     if (values.name.trim().length < 3) {
       nextErrors.name = "نام خود را کامل بنویسید (حداقل ۳ حرف).";
     }
-    const phone = toEnglishDigits(values.phone.trim());
+    const phone = normalizePhone(values.phone);
     if (!/^09\d{9}$/.test(phone)) {
-      nextErrors.phone = "شماره موبایل را به شکل ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.";
+      nextErrors.phone =
+        "شماره موبایل را به شکل ۰۹۱۲۳۴۵۶۷۸۹ یا +۹۸۹۱۲۳۴۵۶۷۸۹ وارد کنید.";
     }
     if (values.message.trim().length < 10) {
       nextErrors.message = "متن پیام باید حداقل ۱۰ حرف باشد.";
@@ -86,8 +103,8 @@ export default function ContactForm() {
   };
 
   const buildMessage = () =>
-    `سلام، از سایت موبایل افسرپور پیام می‌دهم.\nنام: ${values.name.trim()}\nشماره تماس: ${toEnglishDigits(
-      values.phone.trim(),
+    `سلام، از سایت موبایل افسرپور پیام می‌دهم.\nنام: ${values.name.trim()}\nشماره تماس: ${normalizePhone(
+      values.phone,
     )}\nموضوع: ${values.subject}\nمتن پیام: ${values.message.trim()}`;
 
   const validateForSend = () => {
@@ -191,7 +208,7 @@ export default function ContactForm() {
               value={values.phone}
               onChange={update("phone")}
               className={`${styles.input} ${styles.ltrInput}`}
-              placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+              placeholder="۰۹۱۲۳۴۵۶۷۸۹ یا +۹۸۹۱۲۳۴۵۶۷۸۹"
               dir="ltr"
               inputMode="tel"
               autoComplete="tel"
@@ -305,13 +322,7 @@ export default function ContactForm() {
       </div>
 
       {submitted ? (
-        <motion.div
-          className={styles.success}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          role="status"
-        >
+        <div className={styles.success} role="status">
           <div className={styles.successMain}>
             <CheckCircle2
               size={17}
@@ -334,7 +345,7 @@ export default function ContactForm() {
               <ExternalLink size={13} strokeWidth={2} />
             </a>
           ) : null}
-        </motion.div>
+        </div>
       ) : null}
     </form>
   );

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Phone, Search } from "lucide-react";
 import { navigation } from "@/data/navigation";
 import { site } from "@/config/site";
@@ -14,7 +13,7 @@ import MobileMenu from "@/components/navigation/MobileMenu/MobileMenu";
 import ThemeToggle from "@/components/common/ThemeToggle/ThemeToggle";
 import styles from "./Header.module.css";
 
-export default function Header({ products = [], logoSrc = "" }) {
+export default function Header({ products = [], categories = [], logoSrc = "" }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -73,11 +72,7 @@ export default function Header({ products = [], logoSrc = "" }) {
                 >
                   <span className={styles.linkText}>{item.title}</span>
                   {active ? (
-                    <motion.span
-                      layoutId="nav-indicator"
-                      className={styles.indicator}
-                      transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-                    />
+                    <span className={styles.indicator} aria-hidden="true" />
                   ) : null}
                 </Link>
               );
@@ -117,15 +112,13 @@ export default function Header({ products = [], logoSrc = "" }) {
       {/* داک ناوبری آیکنی پایین صفحه مخصوص موبایل و تبلت */}
       <MobileMenu />
 
-      <AnimatePresence>
-        {searchOpen ? (
-          <SearchOverlay
-            key="search"
-            products={products}
-            onClose={() => setSearchOpen(false)}
-          />
-        ) : null}
-      </AnimatePresence>
+      {searchOpen ? (
+        <SearchOverlay
+          products={products}
+          categories={categories}
+          onClose={() => setSearchOpen(false)}
+        />
+      ) : null}
     </>
   );
 }

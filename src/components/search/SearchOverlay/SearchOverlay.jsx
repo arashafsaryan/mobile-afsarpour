@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
   CornerDownLeft,
@@ -25,18 +24,21 @@ const typeIcon = {
   page: FileText,
 };
 
-export default function SearchOverlay({ onClose, products = [] }) {
+export default function SearchOverlay({ onClose, products = [], categories = [] }) {
   const router = useRouter();
   const inputRef = useRef(null);
-  const prefersReduced = useReducedMotion();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
   useLockBodyScroll(true);
 
   const searchIndex = useMemo(
-    () => buildSearchIndex(products.length > 0 ? products : undefined),
-    [products],
+    () =>
+      buildSearchIndex(
+        products.length > 0 ? products : undefined,
+        categories.length > 0 ? categories : undefined,
+      ),
+    [products, categories],
   );
   const results = useMemo(() => searchLocal(query, 9, searchIndex), [query, searchIndex]);
   const popular = useMemo(
@@ -89,25 +91,15 @@ export default function SearchOverlay({ onClose, products = [] }) {
   const listToRender = query.trim() ? results : popular;
 
   return (
-    <motion.div
+    <div
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
       aria-label="جستجوی سراسری"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
     >
       <button type="button" className={styles.backdrop} onClick={onClose} aria-label="بستن جستجو" />
 
-      <motion.div
-        className={styles.panel}
-        initial={{ opacity: 0, y: prefersReduced ? 0 : -18, scale: prefersReduced ? 1 : 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: prefersReduced ? 0 : -12 }}
-        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-      >
+      <div className={styles.panel}>
         <div className={styles.inputRow}>
           <Search size={18} strokeWidth={1.7} className={styles.inputIcon} />
           <input
@@ -195,7 +187,7 @@ export default function SearchOverlay({ onClose, products = [] }) {
             <ArrowLeft size={14} strokeWidth={1.8} />
           </button>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

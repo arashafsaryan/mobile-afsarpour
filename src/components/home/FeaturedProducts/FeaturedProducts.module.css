@@ -93,6 +93,25 @@
 .gridItem {
   min-width: 0;
   display: flex;
+  animation: featuredIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@keyframes featuredIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gridItem {
+    animation: none;
+  }
 }
 
 .gridItem > * {

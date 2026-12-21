@@ -6,7 +6,6 @@ import './globals.css';
 
 const vazirmatn = localFont({
   src: [
-    { path: './fonts/Vazirmatn-Light.woff2', weight: '300', style: 'normal' },
     { path: './fonts/Vazirmatn-Regular.woff2', weight: '400', style: 'normal' },
     { path: './fonts/Vazirmatn-Medium.woff2', weight: '500', style: 'normal' },
     { path: './fonts/Vazirmatn-SemiBold.woff2', weight: '600', style: 'normal' },
@@ -23,7 +22,7 @@ const ogImage = logoSrc || ownerImages.store || '/images/owner/store.webp';
 const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 /* Runs before first paint. Light is always the default; only a saved choice overrides it. */
-const themeInitScript = `(function(){try{var k='mobile-afsarpour-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();`;
+const themeInitScript = `(function(){try{var k='mobile-afsarpour-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}try{var c=navigator.connection||{};var m=navigator.deviceMemory||8;var h=navigator.hardwareConcurrency||8;if(c.saveData||m<=2||h<=2){document.documentElement.dataset.perf='low';}}catch(e){}})();`;
 
 export const metadata = {
   metadataBase: new URL(site.url),

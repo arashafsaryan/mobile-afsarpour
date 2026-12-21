@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import SectionHeading from '@/components/common/SectionHeading/SectionHeading';
 import { repairFaq } from '@/data/services';
@@ -37,22 +36,20 @@ export default function FaqAccordion() {
                     <Plus size={16} strokeWidth={2} />
                   </span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={`faq-panel-${index}`}
-                      role="region"
-                      aria-labelledby={`faq-trigger-${index}`}
-                      className={styles.answer}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <p>{item.a}</p>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
+                <div
+                  className={styles.answerWrap}
+                  data-open={isOpen}
+                  aria-hidden={!isOpen}
+                >
+                  <div
+                    id={`faq-panel-${index}`}
+                    role="region"
+                    aria-labelledby={`faq-trigger-${index}`}
+                    className={styles.answer}
+                  >
+                    <p>{item.a}</p>
+                  </div>
+                </div>
               </div>
             );
           })}

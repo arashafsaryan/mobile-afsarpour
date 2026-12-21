@@ -1,15 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -25,95 +16,11 @@ import { site } from "@/config/site";
 import { buildWhatsAppLink, generalInquiryMessage } from "@/utils/whatsapp";
 import styles from "./Hero.module.css";
 
-const EASE_LUXURY = [0.16, 1, 0.3, 1];
-
 export default function Hero({
   portraitSrc = "/images/owner/hero-portrait.webp",
 }) {
-  const sectionRef = useRef(null);
-  const stageRef = useRef(null);
-  const prefersReduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const imageY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0%", prefersReduced ? "0%" : "5%"],
-  );
-  const copyY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0%", prefersReduced ? "0%" : "-3%"],
-  );
-  const auraScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, prefersReduced ? 1 : 1.06],
-  );
-
-  const normX = useMotionValue(0);
-  const normY = useMotionValue(0);
-
-  const springX = useSpring(normX, { stiffness: 160, damping: 28, mass: 0.35 });
-  const springY = useSpring(normY, { stiffness: 160, damping: 28, mass: 0.35 });
-
-  const shiftX = useTransform(
-    springX,
-    [-1, 1],
-    prefersReduced ? [0, 0] : [-7, 7],
-  );
-  const tiltY = useTransform(
-    springX,
-    [-1, 1],
-    prefersReduced ? [0, 0] : [-2, 2],
-  );
-  const tiltX = useTransform(
-    springY,
-    [-1, 1],
-    prefersReduced ? [0, 0] : [1.8, -1.8],
-  );
-
-  const handlePointerMove = useCallback(
-    (e) => {
-      if (prefersReduced || !stageRef.current) return;
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      const rect = stageRef.current.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      normX.set(Math.max(-1, Math.min(1, x)));
-      normY.set(Math.max(-1, Math.min(1, y)));
-    },
-    [normX, normY, prefersReduced],
-  );
-
-  const handlePointerLeave = useCallback(() => {
-    normX.set(0);
-    normY.set(0);
-  }, [normX, normY]);
-
-  const lineVariants = {
-    hidden: { opacity: 0, y: prefersReduced ? 0 : 16 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        delay: 0.05 * i,
-        ease: EASE_LUXURY,
-      },
-    }),
-  };
-
   return (
-    <section
-      className={styles.hero}
-      ref={sectionRef}
-      aria-label="معرفی موبایل افسرپور"
-    >
+    <section className={styles.hero} aria-label="معرفی موبایل افسرپور">
       <div className={styles.backdrop} aria-hidden="true">
         <div className={styles.grid} />
         <div className={styles.amberOrb} />
@@ -122,14 +29,8 @@ export default function Hero({
       </div>
 
       <div className={`container ${styles.inner}`}>
-        <motion.div className={styles.copy} style={{ y: copyY }}>
-          <motion.div
-            className={styles.eyebrowWrapper}
-            custom={0}
-            variants={lineVariants}
-            initial="hidden"
-            animate="visible"
-          >
+        <div className={styles.copy}>
+          <div className={styles.eyebrowWrapper}>
             <span className={styles.eyebrow}>
               <span className={styles.liveDot} aria-hidden="true" />
               <Sparkles
@@ -139,57 +40,42 @@ export default function Hero({
               />
               مرجع تخصصی موبایل و تعمیرات · دهدشت
             </span>
-          </motion.div>
+          </div>
 
           <h1 className={styles.title}>
-            <motion.span
-              className={styles.titleLine}
-              custom={1}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
+            <span
+              className={`${styles.titleLine} ${styles.enter}`}
+              style={{ "--enter-delay": "80ms" }}
             >
               موبایل افسرپور؛
-            </motion.span>
-            <motion.span
-              className={styles.titleLine}
-              custom={2}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
+            </span>
+            <span
+              className={`${styles.titleLine} ${styles.enter}`}
+              style={{ "--enter-delay": "140ms" }}
             >
               <span className={styles.accent}>انتخابی هوشمندانه</span>،
-            </motion.span>
-            <motion.span
-              className={styles.titleLine}
-              custom={3}
-              variants={lineVariants}
-              initial="hidden"
-              animate="visible"
+            </span>
+            <span
+              className={`${styles.titleLine} ${styles.enter}`}
+              style={{ "--enter-delay": "200ms" }}
             >
               تجربه‌ای متفاوت
-            </motion.span>
+            </span>
           </h1>
 
-          <motion.p
-            className={styles.description}
-            custom={4}
-            variants={lineVariants}
-            initial="hidden"
-            animate="visible"
+          <p
+            className={`${styles.description} ${styles.enter}`}
+            style={{ "--enter-delay": "260ms" }}
           >
             خرید و فروش انواع گوشی‌های پرچمدار و اقتصادی، قطعات اورجینال و لوازم
             جانبی، همراه با تعمیرات تخصصی؛ با مشاوره مستقیم{" "}
             <strong className={styles.ownerName}>احمدرضا افسرپور</strong> و
             بررسی فنی دقیق پیش از هر تصمیم.
-          </motion.p>
+          </p>
 
-          <motion.div
-            className={styles.actions}
-            custom={5}
-            variants={lineVariants}
-            initial="hidden"
-            animate="visible"
+          <div
+            className={`${styles.actions} ${styles.enter}`}
+            style={{ "--enter-delay": "320ms" }}
           >
             <Link href="/products" className={styles.primaryCta}>
               <span>مشاهده محصولات</span>
@@ -206,14 +92,11 @@ export default function Hero({
               />
               <span>خدمات تعمیرات تخصصی</span>
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className={styles.trustStrip}
-            custom={6}
-            variants={lineVariants}
-            initial="hidden"
-            animate="visible"
+          <div
+            className={`${styles.trustStrip} ${styles.enter}`}
+            style={{ "--enter-delay": "380ms" }}
           >
             <div className={styles.trustItem}>
               <ShieldCheck size={15} strokeWidth={1.9} />
@@ -223,14 +106,11 @@ export default function Hero({
               <CheckCircle2 size={15} strokeWidth={1.9} />
               <span>تست کارگاهی پیش از تحویل</span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className={styles.quickRow}
-            custom={7}
-            variants={lineVariants}
-            initial="hidden"
-            animate="visible"
+          <div
+            className={`${styles.quickRow} ${styles.enter}`}
+            style={{ "--enter-delay": "440ms" }}
           >
             <a href={`tel:${site.phone}`} className={styles.quickItem}>
               <span className={styles.quickIcon}>
@@ -249,38 +129,17 @@ export default function Hero({
               </span>
               <span>{site.address}</span>
             </span>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* پرتره آزاد و بدون کادر */}
         <div className={styles.visual}>
-          <motion.div
-            className={styles.portraitAura}
-            style={{ scale: auraScale }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.85, delay: 0.1 }}
-            aria-hidden="true"
-          />
+          <div className={styles.portraitAura} aria-hidden="true" />
 
-          <motion.div
-            ref={stageRef}
-            className={styles.portraitStage}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-            initial={{ opacity: 0, y: prefersReduced ? 0 : 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.14, ease: EASE_LUXURY }}
-            style={{ y: imageY }}
-          >
-            <motion.div
-              className={styles.portraitFree}
-              style={{
-                x: shiftX,
-                rotateX: tiltX,
-                rotateY: tiltY,
-                transformPerspective: 1000,
-              }}
+          <div className={styles.portraitStage}>
+            <div
+              className={`${styles.portraitFree} ${styles.enter}`}
+              style={{ "--enter-delay": "140ms" }}
             >
               <OwnerPhoto
                 src={portraitSrc}
@@ -291,7 +150,7 @@ export default function Hero({
                 objectPosition="center 14%"
               />
               <div className={styles.edgeBlend} aria-hidden="true" />
-            </motion.div>
+            </div>
 
             <div className={styles.identityLine}>
               <span className={styles.identityName}>احمدرضا افسرپور</span>
@@ -299,13 +158,11 @@ export default function Hero({
                 مدیریت و کارشناس ارشد فنی
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className={styles.repairNote}
-            initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: EASE_LUXURY }}
+          <div
+            className={`${styles.repairNote} ${styles.enter}`}
+            style={{ "--enter-delay": "420ms" }}
           >
             <Microscope
               size={16}
@@ -318,16 +175,14 @@ export default function Hero({
                 عیب‌یابی میکروسکوپی و قطعات اصلی
               </span>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.a
+          <a
             href={buildWhatsAppLink(generalInquiryMessage())}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.waNote}
-            initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.38, ease: EASE_LUXURY }}
+            className={`${styles.waNote} ${styles.enter}`}
+            style={{ "--enter-delay": "480ms" }}
           >
             <MessageCircle
               size={16}
@@ -338,22 +193,20 @@ export default function Hero({
               <span className={styles.noteTitle}>مشاوره مستقیم خرید</span>
               <span className={styles.noteSub}>گفتگو در واتس‌اپ با مدیریت</span>
             </div>
-          </motion.a>
+          </a>
         </div>
       </div>
 
-      <motion.div
-        className={styles.scrollCue}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.65, duration: 0.55 }}
+      <div
+        className={`${styles.scrollCue} ${styles.fadeIn}`}
+        style={{ "--enter-delay": "650ms" }}
         aria-hidden="true"
       >
         <span className={styles.mouse}>
           <span className={styles.wheel} />
         </span>
         <span>کاوش کنید</span>
-      </motion.div>
+      </div>
     </section>
   );
 }

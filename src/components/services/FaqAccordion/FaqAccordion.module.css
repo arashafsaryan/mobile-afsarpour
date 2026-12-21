@@ -58,8 +58,23 @@
   color: var(--color-amber);
 }
 
+.answerWrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.answerWrap[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.answerWrap:not([data-open='true']) .answer {
+  visibility: hidden;
+}
+
 .answer {
   overflow: hidden;
+  min-height: 0;
 }
 
 .answer p {
@@ -68,4 +83,10 @@
   line-height: 2.05;
   color: var(--color-muted);
   max-width: 46rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answerWrap {
+    transition: none;
+  }
 }

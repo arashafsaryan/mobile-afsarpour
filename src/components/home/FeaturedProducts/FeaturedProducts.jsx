@@ -1,43 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Info } from "lucide-react";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
 import styles from "./FeaturedProducts.module.css";
 
-const EASE_LUXURY = [0.16, 1, 0.3, 1];
-
 export default function FeaturedProducts({ products = [] }) {
-  const prefersReduced = useReducedMotion();
   const featured = Array.isArray(products) ? products.slice(0, 4) : [];
 
-  if (!Array.isArray(featured) || featured.length === 0) {
+  if (featured.length === 0) {
     return null;
   }
-
-  const gridVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: prefersReduced ? 0 : 0.08,
-        delayChildren: prefersReduced ? 0 : 0.06,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: prefersReduced ? 0 : 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.65,
-        ease: EASE_LUXURY,
-      },
-    },
-  };
 
   return (
     <section
@@ -68,23 +42,17 @@ export default function FeaturedProducts({ products = [] }) {
           />
         </div>
 
-        <motion.div
-          className={styles.grid}
-          variants={gridVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: "some" }}
-        >
-          {featured.map((product) => (
-            <motion.div
+        <div className={styles.grid}>
+          {featured.map((product, index) => (
+            <div
               key={product.slug}
               className={styles.gridItem}
-              variants={cardVariants}
+              style={{ "--enter-delay": `${index * 70}ms` }}
             >
               <ProductCard product={product} />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         <div className={styles.disclaimerWrap}>
           <p className={styles.disclaimer}>

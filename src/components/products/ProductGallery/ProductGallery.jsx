@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Expand } from 'lucide-react';
 import ProductArt from '@/components/common/ProductArt/ProductArt';
 import { toPersianDigits } from '@/utils/format';
@@ -27,25 +26,19 @@ export default function ProductGallery({ product }) {
         <div className={styles.stage}>
           <span className={styles.stageLabel}>PRODUCT PHOTO</span>
           <span className={styles.counter}>{`${safeIndex + 1} / ${photos.length}`}</span>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.url}
-              className={`${styles.artLayer} ${styles.photoLayer}`}
-              initial={{ opacity: 0, scale: 0.99 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Image
-                src={current.url}
-                alt={`${product.name} — تصویر ${toPersianDigits(safeIndex + 1)}`}
-                fill
-                sizes="(max-width: 900px) 92vw, 520px"
-                className={styles.photo}
-                priority={safeIndex === 0}
-              />
-            </motion.div>
-          </AnimatePresence>
+          <div
+            key={current.url}
+            className={`${styles.artLayer} ${styles.photoLayer}`}
+          >
+            <Image
+              src={current.url}
+              alt={`${product.name} — تصویر ${toPersianDigits(safeIndex + 1)}`}
+              fill
+              sizes="(max-width: 900px) 92vw, 520px"
+              className={styles.photo}
+              priority={safeIndex === 0}
+            />
+          </div>
           {photos.length > 1 ? (
             <span className={styles.zoomHint}>
               <Expand size={12} strokeWidth={1.9} />
@@ -98,23 +91,14 @@ export default function ProductGallery({ product }) {
         <span className={styles.stageGlow} aria-hidden="true" />
         <span className={styles.stageLabel}>STUDIO VIEW</span>
         <span className={styles.counter}>{`${active + 1} / ${views.length}`}</span>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={view.id}
-            className={styles.artLayer}
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        <div key={view.id} className={styles.artLayer}>
+          <div
+            className={styles.artTransform}
+            style={{ transform: `scale(${view.zoom}) rotate(${view.rotate}deg)` }}
           >
-            <div
-              className={styles.artTransform}
-              style={{ transform: `scale(${view.zoom}) rotate(${view.rotate}deg)` }}
-            >
-              <ProductArt type={product.art} accent={product.accent} />
-            </div>
-          </motion.div>
-        </AnimatePresence>
+            <ProductArt type={product.art} accent={product.accent} />
+          </div>
+        </div>
         <span className={styles.zoomHint}>
           <Expand size={12} strokeWidth={1.9} />
           برای تغییر نما، تصویرهای زیر را انتخاب کنید

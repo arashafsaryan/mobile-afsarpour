@@ -1,8 +1,7 @@
 import ProductExplorer from '@/components/products/ProductExplorer/ProductExplorer';
 import JsonLd from '@/components/seo/JsonLd';
 import { site } from '@/config/site';
-import { getCategory } from '@/data/categories';
-import { getPublicCatalog } from '@/lib/server/catalog';
+import { getPublicCatalog, getPublicCategories } from '@/lib/server/catalog';
 import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
 import styles from './products.module.css';
 
@@ -24,8 +23,11 @@ export const metadata = {
 
 export default async function ProductsPage({ searchParams }) {
   const params = await searchParams;
-  const initialCategory = getCategory(params?.category) ? params.category : 'all';
   const products = getPublicCatalog();
+  const categories = getPublicCategories();
+  const initialCategory = categories.some((item) => item.slug === params?.category)
+    ? params.category
+    : 'all';
 
   const graph = buildGraph([
     buildBreadcrumbSchema([
@@ -77,6 +79,7 @@ export default async function ProductsPage({ searchParams }) {
       <section className={`container ${styles.body}`}>
         <ProductExplorer
           products={products}
+          categories={categories}
           initialCategory={initialCategory}
           initialQuery={params?.q || ''}
         />

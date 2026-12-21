@@ -15,9 +15,12 @@ import ProductActions from "@/components/products/ProductActions/ProductActions"
 import ProductCard from "@/components/products/ProductCard/ProductCard";
 import SectionHeading from "@/components/common/SectionHeading/SectionHeading";
 import JsonLd from "@/components/seo/JsonLd";
-import { getPublicCatalogProduct, getRelatedCatalogProducts } from "@/lib/server/catalog";
+import {
+  getPublicCatalogProduct,
+  getPublicCategory,
+  getRelatedCatalogProducts,
+} from "@/lib/server/catalog";
 import { getBrand } from "@/data/brands";
-import { getCategory } from "@/data/categories";
 import { formatPrice, toPersianDigits } from "@/utils/format";
 import { site } from "@/config/site";
 import {
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }) {
   if (!product) return { title: "محصول پیدا نشد", robots: { index: false, follow: false } };
 
   const brand = getBrand(product.brand);
-  const category = getCategory(product.category);
+  const category = getPublicCategory(product.category);
   const images = (product.images || []).map((image) => ({
     url: absoluteUrl(image.url),
     alt: `${product.name}${brand?.titleFa ? ` — ${brand.titleFa}` : ""}`,
@@ -84,7 +87,7 @@ export default async function ProductPage({ params }) {
   if (!product) notFound();
 
   const brand = getBrand(product.brand);
-  const category = getCategory(product.category);
+  const category = getPublicCategory(product.category);
   const related = getRelatedCatalogProducts(product, 4);
   const discountPercent = getDiscountPercent(product.price, product.oldPrice);
   const categoryHref = product.category

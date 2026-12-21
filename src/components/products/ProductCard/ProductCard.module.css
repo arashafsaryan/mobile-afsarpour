@@ -80,7 +80,6 @@
   width: 76%;
   transform: translate3d(0, 0, 0) scale(1);
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
 }
 
 .card:hover .artWrap,
@@ -319,6 +318,20 @@
   }
 
   .card:hover,
+  .card:hover .artWrap,
+  .card:hover .cta,
+  .card:hover .ctaIcon {
+    transform: none;
+  }
+}
+
+/* Touch devices: avoid sticky hover transforms while scrolling */
+@media (hover: none) {
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+
   .card:hover .artWrap,
   .card:hover .cta,
   .card:hover .ctaIcon {

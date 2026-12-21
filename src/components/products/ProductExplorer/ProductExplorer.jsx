@@ -1,9 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Filter, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "@/components/products/ProductCard/ProductCard";
-import { categories } from "@/data/categories";
+import { categories as defaultCategories } from "@/data/categories";
 import { brands } from "@/data/brands";
 import { useProductFilters } from "@/hooks/useProductFilters";
 import { toPersianDigits } from "@/utils/format";
@@ -18,9 +17,12 @@ const sortOptions = [
 
 export default function ProductExplorer({
   products = [],
+  categories = [],
   initialCategory = "all",
   initialQuery = "",
 }) {
+  const categoryList = categories.length > 0 ? categories : defaultCategories;
+
   const {
     query,
     setQuery,
@@ -136,7 +138,7 @@ export default function ProductExplorer({
         >
           همه محصولات
         </button>
-        {categories.map((item) => (
+        {categoryList.map((item) => (
           <button
             key={item.slug}
             type="button"
@@ -155,7 +157,7 @@ export default function ProductExplorer({
         <p className={styles.count}>
           {toPersianDigits(filtered.length)} محصول
           {category !== "all"
-            ? ` در دسته ${categories.find((item) => item.slug === category)?.title}`
+            ? ` در دسته ${categoryList.find((item) => item.slug === category)?.title || ""}`
             : ""}
         </p>
         {activeFilters > 0 ? (
@@ -167,22 +169,13 @@ export default function ProductExplorer({
       </div>
 
       {filtered.length > 0 ? (
-        <motion.div layout className={styles.grid}>
-          <AnimatePresence mode="popLayout">
-            {filtered.map((product) => (
-              <motion.div
-                key={product.slug}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className={styles.grid}>
+          {filtered.map((product) => (
+            <div key={product.slug} className={styles.gridItem}>
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
       ) : (
         <div className={styles.empty}>
           <Search size={28} strokeWidth={1.4} />

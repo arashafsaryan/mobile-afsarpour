@@ -198,6 +198,28 @@
   gap: clamp(0.8rem, 1.6vw, 1.35rem);
 }
 
+.gridItem {
+  min-width: 0;
+  animation: cardIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gridItem {
+    animation: none;
+  }
+}
+
 .empty {
   display: flex;
   flex-direction: column;

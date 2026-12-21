@@ -12,7 +12,22 @@
   border: 1px solid transparent;
   transition: background var(--dur-mid) var(--ease-soft),
     border-color var(--dur-mid) var(--ease-soft), color var(--dur-mid) var(--ease-soft),
-    box-shadow var(--dur-mid) var(--ease-soft);
+    box-shadow var(--dur-mid) var(--ease-soft), transform var(--dur-fast) var(--ease-soft);
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
 }
 
 .md {

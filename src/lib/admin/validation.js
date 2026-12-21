@@ -10,6 +10,27 @@ import {
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_PRICE = 1000000000000;
 
+export const CATEGORY_ICON_OPTIONS = [
+  'Smartphone',
+  'PlugZap',
+  'Headphones',
+  'ShieldCheck',
+  'Layers',
+  'Cable',
+  'Watch',
+];
+
+export const CATEGORY_ART_OPTIONS = [
+  'phone',
+  'charger',
+  'headphones',
+  'glass',
+  'case',
+  'cable',
+  'watch',
+  'holder',
+];
+
 export const hasErrors = (errors = {}) =>
   Object.values(errors).some((message) => Boolean(message));
 
@@ -54,7 +75,7 @@ export const getImageFileError = (file) => {
  * Validates the product form on the client before saving.
  * Returns an object keyed by field name. An empty object means valid.
  */
-export const validateProductForm = (values, { products = [], mode = 'create' } = {}) => {
+export const validateProductForm = (values, { products = [], mode = 'create', categories: categoryList } = {}) => {
   const errors = {};
   const name = String(values.name || '').trim();
   const nameLatin = String(values.nameLatin || '').trim();
@@ -91,7 +112,10 @@ export const validateProductForm = (values, { products = [], mode = 'create' } =
   }
 
   const brandSlugs = brands.map((brand) => brand.slug);
-  const categorySlugs = categories.map((category) => category.slug);
+  const categorySlugs = (Array.isArray(categoryList) && categoryList.length > 0
+    ? categoryList
+    : categories
+  ).map((category) => category.slug);
 
   if (!values.brand || !brandSlugs.includes(values.brand)) {
     errors.brand = 'برند محصول را انتخاب کنید.';
@@ -166,6 +190,54 @@ export const validateProductForm = (values, { products = [], mode = 'create' } =
     errors.images = 'هر محصول حداکثر می‌تواند ۳ تصویر داشته باشد.';
   } else if (mode === 'create' && images.length === 0) {
     errors.images = 'برای محصول جدید حداقل یک تصویر انتخاب کنید.';
+  }
+
+  return errors;
+};
+
+/** Validates the "new category" form in the admin panel. */
+export const validateCategoryForm = (values, { existing = [] } = {}) => {
+  const errors = {};
+  const title = String(values.title || '').trim();
+  const slug = String(values.slug || '').trim();
+  const subtitle = String(values.subtitle || '').trim();
+  const description = String(values.description || '').trim();
+  const icon = String(values.icon || 'Layers');
+  const art = String(values.art || 'phone');
+  const existingSlugs = existing.map((category) => category.slug);
+
+  if (!title) {
+    errors.title = 'نام دسته‌بندی را وارد کنید.';
+  } else if (title.length < 2) {
+    errors.title = 'نام دسته‌بندی باید حداقل ۲ نویسه باشد.';
+  } else if (title.length > 60) {
+    errors.title = 'نام دسته‌بندی نباید بیشتر از ۶۰ نویسه باشد.';
+  }
+
+  if (!slug) {
+    errors.slug = 'نشانی انگلیسی دسته‌بندی را وارد کنید.';
+  } else if (!SLUG_PATTERN.test(slug)) {
+    errors.slug = 'نشانی فقط می‌تواند شامل حروف کوچک انگلیسی، عدد و خط تیره باشد.';
+  } else if (slug.length > 60) {
+    errors.slug = 'نشانی دسته‌بندی نباید بیشتر از ۶۰ نویسه باشد.';
+  } else if (existingSlugs.includes(slug)) {
+    errors.slug = 'این نشانی قبلاً برای دسته‌بندی دیگری استفاده شده است.';
+  }
+
+  if (subtitle.length > 40) {
+    errors.subtitle = 'زیرعنوان نباید بیشتر از ۴۰ نویسه باشد.';
+  }
+
+  if (description.length > 200) {
+    errors.description = 'توضیح کوتاه نباید بیشتر از ۲۰۰ نویسه باشد.';
+  }
+
+  if (!CATEGORY_ICON_OPTIONS.includes(icon)) {
+    errors.icon = 'آیکون دسته‌بندی معتبر نیست.';
+  }
+
+  if (!CATEGORY_ART_OPTIONS.includes(art)) {
+    errors.art = 'تصویر پیش‌فرض دسته‌بندی معتبر نیست.';
   }
 
   return errors;

@@ -11,14 +11,16 @@ import {
 } from 'lucide-react';
 import SectionHeading from '@/components/common/SectionHeading/SectionHeading';
 import Reveal from '@/components/common/Reveal/Reveal';
-import { categories } from '@/data/categories';
+import { categories as defaultCategories } from '@/data/categories';
 import styles from './CategoryShowcase.module.css';
 
 const icons = { Smartphone, PlugZap, Headphones, ShieldCheck, Layers, Cable, Watch };
 
-export default function CategoryShowcase() {
-  const [lead, ...rest] = categories;
-  const LeadIcon = icons[lead.icon];
+export default function CategoryShowcase({ categories = [] }) {
+  const list = categories.length > 0 ? categories : defaultCategories;
+  const [lead, ...rest] = list;
+  if (!lead) return null;
+  const LeadIcon = icons[lead.icon] || Layers;
 
   return (
     <section id="categories" className={styles.section}>
@@ -41,7 +43,7 @@ export default function CategoryShowcase() {
                 <span className={styles.leadTitle}>{lead.title}</span>
                 <span className={styles.leadDesc}>{lead.description}</span>
                 <span className={styles.leadCta}>
-                  مشاهده گوشی‌ها
+                  مشاهده {lead.title}
                   <ArrowUpLeft size={16} strokeWidth={1.9} />
                 </span>
               </span>
@@ -53,7 +55,7 @@ export default function CategoryShowcase() {
 
           <div className={styles.list}>
             {rest.map((category, index) => {
-              const Icon = icons[category.icon];
+              const Icon = icons[category.icon] || Layers;
               return (
                 <Reveal key={category.slug} delay={index * 0.04}>
                   <Link href={`/products?category=${category.slug}`} className={styles.row}>

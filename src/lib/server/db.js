@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Database from 'better-sqlite3';
 import { products as seedProducts } from '@/data/products';
+import { categories as seedCategories } from '@/data/categories';
 
 /**
  * Server-only SQLite storage for the admin catalog and sessions.
@@ -53,6 +54,18 @@ const createSchema = (db) => {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS categories (
+      slug TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      subtitle TEXT NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT '',
+      icon TEXT NOT NULL DEFAULT 'Layers',
+      art TEXT NOT NULL DEFAULT 'phone',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS admin_users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL UNIQUE,
@@ -77,6 +90,7 @@ const createSchema = (db) => {
     );
 
     CREATE INDEX IF NOT EXISTS idx_products_slug ON products(slug);
+    CREATE INDEX IF NOT EXISTS idx_categories_sort ON categories(sort_order);
     CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
     CREATE INDEX IF NOT EXISTS idx_attempts_created ON login_attempts(created_at);
   `);
@@ -132,12 +146,45 @@ const seedProductsIfEmpty = (db) => {
   seedAll(seedProducts);
 };
 
+const seedCategoriesIfEmpty = (db) => {
+  const count = db.prepare('SELECT COUNT(*) AS total FROM categories').get().total;
+  if (count > 0) return;
+
+  const now = new Date().toISOString();
+  const insert = db.prepare(`
+    INSERT INTO categories (
+      slug, title, subtitle, description, icon, art, sort_order, created_at, updated_at
+    ) VALUES (
+      @slug, @title, @subtitle, @description, @icon, @art, @sort_order, @created_at, @updated_at
+    )
+  `);
+
+  const seedAll = db.transaction((items) => {
+    items.forEach((item, index) => {
+      insert.run({
+        slug: item.slug,
+        title: item.title,
+        subtitle: item.subtitle || '',
+        description: item.description || '',
+        icon: item.icon || 'Layers',
+        art: item.art || 'phone',
+        sort_order: index,
+        created_at: now,
+        updated_at: now,
+      });
+    });
+  });
+
+  seedAll(seedCategories);
+};
+
 export const getDb = () => {
   if (!globalThis.__afsarpourDb) {
     fs.mkdirSync(getDataDir(), { recursive: true });
     const db = new Database(DB_FILE);
     createSchema(db);
     seedProductsIfEmpty(db);
+    seedCategoriesIfEmpty(db);
     globalThis.__afsarpourDb = db;
   }
   return globalThis.__afsarpourDb;

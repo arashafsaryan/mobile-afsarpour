@@ -1,7 +1,7 @@
 import { ArrowUpLeft, ImageOff, RefreshCw, Sparkles } from 'lucide-react';
 import AdminBadge from '@/components/admin/ui/AdminBadge/AdminBadge';
 import { brands } from '@/data/brands';
-import { categories } from '@/data/categories';
+import { categories as defaultCategories } from '@/data/categories';
 import { formatToman, parseAmount } from '@/utils/admin/formatPrice';
 import { getDiscountPercent, getPrimaryImage } from '@/utils/admin/productHelpers';
 import styles from './ProductPreview.module.css';
@@ -10,7 +10,7 @@ import styles from './ProductPreview.module.css';
  * Live preview of how the product can appear in the public storefront.
  * It is read-only and never changes the public pages.
  */
-export default function ProductPreview({ product }) {
+export default function ProductPreview({ product, categories = defaultCategories }) {
   const brand = brands.find((item) => item.slug === product.brand);
   const category = categories.find((item) => item.slug === product.category);
   const mainImage = getPrimaryImage(product);

@@ -306,3 +306,32 @@
     padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Lightweight CSS entrance (replaces JS animation) */
+.overlay {
+  animation: searchOverlayIn 0.2s ease both;
+}
+
+.panel {
+  animation: searchPanelIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes searchOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes searchPanelIn {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

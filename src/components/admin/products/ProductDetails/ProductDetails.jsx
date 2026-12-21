@@ -3,13 +3,13 @@ import AdminBadge from '@/components/admin/ui/AdminBadge/AdminBadge';
 import ProductStatus from '@/components/admin/products/ProductStatus/ProductStatus';
 import ProductThumb from '@/components/admin/products/ProductThumb/ProductThumb';
 import { brands } from '@/data/brands';
-import { categories } from '@/data/categories';
+import { categories as defaultCategories } from '@/data/categories';
 import { formatToman } from '@/utils/admin/formatPrice';
 import { getDiscountPercent, getPrimaryImage, isHomepagePinned } from '@/utils/admin/productHelpers';
 import styles from './ProductDetails.module.css';
 
 /** Read-only product summary shown in the "view details" dialog. */
-export default function ProductDetails({ product }) {
+export default function ProductDetails({ product, categories = defaultCategories }) {
   if (!product) return null;
 
   const brand = brands.find((item) => item.slug === product.brand);

@@ -1,5 +1,7 @@
 import { products as seedProducts } from '@/data/products';
+import { categories as seedCategories } from '@/data/categories';
 import { listPublicProducts, findPublicProductBySlug } from '@/lib/server/products';
+import { listCategories } from '@/lib/server/categories';
 
 /** Public storefront catalog read from SQLite, with a safe static fallback. */
 export const getPublicCatalog = () => {
@@ -23,6 +25,20 @@ export const getPublicCatalogProduct = (slug) => {
     return fallback || null;
   }
 };
+
+/** Categories, including any new category the admin added in the panel. */
+export const getPublicCategories = () => {
+  try {
+    const list = listCategories();
+    return Array.isArray(list) && list.length > 0 ? list : seedCategories;
+  } catch (error) {
+    console.error('Failed to load categories from database:', error);
+    return seedCategories;
+  }
+};
+
+export const getPublicCategory = (slug) =>
+  getPublicCategories().find((category) => category.slug === slug) || null;
 
 export const getRelatedCatalogProducts = (product, limit = 4) =>
   getPublicCatalog()

@@ -11,7 +11,7 @@ import ProductDetails from '@/components/admin/products/ProductDetails/ProductDe
 import ProductFilters from '@/components/admin/products/ProductFilters/ProductFilters';
 import ProductTable from '@/components/admin/products/ProductTable/ProductTable';
 import { brands } from '@/data/brands';
-import { categories } from '@/data/categories';
+import { useAdminCategories } from '@/hooks/admin/useAdminCategories';
 import { useAdminProducts } from '@/hooks/admin/useAdminProducts';
 import { useProductFilters } from '@/hooks/admin/useProductFilters';
 import { isHomepagePinned } from '@/utils/admin/productHelpers';
@@ -29,6 +29,7 @@ export default function AdminProductsPage() {
     restoreProduct,
     deleteProduct,
   } = useAdminProducts();
+  const { categories } = useAdminCategories();
 
   const {
     filters,
@@ -169,6 +170,7 @@ export default function AdminProductsPage() {
       <div>
         <ProductTable
           products={paginated}
+          categories={categories}
           loading={loading}
           archiveStatus={archiveStatus}
           busyId={busyId}
@@ -212,7 +214,9 @@ export default function AdminProductsPage() {
           ) : null
         }
       >
-        {detailsProduct ? <ProductDetails product={detailsProduct} /> : null}
+        {detailsProduct ? (
+          <ProductDetails product={detailsProduct} categories={categories} />
+        ) : null}
       </AdminModal>
 
       <AdminConfirmDialog

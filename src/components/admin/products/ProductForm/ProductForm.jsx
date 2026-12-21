@@ -22,6 +22,7 @@ import ProductPreview from '@/components/admin/products/ProductPreview/ProductPr
 import SpecEditor from '@/components/admin/products/SpecEditor/SpecEditor';
 import { brands } from '@/data/brands';
 import { categories } from '@/data/categories';
+import { useAdminCategories } from '@/hooks/admin/useAdminCategories';
 import { hasErrors, validateProductForm } from '@/lib/admin/validation';
 import { digitsOnly, formatAmountInput, parseAmount } from '@/utils/admin/formatPrice';
 import {
@@ -33,10 +34,6 @@ import { toPersianDigits } from '@/utils/format';
 import styles from './ProductForm.module.css';
 
 const brandOptions = brands.map((brand) => ({ value: brand.slug, label: brand.titleFa }));
-const categoryOptions = categories.map((category) => ({
-  value: category.slug,
-  label: category.title,
-}));
 
 function SectionHeader({ icon, title, description }) {
   return (
@@ -73,6 +70,11 @@ export default function ProductForm({
   cancelHref = '/admin/products',
 }) {
   const isEdit = mode === 'edit';
+  const { categories: categoryList } = useAdminCategories();
+  const categoryOptions = categoryList.map((category) => ({
+    value: category.slug,
+    label: category.title,
+  }));
   const [values, setValues] = useState(() => buildInitialValues(initialProduct, mode));
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -134,7 +136,11 @@ export default function ProductForm({
     event.preventDefault();
     if (submitting) return;
 
-    const nextErrors = validateProductForm(values, { products, mode });
+    const nextErrors = validateProductForm(values, {
+      products,
+      mode,
+      categories: categoryList,
+    });
     if (hasErrors(nextErrors)) {
       setErrors(nextErrors);
       setSummaryError(true);
@@ -428,7 +434,7 @@ export default function ProductForm({
         </div>
 
         <div className={styles.sideCol}>
-          <ProductPreview product={values} />
+          <ProductPreview product={values} categories={categoryList} />
         </div>
       </div>
 

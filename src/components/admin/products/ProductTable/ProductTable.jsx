@@ -13,7 +13,7 @@ import AdminEmptyState from '@/components/admin/ui/AdminEmptyState/AdminEmptySta
 import ProductStatus from '@/components/admin/products/ProductStatus/ProductStatus';
 import ProductThumb from '@/components/admin/products/ProductThumb/ProductThumb';
 import { brands } from '@/data/brands';
-import { categories } from '@/data/categories';
+import { categories as defaultCategories } from '@/data/categories';
 import { formatToman } from '@/utils/admin/formatPrice';
 import { isHomepagePinned } from '@/utils/admin/productHelpers';
 import styles from './ProductTable.module.css';
@@ -42,6 +42,7 @@ function TableSkeleton() {
  */
 export default function ProductTable({
   products = [],
+  categories = defaultCategories,
   loading = false,
   archiveStatus = 'active',
   busyId = null,

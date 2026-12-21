@@ -24,12 +24,10 @@ body {
   background-image:
     radial-gradient(ellipse 70% 50% at 85% 0%, var(--page-glow-1), transparent 70%),
     radial-gradient(ellipse 60% 45% at 10% 100%, var(--page-glow-2), transparent 70%);
-  background-attachment: fixed;
   color: var(--text);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   transition:
     background-color var(--theme-dur) var(--ease-soft),
@@ -43,7 +41,6 @@ h4 {
   font-weight: 700;
   line-height: var(--lh-tight);
   letter-spacing: -0.01em;
-  text-wrap: balance;
 }
 
 p {
@@ -120,23 +117,75 @@ ol {
   border: 0;
 }
 
-/* Theme switch: animate color changes without moving layout */
+/* Theme switch: animate only the large surfaces, never every link or input. */
 html[data-theme] body,
 html[data-theme] header,
 html[data-theme] footer,
-html[data-theme] main,
-html[data-theme] section,
-html[data-theme] article,
-html[data-theme] aside,
-html[data-theme] nav,
-html[data-theme] a,
-html[data-theme] button,
-html[data-theme] input,
-html[data-theme] select,
-html[data-theme] textarea {
-  transition-property: background-color, border-color, color, box-shadow;
+html[data-theme] main {
+  transition-property: background-color, border-color, color;
   transition-duration: var(--theme-dur);
   transition-timing-function: var(--ease-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Performance: phones and tablets
+   Backdrop blur and fixed backgrounds are the main cause of scroll jank on
+   low-end phones. On touch devices and small screens we drop the blur, use
+   opaque glass panels, and keep the page background attached to the document.
+--------------------------------------------------------------------------- */
+@media (hover: none), (max-width: 1024px), (update: slow) {
+  :root,
+  :root[data-theme='light'] {
+    --glass-bg: rgba(255, 255, 255, 0.94);
+    --glass-bg-strong: rgba(255, 255, 255, 0.97);
+    --glass-bg-soft: rgba(255, 255, 255, 0.88);
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-strong: rgba(255, 255, 255, 0.96);
+    --panel: rgba(255, 255, 255, 0.92);
+    --panel-strong: rgba(255, 255, 255, 0.97);
+    --header-bg: rgba(248, 250, 255, 0.95);
+    --header-bg-scrolled: rgba(255, 255, 255, 0.98);
+  }
+
+  :root[data-theme='dark'] {
+    --glass-bg: rgba(31, 41, 55, 0.94);
+    --glass-bg-strong: rgba(31, 41, 55, 0.97);
+    --glass-bg-soft: rgba(31, 41, 55, 0.88);
+    --surface: rgba(31, 41, 55, 0.92);
+    --surface-strong: rgba(31, 41, 55, 0.96);
+    --panel: rgba(31, 41, 55, 0.92);
+    --panel-strong: rgba(31, 41, 55, 0.97);
+    --header-bg: rgba(17, 24, 39, 0.95);
+    --header-bg-scrolled: rgba(17, 24, 39, 0.98);
+  }
+
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Low-power devices (detected before paint by app/layout.js): also reduce
+   animation and paint work. Values land on the final state immediately. */
+html[data-perf='low'] {
+  scroll-behavior: auto;
+}
+
+html[data-perf='low'] body {
+  background-attachment: scroll;
+}
+
+html[data-perf='low'] *,
+html[data-perf='low'] *::before,
+html[data-perf='low'] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  will-change: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

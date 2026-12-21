@@ -8,12 +8,13 @@ import InventorySummary from '@/components/admin/dashboard/InventorySummary/Inve
 import StatsOverview from '@/components/admin/dashboard/StatsOverview/StatsOverview';
 import AdminAlert from '@/components/admin/ui/AdminAlert/AdminAlert';
 import AdminButton from '@/components/admin/ui/AdminButton/AdminButton';
-import { categories } from '@/data/categories';
+import { useAdminCategories } from '@/hooks/admin/useAdminCategories';
 import { useAdminProducts } from '@/hooks/admin/useAdminProducts';
 import pageStyles from './adminPage.module.css';
 
 function DashboardOverview() {
   const { products, loading, error } = useAdminProducts();
+  const { categories } = useAdminCategories();
 
   return (
     <div className={pageStyles.page}>

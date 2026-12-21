@@ -1,12 +1,15 @@
 import { products as seedProducts } from '@/data/products';
-import { categories } from '@/data/categories';
+import { categories as defaultCategories } from '@/data/categories';
 import { services } from '@/data/services';
 import { brands } from '@/data/brands';
 import { site } from '@/config/site';
 import { normalizeText } from '@/utils/format';
 
 /** Builds the flat search index from the given catalog and static site content. */
-export const buildSearchIndex = (products = seedProducts) => [
+export const buildSearchIndex = (
+  products = seedProducts,
+  categories = defaultCategories,
+) => [
   ...products.map((product) => ({
     id: `product-${product.slug}`,
     type: 'product',

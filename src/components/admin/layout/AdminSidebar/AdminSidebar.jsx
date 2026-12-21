@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   ExternalLink,
+  Layers,
   LayoutDashboard,
   LogOut,
   Package,
@@ -18,11 +19,13 @@ const workspaceLinks = [
   { href: '/admin', label: 'نمای کلی', icon: LayoutDashboard, match: 'overview' },
   { href: '/admin/products', label: 'محصولات', icon: Package, match: 'products' },
   { href: '/admin/products/new', label: 'افزودن محصول', icon: PlusCircle, match: 'new' },
+  { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: Layers, match: 'categories' },
 ];
 
 const isLinkActive = (pathname, key) => {
   if (key === 'overview') return pathname === '/admin';
   if (key === 'new') return pathname === '/admin/products/new';
+  if (key === 'categories') return pathname.startsWith('/admin/categories');
   return (
     pathname === '/admin/products' ||
     (pathname.startsWith('/admin/products/') && pathname !== '/admin/products/new')

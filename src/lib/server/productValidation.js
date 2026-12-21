@@ -4,7 +4,10 @@ import { getUploadedImageName } from '@/lib/server/products';
 const MAX_PAYLOAD_BYTES = 200 * 1024;
 
 /** Server-side validation for product create/update payloads. */
-export const validateProductPayload = (payload, { products = [], id = null, mode = 'create' } = {}) => {
+export const validateProductPayload = (
+  payload,
+  { products = [], id = null, mode = 'create', categories = null } = {},
+) => {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return { formError: 'داده‌های محصول معتبر نیست.' };
   }
@@ -59,7 +62,7 @@ export const validateProductPayload = (payload, { products = [], id = null, mode
     images: normalizedImages,
   };
 
-  const errors = validateProductForm(values, { products, mode });
+  const errors = validateProductForm(values, { products, mode, categories });
 
   if (!errors.images && normalizedImages.some((image) => !getUploadedImageName(image.url))) {
     errors.images = 'نشانی یکی از تصاویر معتبر نیست. تصاویر را دوباره بارگذاری کنید.';
