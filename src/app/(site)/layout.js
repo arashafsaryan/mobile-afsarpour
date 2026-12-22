@@ -3,7 +3,11 @@ import Footer from '@/components/layout/Footer/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
 import FloatingRubika from '@/components/layout/FloatingRubika/FloatingRubika';
 import JsonLd from '@/components/seo/JsonLd';
-import { getPublicCatalog, getPublicCategories } from '@/lib/server/catalog';
+import {
+  getPublicArticles,
+  getPublicCatalog,
+  getPublicCategories,
+} from '@/lib/server/catalog';
 import { buildGraph, buildStoreSchema, buildWebsiteSchema } from '@/lib/seo';
 import { ownerImages } from '@/utils/assets';
 
@@ -12,6 +16,7 @@ export const dynamic = 'force-dynamic';
 export default function SiteLayout({ children }) {
   const products = getPublicCatalog();
   const categories = getPublicCategories();
+  const articles = getPublicArticles();
   const logoSrc = ownerImages.logo;
   const siteSchema = buildGraph([buildStoreSchema({ logo: logoSrc }), buildWebsiteSchema()]);
 
@@ -21,7 +26,7 @@ export default function SiteLayout({ children }) {
       <a href="#main-content" className="srOnly">
         رفتن به محتوای اصلی
       </a>
-      <Header products={products} categories={categories} logoSrc={logoSrc} />
+      <Header products={products} categories={categories} articles={articles} logoSrc={logoSrc} />
       <main id="main-content">{children}</main>
       <Footer />
       <FloatingWhatsApp />

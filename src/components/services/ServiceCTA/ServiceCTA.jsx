@@ -1,5 +1,6 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { Instagram, MessageCircle, Phone } from 'lucide-react';
 import Reveal from '@/components/common/Reveal/Reveal';
+import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import { site } from '@/config/site';
 import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
 import styles from './ServiceCTA.module.css';
@@ -28,9 +29,22 @@ export default function ServiceCTA() {
               <MessageCircle size={18} strokeWidth={1.9} />
               درخواست بررسی دستگاه
             </a>
+            <RubikaLink message={serviceInquiryMessage()} className={styles.secondary}>
+              <MessageCircle size={17} strokeWidth={1.8} />
+              پیام در روبیکا
+            </RubikaLink>
             <a href={`tel:${site.phone}`} className={styles.secondary}>
               <Phone size={17} strokeWidth={1.8} />
               <span dir="ltr">{site.phoneDisplay}</span>
+            </a>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.secondary}
+            >
+              <Instagram size={17} strokeWidth={1.8} />
+              اینستاگرام
             </a>
           </div>
         </Reveal>

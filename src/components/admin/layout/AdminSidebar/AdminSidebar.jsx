@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  BookOpen,
   ExternalLink,
   Layers,
   LayoutDashboard,
@@ -20,12 +21,14 @@ const workspaceLinks = [
   { href: '/admin/products', label: 'محصولات', icon: Package, match: 'products' },
   { href: '/admin/products/new', label: 'افزودن محصول', icon: PlusCircle, match: 'new' },
   { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: Layers, match: 'categories' },
+  { href: '/admin/articles', label: 'مقالات آموزشی', icon: BookOpen, match: 'articles' },
 ];
 
 const isLinkActive = (pathname, key) => {
   if (key === 'overview') return pathname === '/admin';
   if (key === 'new') return pathname === '/admin/products/new';
   if (key === 'categories') return pathname.startsWith('/admin/categories');
+  if (key === 'articles') return pathname.startsWith('/admin/articles');
   return (
     pathname === '/admin/products' ||
     (pathname.startsWith('/admin/products/') && pathname !== '/admin/products/new')

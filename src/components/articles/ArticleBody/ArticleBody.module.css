@@ -1,0 +1,134 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  color: var(--text);
+  font-size: clamp(0.95rem, 1.1vw, 1.03rem);
+  line-height: 2.15;
+}
+
+.compact {
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 2;
+}
+
+.empty {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.p {
+  margin: 0;
+  color: var(--text-muted);
+  text-align: justify;
+}
+
+.body strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.15rem 0 0;
+  font-size: clamp(1.12rem, 1.7vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.7;
+  color: var(--text);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.h2Mark {
+  flex-shrink: 0;
+  width: 5px;
+  height: 1.35em;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--accent-hover), var(--accent));
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.35);
+}
+
+.compact .h2 {
+  margin-top: 0.65rem;
+  font-size: 1.02rem;
+}
+
+.h3 {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--text-muted);
+}
+
+.bullet {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin-block-start: 0.72em;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12);
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-block: 0.4rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  background:
+    linear-gradient(135deg, rgba(var(--accent-rgb), 0.1), rgba(var(--accent-rgb), 0.03));
+  color: var(--accent-strong);
+  font-weight: 600;
+  line-height: 1.95;
+  box-shadow: 0 16px 36px -26px rgba(var(--accent-rgb), 0.55);
+}
+
+.tip p {
+  margin: 0;
+}
+
+.tipIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--color-gold);
+}
+
+.tip strong {
+  color: var(--accent-strong);
+}
+
+@media (max-width: 640px) {
+  .body {
+    text-align: start;
+  }
+
+  .p {
+    text-align: start;
+  }
+}

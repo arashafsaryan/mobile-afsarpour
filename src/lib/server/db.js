@@ -3,6 +3,7 @@ import path from 'node:path';
 import Database from 'better-sqlite3';
 import { products as seedProducts } from '@/data/products';
 import { categories as seedCategories } from '@/data/categories';
+import { seedArticles } from '@/data/articles';
 
 /**
  * Server-only SQLite storage for the admin catalog and sessions.
@@ -66,6 +67,21 @@ const createSchema = (db) => {
       updated_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS articles (
+      id TEXT PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      title TEXT NOT NULL,
+      category TEXT NOT NULL DEFAULT 'hardware',
+      service_slug TEXT NOT NULL DEFAULT '',
+      excerpt TEXT NOT NULL DEFAULT '',
+      content TEXT NOT NULL DEFAULT '',
+      tags TEXT NOT NULL DEFAULT '[]',
+      cover TEXT NOT NULL DEFAULT 'null',
+      published INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS admin_users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       username TEXT NOT NULL UNIQUE,
@@ -91,6 +107,8 @@ const createSchema = (db) => {
 
     CREATE INDEX IF NOT EXISTS idx_products_slug ON products(slug);
     CREATE INDEX IF NOT EXISTS idx_categories_sort ON categories(sort_order);
+    CREATE INDEX IF NOT EXISTS idx_articles_slug ON articles(slug);
+    CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(category);
     CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
     CREATE INDEX IF NOT EXISTS idx_attempts_created ON login_attempts(created_at);
   `);
@@ -178,6 +196,42 @@ const seedCategoriesIfEmpty = (db) => {
   seedAll(seedCategories);
 };
 
+const seedArticlesIfEmpty = (db) => {
+  const count = db.prepare('SELECT COUNT(*) AS total FROM articles').get().total;
+  if (count > 0) return;
+
+  const now = Date.now();
+  const insert = db.prepare(`
+    INSERT INTO articles (
+      id, slug, title, category, service_slug, excerpt, content, tags, cover,
+      published, created_at, updated_at
+    ) VALUES (
+      @id, @slug, @title, @category, @service_slug, @excerpt, @content, @tags, 'null',
+      1, @created_at, @updated_at
+    )
+  `);
+
+  const seedAll = db.transaction((items) => {
+    items.forEach((item, index) => {
+      const stamp = new Date(now - index * 1000).toISOString();
+      insert.run({
+        id: `seed-art-${item.slug}`,
+        slug: item.slug,
+        title: item.title,
+        category: item.category === 'software' ? 'software' : 'hardware',
+        service_slug: item.serviceSlug || '',
+        excerpt: item.excerpt || '',
+        content: item.content || '',
+        tags: JSON.stringify(Array.isArray(item.tags) ? item.tags : []),
+        created_at: stamp,
+        updated_at: stamp,
+      });
+    });
+  });
+
+  seedAll(seedArticles);
+};
+
 export const getDb = () => {
   if (!globalThis.__afsarpourDb) {
     fs.mkdirSync(getDataDir(), { recursive: true });
@@ -185,6 +239,7 @@ export const getDb = () => {
     createSchema(db);
     seedProductsIfEmpty(db);
     seedCategoriesIfEmpty(db);
+    seedArticlesIfEmpty(db);
     globalThis.__afsarpourDb = db;
   }
   return globalThis.__afsarpourDb;

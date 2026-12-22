@@ -45,7 +45,7 @@ export const buildStoreSchema = ({ logo = '' } = {}) => {
       '@type': 'Person',
       name: site.owner,
     },
-    sameAs: [`https://wa.me/${site.whatsapp}`, site.rubika],
+    sameAs: [`https://wa.me/${site.whatsapp}`, site.rubika, site.instagram],
     hasMap: site.mapUrl,
     potentialAction: {
       '@type': 'SearchAction',

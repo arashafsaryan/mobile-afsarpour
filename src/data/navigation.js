@@ -2,7 +2,8 @@ export const navigation = {
   primary: [
     { title: 'خانه', href: '/' },
     { title: 'فروشگاه', href: '/products' },
-    { title: 'خدمات تعمیرات', href: '/services' },
+    { title: 'خدمات تعمیرات', shortTitle: 'خدمات', href: '/services' },
+    { title: 'مقالات', href: '/articles' },
     { title: 'درباره ما', href: '/about' },
     { title: 'تماس با ما', href: '/contact' },
   ],
@@ -20,9 +21,11 @@ export const navigation = {
       title: 'خدمات',
       links: [
         { title: 'تعمیرات تخصصی', href: '/services' },
-        { title: 'عیب‌یابی دستگاه', href: '/services#services' },
         { title: 'تعمیرات سخت‌افزاری', href: '/services#services' },
-        { title: 'تعمیرات نرم‌افزاری', href: '/services#services' },
+        { title: 'تعمیرات نرم‌افزاری', href: '/services#software-services' },
+        { title: 'مقالات سخت‌افزار', href: '/articles?category=hardware' },
+        { title: 'مقالات نرم‌افزار', href: '/articles?category=software' },
+        { title: 'همه مقالات', href: '/articles' },
       ],
     },
     {

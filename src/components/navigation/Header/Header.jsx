@@ -13,7 +13,7 @@ import MobileMenu from "@/components/navigation/MobileMenu/MobileMenu";
 import ThemeToggle from "@/components/common/ThemeToggle/ThemeToggle";
 import styles from "./Header.module.css";
 
-export default function Header({ products = [], categories = [], logoSrc = "" }) {
+export default function Header({ products = [], categories = [], articles = [], logoSrc = "" }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -116,6 +116,7 @@ export default function Header({ products = [], categories = [], logoSrc = "" })
         <SearchOverlay
           products={products}
           categories={categories}
+          articles={articles}
           onClose={() => setSearchOpen(false)}
         />
       ) : null}

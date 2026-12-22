@@ -246,6 +246,14 @@
   color: rgba(var(--ink-rgb), 0.38);
 }
 
+.footerLinks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
 .allLink {
   display: inline-flex;
   align-items: center;

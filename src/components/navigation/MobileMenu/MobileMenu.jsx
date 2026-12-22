@@ -10,6 +10,7 @@ import {
   PhoneCall,
   Compass,
   ShoppingBag,
+  BookOpen,
 } from 'lucide-react';
 import { navigation } from '@/data/navigation';
 import styles from './MobileMenu.module.css';
@@ -36,6 +37,14 @@ function getNavIcon(href = '', title = '') {
     label.includes('خدمات')
   ) {
     return Wrench;
+  }
+  if (
+    path.includes('article') ||
+    label.includes('مقاله') ||
+    label.includes('مقالات') ||
+    path.includes('maghal')
+  ) {
+    return BookOpen;
   }
   if (path.includes('about') || label.includes('درباره')) {
     return Info;
@@ -89,7 +98,7 @@ export default function MobileMenu() {
                     )}
                   </span>
 
-                  <span className={styles.label}>{item.title}</span>
+                  <span className={styles.label}>{item.shortTitle || item.title}</span>
                 </Link>
               </li>
             );

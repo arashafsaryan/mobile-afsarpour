@@ -4,11 +4,13 @@ import { services, softwareServices } from '@/data/services';
 import { brands } from '@/data/brands';
 import { site } from '@/config/site';
 import { normalizeText } from '@/utils/format';
+import { ARTICLE_CATEGORY_LABELS } from '@/utils/articleContent';
 
-/** Builds the flat search index from the given catalog and static site content. */
+/** Builds the flat search index from the given catalog, articles and static site content. */
 export const buildSearchIndex = (
   products = seedProducts,
   categories = defaultCategories,
+  articles = [],
 ) => [
   ...products.map((product) => ({
     id: `product-${product.slug}`,
@@ -31,6 +33,22 @@ export const buildSearchIndex = (
     keywords: [category.title, category.subtitle, category.description],
     href: `/products?category=${category.slug}`,
     meta: 'category',
+  })),
+  ...(Array.isArray(articles) ? articles : []).map((article) => ({
+    id: `article-${article.slug}`,
+    type: 'article',
+    group: 'مقالات',
+    title: article.title,
+    subtitle: `${ARTICLE_CATEGORY_LABELS[article.category] || 'مقاله'} · ${article.excerpt}`,
+    keywords: [
+      article.title,
+      article.excerpt,
+      ...(article.tags || []),
+      ARTICLE_CATEGORY_LABELS[article.category],
+      article.content,
+    ],
+    href: `/articles/${article.slug}`,
+    meta: 'article',
   })),
   ...[...services, ...softwareServices].map((service) => ({
     id: `service-${service.slug}`,
@@ -97,10 +115,10 @@ export const searchLocal = (rawQuery, limit = 8, index = searchIndex) => {
 };
 
 export const searchSuggestions = [
+  'آب خوردگی',
+  'باتری',
+  'فلش',
   'آیفون',
-  'سامسونگ',
   'شارژر',
-  'هندزفری',
-  'گلس',
   'تعمیرات',
 ];

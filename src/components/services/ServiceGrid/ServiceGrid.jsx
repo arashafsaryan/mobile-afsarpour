@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import {
+  ArrowLeft,
   Apple,
   BatteryCharging,
   Check,
@@ -64,7 +66,11 @@ export default function ServiceGrid({
             return (
               <Reveal key={service.slug} delay={index * 0.05} className={styles.cardWrap}>
                 <article id={service.slug} className={styles.card}>
-                  <div className={styles.media}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className={`${styles.media} ${styles.mediaLink}`}
+                    aria-label={`جزئیات ${service.title}`}
+                  >
                     {image ? (
                       <Image
                         src={image}
@@ -79,14 +85,18 @@ export default function ServiceGrid({
                       </div>
                     )}
                     <span className={styles.index}>{number}</span>
-                  </div>
+                  </Link>
 
                   <div className={styles.body}>
                     <div className={styles.head}>
                       <span className={styles.icon} aria-hidden="true">
                         <Icon size={20} strokeWidth={1.6} />
                       </span>
-                      <h3 className={styles.title}>{service.title}</h3>
+                      <h3 className={styles.title}>
+                        <Link href={`/services/${service.slug}`} className={styles.titleLink}>
+                          {service.title}
+                        </Link>
+                      </h3>
                     </div>
 
                     <p className={styles.summary}>{service.summary}</p>
@@ -99,6 +109,11 @@ export default function ServiceGrid({
                         </li>
                       ))}
                     </ul>
+
+                    <Link href={`/services/${service.slug}`} className={styles.detailsLink}>
+                      <span>مطالعه جزئیات و راهنمای این خدمت</span>
+                      <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
+                    </Link>
 
                     <div className={styles.actions}>
                       <a

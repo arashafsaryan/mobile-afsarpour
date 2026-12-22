@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
+  BookOpen,
   CornerDownLeft,
   Package,
   Search,
@@ -21,10 +22,16 @@ const typeIcon = {
   product: Package,
   category: LayoutGrid,
   service: Wrench,
+  article: BookOpen,
   page: FileText,
 };
 
-export default function SearchOverlay({ onClose, products = [], categories = [] }) {
+export default function SearchOverlay({
+  onClose,
+  products = [],
+  categories = [],
+  articles = [],
+}) {
   const router = useRouter();
   const inputRef = useRef(null);
   const [query, setQuery] = useState('');
@@ -37,8 +44,9 @@ export default function SearchOverlay({ onClose, products = [], categories = [] 
       buildSearchIndex(
         products.length > 0 ? products : undefined,
         categories.length > 0 ? categories : undefined,
+        articles,
       ),
-    [products, categories],
+    [products, categories, articles],
   );
   const results = useMemo(() => searchLocal(query, 9, searchIndex), [query, searchIndex]);
   const popular = useMemo(
@@ -108,7 +116,7 @@ export default function SearchOverlay({ onClose, products = [], categories = [] 
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="جستجوی محصول، دسته‌بندی یا خدمات…"
+            placeholder="جستجوی محصول، خدمات یا مقاله (مثلاً آب خوردگی)…"
             className={styles.input}
             aria-label="متن جستجو"
             autoComplete="off"
@@ -147,7 +155,8 @@ export default function SearchOverlay({ onClose, products = [], categories = [] 
                 <Search size={26} strokeWidth={1.4} />
                 <p className={styles.emptyTitle}>نتیجه‌ای پیدا نشد</p>
                 <p className={styles.emptyText}>
-                  عبارت دیگری را امتحان کنید یا برای راهنمایی با ما در واتس‌اپ در تماس باشید.
+                  عبارت دیگری را امتحان کنید یا مشکل دستگاه را در واتس‌اپ برای ما بنویسید تا
+                  راهنمایی شوید.
                 </p>
               </div>
             ) : null}
@@ -181,11 +190,17 @@ export default function SearchOverlay({ onClose, products = [], categories = [] 
         </div>
 
         <div className={styles.footer}>
-          <span className={styles.footerNote}>جستجو روی محصولات، دسته‌ها و خدمات سایت</span>
-          <button type="button" className={styles.allLink} onClick={() => go('/products')}>
-            همه محصولات
-            <ArrowLeft size={14} strokeWidth={1.8} />
-          </button>
+          <span className={styles.footerNote}>جستجو روی محصولات، خدمات و مقالات آموزشی</span>
+          <span className={styles.footerLinks}>
+            <button type="button" className={styles.allLink} onClick={() => go('/articles')}>
+              همه مقالات
+              <ArrowLeft size={14} strokeWidth={1.8} />
+            </button>
+            <button type="button" className={styles.allLink} onClick={() => go('/products')}>
+              همه محصولات
+              <ArrowLeft size={14} strokeWidth={1.8} />
+            </button>
+          </span>
         </div>
       </div>
     </div>

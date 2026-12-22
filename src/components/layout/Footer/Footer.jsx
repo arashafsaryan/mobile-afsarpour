@@ -148,9 +148,16 @@ export default function Footer() {
             >
               <Mail size={16} strokeWidth={1.7} />
             </a>
-            <span className={styles.socialMuted} title="شبکه اجتماعی ثبت نشده است">
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`اینستاگرام موبایل افسرپور (${site.instagramHandle})`}
+              title={`اینستاگرام: ${site.instagramHandle}`}
+              className={styles.social}
+            >
               <Instagram size={16} strokeWidth={1.7} />
-            </span>
+            </a>
           </div>
           <p className={styles.owner}>مدیریت: {site.owner}</p>
         </div>

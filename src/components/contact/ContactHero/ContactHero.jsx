@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import RubikaLink from "@/components/common/RubikaLink/RubikaLink";
 import { site } from "@/config/site";
@@ -59,6 +59,16 @@ export default function ContactHero() {
               <Send size={17} strokeWidth={1.9} />
               پیام در روبیکا
             </RubikaLink>
+
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.secondary}
+            >
+              <Instagram size={17} strokeWidth={1.9} />
+              اینستاگرام
+            </a>
           </div>
 
           <div className={styles.details}>
@@ -144,6 +154,17 @@ export default function ContactHero() {
               <Send size={15} strokeWidth={1.9} />
               گفتگو در روبیکا
             </RubikaLink>
+
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.cardWa}
+              dir="ltr"
+            >
+              <Instagram size={15} strokeWidth={1.9} />
+              {site.instagramHandle}
+            </a>
           </div>
 
           <span className={styles.cardDecoration} aria-hidden="true" />

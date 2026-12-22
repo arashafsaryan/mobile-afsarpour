@@ -1,6 +1,9 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mobile-afsarpour.example').replace(/\/+$/, '');
 const rubikaHandle = 'rsalan2000';
 const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || `https://rubika.ir/${rubikaHandle}`;
+const instagramHandle = 'mobile.afsarpour';
+const instagramUrl =
+  process.env.NEXT_PUBLIC_INSTAGRAM_URL || `https://www.instagram.com/${instagramHandle}`;
 const openingDays = ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'];
 
 export const site = {
@@ -17,6 +20,8 @@ export const site = {
   rubikaHandle,
   // Deep link that opens the chat with this username inside the Rubika app.
   rubikaDeepLink: `rubika://r.rubika.ir/${rubikaHandle}`,
+  instagram: instagramUrl,
+  instagramHandle,
   email: 'ahmadreza.a5182479@gmail.com',
   address: 'دهدشت، روبه‌روی شهرداری',
   city: 'دهدشت',
@@ -53,5 +58,6 @@ export const navLinks = [
 export const socials = [
   { title: 'واتس‌اپ', href: `https://wa.me/${site.whatsapp}`, icon: 'whatsapp' },
   { title: 'روبیکا', href: site.rubika, icon: 'rubika' },
+  { title: 'اینستاگرام', href: site.instagram, icon: 'instagram' },
   { title: 'تماس تلفنی', href: `tel:${site.phone}`, icon: 'phone' },
 ];
