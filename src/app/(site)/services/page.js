@@ -1,6 +1,5 @@
 import ServicesHero from '@/components/services/ServicesHero/ServicesHero';
 import ServiceGrid from '@/components/services/ServiceGrid/ServiceGrid';
-import ServiceArticles from '@/components/articles/ServiceArticles/ServiceArticles';
 import ProcessSteps from '@/components/services/ProcessSteps/ProcessSteps';
 import RepairReasons from '@/components/services/RepairReasons/RepairReasons';
 import FaqAccordion from '@/components/services/FaqAccordion/FaqAccordion';
@@ -8,7 +7,6 @@ import ServiceCTA from '@/components/services/ServiceCTA/ServiceCTA';
 import JsonLd from '@/components/seo/JsonLd';
 import { services, softwareServices, repairFaq } from '@/data/services';
 import { site } from '@/config/site';
-import { getPublicArticlesByCategory } from '@/lib/server/catalog';
 import { absoluteUrl, buildBreadcrumbSchema, buildFaqSchema, buildGraph } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -39,9 +37,6 @@ export const metadata = {
 };
 
 export default function ServicesPage() {
-  const hardwareArticles = getPublicArticlesByCategory('hardware').slice(0, 3);
-  const softwareArticles = getPublicArticlesByCategory('software').slice(0, 3);
-
   const graph = buildGraph([
     buildBreadcrumbSchema([
       { name: 'خانه', path: '/' },
@@ -66,7 +61,6 @@ export default function ServicesPage() {
       <ServiceGrid
         note="برای حل تمام مشکلات سخت‌افزاری گوشی، فقط کافی است به موبایل افسرپور مراجعه کنید."
       />
-      <ServiceArticles category="hardware" articles={hardwareArticles} />
       <ServiceGrid
         id="software-services"
         items={softwareServices}
@@ -75,7 +69,6 @@ export default function ServicesPage() {
         description="از راه‌اندازی اپل آیدی و حساب‌های کاربری تا فلش، رفع مشکلات نرم‌افزاری و مدیریت اطلاعات گوشی."
         note="برای حل تمام مشکلات نرم‌افزاری گوشی، فقط کافی است به موبایل افسرپور مراجعه کنید."
       />
-      <ServiceArticles category="software" articles={softwareArticles} />
       <ProcessSteps />
       <RepairReasons />
       <FaqAccordion />
