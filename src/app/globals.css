@@ -13,8 +13,19 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
   background-color: var(--bg);
+}
+
+/* Home-page anchors stay below the fixed header, so a direct link such as
+   /#articles never hides the section title behind it. */
+#featured,
+#brands,
+#categories,
+#repair,
+#articles,
+#about,
+#contact {
+  scroll-margin-top: var(--anchor-offset);
 }
 
 body {

@@ -106,7 +106,7 @@ export default function ArticlesExplorer({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             className={styles.input}
-            placeholder="مشکل گوشی را جستجو کنید؛ مثلاً آب‌خوردگی یا فلش"
+            placeholder="جستجو در مقالات؛ مثلاً آب‌خوردگی"
             aria-label="جستجو در مقالات"
             autoComplete="off"
           />

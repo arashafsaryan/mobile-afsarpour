@@ -159,6 +159,8 @@
   --container-wide: 1440px;
   --gutter: clamp(1.15rem, 4vw, 3rem);
   --header-h: 76px;
+  /* Offset for in-page anchors: keeps section headings clear of the fixed header. */
+  --anchor-offset: calc(var(--header-h) + 32px);
 
   /* --- Motion --- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);

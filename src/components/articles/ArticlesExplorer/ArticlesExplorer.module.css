@@ -35,6 +35,7 @@
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
   transition:
     background var(--dur-fast) ease,
     color var(--dur-fast) ease,
@@ -232,6 +233,32 @@
   }
 }
 
+/* Tablet: tabs and search stack in one full-width column. */
+@media (max-width: 860px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .tab {
+    justify-content: center;
+  }
+
+  .searchBox {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* Phones: compact equal tabs without icons so labels never wrap. */
 @media (max-width: 640px) {
   .grid {
     grid-template-columns: 1fr;
@@ -241,19 +268,33 @@
     padding: 0.65rem;
   }
 
-  .tabs {
-    width: 100%;
-  }
-
   .tab {
-    flex: 1;
-    justify-content: center;
-    padding-inline: 0.5rem;
+    gap: 0.3rem;
+    padding: 0.55rem 0.35rem;
     font-size: 0.74rem;
   }
 
-  .searchBox {
-    max-width: none;
-    flex-basis: 100%;
+  .tab > svg {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .tab {
+    gap: 0.25rem;
+    padding-inline: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  .tabCount {
+    min-width: 1.2rem;
+    padding-inline: 0.22rem;
+  }
+}
+
+/* Very small screens: labels only, counts stay in the result bar. */
+@media (max-width: 360px) {
+  .tabCount {
+    display: none;
   }
 }
