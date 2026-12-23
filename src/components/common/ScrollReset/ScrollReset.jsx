@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 const STORAGE_KEY = 'afsarpour:scroll-positions';
 
@@ -45,10 +46,16 @@ export function saveScrollForCurrentPage() {
   }
 }
 
-/** Save the current position and start the next page at the top. */
+let pendingNavigationUntil = 0;
+
+/** Save the current position before a route change. The new page starts at the top. */
 export function prepareForNavigation() {
   saveScrollForCurrentPage();
-  resetScrollInstant();
+  pendingNavigationUntil = performance.now() + 8000;
+}
+
+function clearPendingNavigation() {
+  pendingNavigationUntil = 0;
 }
 
 let stopActiveRestore = null;
@@ -111,13 +118,46 @@ function restoreScroll(y) {
   rafId = requestAnimationFrame(tick);
 }
 
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 /**
- * Start each new page at the top right away, so the loading view never shows
- * the footer first. Keep the old scroll position so browser back returns to
- * the same place on the previous page.
+ * Save the old scroll position on link clicks, then start each new page at the
+ * top when its view renders (before the first paint). The old page stays where
+ * it was until the new page replaces it, so it never flashes at its top.
+ * Browser back/forward restores the saved position on the previous page.
  */
 export default function ScrollReset() {
+  const pathname = usePathname();
+  const previousPathnameRef = useRef(pathname);
+  const poppedRef = useRef(false);
+
+  // A new route is rendered: show it from the top, before the browser paints.
+  useIsomorphicLayoutEffect(() => {
+    if (previousPathnameRef.current === pathname) return;
+    previousPathnameRef.current = pathname;
+    if (poppedRef.current) {
+      poppedRef.current = false;
+      return;
+    }
+    clearPendingNavigation();
+    cancelScrollRestore();
+    resetScrollInstant();
+  }, [pathname]);
+
   useEffect(() => {
+    // The loading view is part of the new page. Move to the top as soon as it
+    // mounts, before the browser paints, so the old page never shows its top.
+    const observer = new MutationObserver(() => {
+      if (pendingNavigationUntil <= performance.now()) {
+        if (pendingNavigationUntil) clearPendingNavigation();
+        return;
+      }
+      if (!document.querySelector('[data-page-loading="true"]')) return;
+      clearPendingNavigation();
+      resetScrollInstant();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+
     const onClick = (event) => {
       if (event.defaultPrevented) return;
       if (event.button !== 0) return;
@@ -146,19 +186,43 @@ export default function ScrollReset() {
       }
 
       prepareForNavigation();
+
+      // Same path with a new query: the pathname does not change, so reset now.
+      if (url.pathname === window.location.pathname) {
+        resetScrollInstant();
+      }
     };
 
     const onPopState = () => {
+      clearPendingNavigation();
+      poppedRef.current = true;
+      window.setTimeout(() => {
+        poppedRef.current = false;
+      }, 600);
       const y = readPositions()[currentKey()];
       if (typeof y === 'number') restoreScroll(y);
     };
 
+    const history = window.history;
+    const previousRestoration = history.scrollRestoration;
+    try {
+      history.scrollRestoration = 'manual';
+    } catch {
+      // Older browsers may not allow this; the manual restore still works.
+    }
+
     document.addEventListener('click', onClick, true);
     window.addEventListener('popstate', onPopState);
     return () => {
+      observer.disconnect();
       document.removeEventListener('click', onClick, true);
       window.removeEventListener('popstate', onPopState);
       cancelScrollRestore();
+      try {
+        history.scrollRestoration = previousRestoration;
+      } catch {
+        // Ignore.
+      }
     };
   }, []);
 
