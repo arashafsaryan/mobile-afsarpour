@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 
+const STORAGE_KEY = 'afsarpour:scroll-positions';
+
 /** Jump to the top of the page at once, without the CSS smooth-scroll animation. */
 export function resetScrollInstant() {
   try {
@@ -16,10 +18,103 @@ export function resetScrollInstant() {
   }
 }
 
+const currentKey = () => `${window.location.pathname}${window.location.search}`;
+
+function readPositions() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+/** Remember where the visitor was on the current page, for browser back/forward. */
+export function saveScrollForCurrentPage() {
+  cancelScrollRestore();
+  const key = currentKey();
+  const y = window.scrollY;
+  if (!key || y <= 0) return;
+  try {
+    const positions = readPositions();
+    positions[key] = y;
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(positions));
+  } catch {
+    // Storage can be full or blocked; navigation still works without it.
+  }
+}
+
+/** Save the current position and start the next page at the top. */
+export function prepareForNavigation() {
+  saveScrollForCurrentPage();
+  resetScrollInstant();
+}
+
+let stopActiveRestore = null;
+
+function cancelScrollRestore() {
+  if (!stopActiveRestore) return;
+  stopActiveRestore();
+  stopActiveRestore = null;
+}
+
 /**
- * When a visitor leaves a scrolled page through an internal link, start the
- * next page at the top right away. Without this, the loading view of the new
- * page would keep the old scroll offset and show the footer first.
+ * Scroll back to a saved position once the page is tall enough to reach it.
+ * The page can show its loading view first, so wait for the content to render.
+ */
+function restoreScroll(y) {
+  cancelScrollRestore();
+  if (!(y > 0)) return;
+
+  let rafId = 0;
+  let confirmId = 0;
+  const started = performance.now();
+
+  const events = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  const onUserAction = () => {
+    cancelScrollRestore();
+  };
+  events.forEach((name) => window.addEventListener(name, onUserAction, { passive: true }));
+
+  const stop = () => {
+    cancelAnimationFrame(rafId);
+    clearTimeout(confirmId);
+    events.forEach((name) => window.removeEventListener(name, onUserAction));
+  };
+  stopActiveRestore = stop;
+
+  const apply = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max < y - 1) return false;
+    window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    return Math.abs(window.scrollY - y) <= 1;
+  };
+
+  const tick = () => {
+    if (apply()) {
+      // Give the layout a moment to settle, then stop watching.
+      confirmId = setTimeout(() => {
+        stop();
+        if (stopActiveRestore === stop) stopActiveRestore = null;
+      }, 250);
+      return;
+    }
+    if (performance.now() - started > 5000) {
+      stop();
+      if (stopActiveRestore === stop) stopActiveRestore = null;
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  };
+
+  rafId = requestAnimationFrame(tick);
+}
+
+/**
+ * Start each new page at the top right away, so the loading view never shows
+ * the footer first. Keep the old scroll position so browser back returns to
+ * the same place on the previous page.
  */
 export default function ScrollReset() {
   useEffect(() => {
@@ -50,11 +145,21 @@ export default function ScrollReset() {
         return;
       }
 
-      resetScrollInstant();
+      prepareForNavigation();
+    };
+
+    const onPopState = () => {
+      const y = readPositions()[currentKey()];
+      if (typeof y === 'number') restoreScroll(y);
     };
 
     document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      window.removeEventListener('popstate', onPopState);
+      cancelScrollRestore();
+    };
   }, []);
 
   return null;
