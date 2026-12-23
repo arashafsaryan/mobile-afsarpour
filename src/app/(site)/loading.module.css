@@ -1,5 +1,7 @@
 .wrapper {
-  min-height: 60vh;
+  /* One full screen: the footer stays below the fold while the page loads. */
+  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   place-content: center;
   justify-items: center;

@@ -2,6 +2,7 @@ import Header from '@/components/navigation/Header/Header';
 import Footer from '@/components/layout/Footer/Footer';
 import FloatingWhatsApp from '@/components/layout/FloatingWhatsApp/FloatingWhatsApp';
 import FloatingRubika from '@/components/layout/FloatingRubika/FloatingRubika';
+import ScrollReset from '@/components/common/ScrollReset/ScrollReset';
 import JsonLd from '@/components/seo/JsonLd';
 import {
   getPublicArticles,
@@ -31,6 +32,7 @@ export default function SiteLayout({ children }) {
       <Footer />
       <FloatingWhatsApp />
       <FloatingRubika />
+      <ScrollReset />
     </>
   );
 }

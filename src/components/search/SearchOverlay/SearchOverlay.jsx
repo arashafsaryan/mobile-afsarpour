@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { buildSearchIndex, searchLocal, searchSuggestions } from '@/utils/search';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
+import { resetScrollInstant } from '@/components/common/ScrollReset/ScrollReset';
 import styles from './SearchOverlay.module.css';
 
 const typeIcon = {
@@ -74,6 +75,7 @@ export default function SearchOverlay({
   }, [onClose]);
 
   const go = (href) => {
+    resetScrollInstant();
     onClose();
     router.push(href);
   };
