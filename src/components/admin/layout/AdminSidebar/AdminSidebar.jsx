@@ -12,6 +12,7 @@ import {
   PlusCircle,
   Settings,
   Store,
+  Wifi,
   X,
 } from 'lucide-react';
 import styles from './AdminSidebar.module.css';
@@ -22,6 +23,7 @@ const workspaceLinks = [
   { href: '/admin/products/new', label: 'افزودن محصول', icon: PlusCircle, match: 'new' },
   { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: Layers, match: 'categories' },
   { href: '/admin/articles', label: 'مقالات آموزشی', icon: BookOpen, match: 'articles' },
+  { href: '/admin/vpn', label: 'صفحه فیلترشکن', icon: Wifi, match: 'vpn' },
 ];
 
 const isLinkActive = (pathname, key) => {
@@ -29,6 +31,7 @@ const isLinkActive = (pathname, key) => {
   if (key === 'new') return pathname === '/admin/products/new';
   if (key === 'categories') return pathname.startsWith('/admin/categories');
   if (key === 'articles') return pathname.startsWith('/admin/articles');
+  if (key === 'vpn') return pathname.startsWith('/admin/vpn');
   return (
     pathname === '/admin/products' ||
     (pathname.startsWith('/admin/products/') && pathname !== '/admin/products/new')

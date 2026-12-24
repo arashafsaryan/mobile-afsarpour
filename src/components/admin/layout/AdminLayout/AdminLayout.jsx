@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
 import {
   AdminAuthProvider,
   useAdminAuth,
@@ -16,11 +15,23 @@ import styles from './AdminLayout.module.css';
 function FullPageLoader({ label = 'در حال بارگذاری پنل مدیریت…' }) {
   return (
     <div className={styles.loaderPage} role="status" aria-live="polite">
-      <span className={styles.loaderMark} aria-hidden="true">
-        MA
+      <div className={styles.loaderStage} aria-hidden="true">
+        <span className={styles.loaderHalo} />
+        <span className={styles.loaderRing}>
+          <span className={styles.loaderDot} />
+        </span>
+        <span className={styles.loaderRingInner} />
+        <span className={styles.loaderMark}>MA</span>
+      </div>
+
+      <div className={styles.loaderCopy}>
+        <strong className={styles.loaderBrand}>موبایل افسرپور</strong>
+        <p className={styles.loaderText}>{label}</p>
+      </div>
+
+      <span className={styles.loaderTrack} aria-hidden="true">
+        <span className={styles.loaderBar} />
       </span>
-      <Loader2 size={24} className={styles.spinner} aria-hidden="true" />
-      <p className={styles.loaderText}>{label}</p>
     </div>
   );
 }

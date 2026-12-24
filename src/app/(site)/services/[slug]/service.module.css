@@ -627,8 +627,8 @@
 .faqPlus::after {
   content: '';
   position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
+  top: 50%;
+  left: 50%;
   width: 11px;
   height: 2px;
   border-radius: 2px;

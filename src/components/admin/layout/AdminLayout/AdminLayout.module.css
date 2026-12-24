@@ -50,33 +50,95 @@
 }
 
 .loaderPage {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  background: var(--adm-bg);
+  gap: 1.25rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(217, 119, 6, 0.1), transparent 52%),
+    var(--adm-bg);
   color: var(--adm-muted);
   font-family: var(--adm-font);
 }
 
-.loaderMark {
+.loaderStage {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
-  background: linear-gradient(145deg, #1b2537, #101828);
-  color: #fbbf24;
-  font-size: 0.86rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  width: 104px;
+  height: 104px;
 }
 
-.spinner {
-  color: var(--adm-accent);
-  animation: admin-layout-spin 0.9s linear infinite;
+.loaderHalo {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.22), transparent 68%);
+  animation: admin-loader-halo 2.6s ease-in-out infinite;
+}
+
+.loaderRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(217, 119, 6, 0.16);
+  border-top-color: var(--adm-accent);
+  animation: admin-layout-spin 1.15s linear infinite;
+}
+
+.loaderDot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--adm-accent);
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.8);
+}
+
+.loaderRingInner {
+  position: absolute;
+  inset: 17px;
+  border-radius: 50%;
+  border: 1px dashed rgba(217, 119, 6, 0.26);
+  animation: admin-layout-spin 8s linear infinite reverse;
+}
+
+.loaderMark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, #1b2537 0%, #101828 70%);
+  color: #fbbf24;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 18px 36px -18px rgba(217, 119, 6, 0.85);
+}
+
+.loaderCopy {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+.loaderBrand {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--adm-ink);
 }
 
 .loaderText {
@@ -84,9 +146,49 @@
   font-size: var(--adm-fs-sm);
 }
 
+.loaderTrack {
+  position: relative;
+  width: min(180px, 56vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(16, 24, 40, 0.08);
+  overflow: hidden;
+}
+
+.loaderBar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, var(--adm-accent), #f59e0b, transparent);
+  animation: admin-loader-sweep 1.35s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
 @keyframes admin-layout-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes admin-loader-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes admin-loader-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(280%);
   }
 }
 
@@ -97,8 +199,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spinner {
-    animation-duration: 0.001ms;
-    animation-iteration-count: 1;
+  .loaderHalo,
+  .loaderRing,
+  .loaderRingInner,
+  .loaderBar {
+    animation: none;
+  }
+
+  .loaderBar {
+    transform: translateX(70%);
   }
 }

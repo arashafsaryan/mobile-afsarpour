@@ -4,6 +4,7 @@ import Database from 'better-sqlite3';
 import { products as seedProducts } from '@/data/products';
 import { categories as seedCategories } from '@/data/categories';
 import { seedArticles } from '@/data/articles';
+import { vpnContent, vpnPlans } from '@/data/vpn';
 
 /**
  * Server-only SQLite storage for the admin catalog and sessions.
@@ -96,6 +97,12 @@ const createSchema = (db) => {
       expires_at INTEGER NOT NULL,
       created_at INTEGER NOT NULL,
       FOREIGN KEY (admin_id) REFERENCES admin_users(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL,
+      updated_at TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS login_attempts (
@@ -232,6 +239,16 @@ const seedArticlesIfEmpty = (db) => {
   seedAll(seedArticles);
 };
 
+const seedVpnSettingsIfEmpty = (db) => {
+  const row = db.prepare("SELECT key FROM settings WHERE key = 'vpn_page'").get();
+  if (row) return;
+  db.prepare('INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)').run(
+    'vpn_page',
+    JSON.stringify({ content: vpnContent, plans: vpnPlans }),
+    new Date().toISOString(),
+  );
+};
+
 export const getDb = () => {
   if (!globalThis.__afsarpourDb) {
     fs.mkdirSync(getDataDir(), { recursive: true });
@@ -240,6 +257,7 @@ export const getDb = () => {
     seedProductsIfEmpty(db);
     seedCategoriesIfEmpty(db);
     seedArticlesIfEmpty(db);
+    seedVpnSettingsIfEmpty(db);
     globalThis.__afsarpourDb = db;
   }
   return globalThis.__afsarpourDb;

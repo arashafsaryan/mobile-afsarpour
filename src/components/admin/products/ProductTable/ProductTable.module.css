@@ -242,7 +242,9 @@
   width: 46px;
   height: 46px;
   border-radius: 11px;
-  background: #e9ecf1;
+  background: linear-gradient(100deg, #eef1f5 20%, #fbfcfd 38%, #eef1f5 56%);
+  background-size: 220% 100%;
+  animation: table-skeleton-shimmer 1.5s ease-in-out infinite;
   flex-shrink: 0;
 }
 
@@ -258,7 +260,9 @@
   display: block;
   height: 10px;
   border-radius: 999px;
-  background: #e9ecf1;
+  background: linear-gradient(100deg, #eef1f5 20%, #fbfcfd 38%, #eef1f5 56%);
+  background-size: 220% 100%;
+  animation: table-skeleton-shimmer 1.5s ease-in-out infinite;
 }
 
 .skeletonLines span:first-child {
@@ -272,6 +276,23 @@
 .skeletonCell {
   width: 80px;
   flex-shrink: 0;
+}
+
+@keyframes table-skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonThumb,
+  .skeletonLines span,
+  .skeletonCell {
+    animation: none;
+  }
 }
 
 /* ---------- Mobile cards ---------- */

@@ -1,9 +1,11 @@
 import VpnHero from '@/components/vpn/VpnHero/VpnHero';
 import VpnPlans from '@/components/vpn/VpnPlans/VpnPlans';
 import JsonLd from '@/components/seo/JsonLd';
-import { vpnPlans } from '@/data/vpn';
+import { getVpnSettings } from '@/lib/server/vpn';
 import { site } from '@/config/site';
 import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'خرید فیلترشکن V2Ray و WireGuard',
@@ -26,6 +28,8 @@ export const metadata = {
 };
 
 export default function VpnPage() {
+  const { content, plans } = getVpnSettings();
+
   const graph = buildGraph([
     buildBreadcrumbSchema([
       { name: 'خانه', path: '/' },
@@ -34,7 +38,7 @@ export default function VpnPage() {
     {
       '@type': 'ItemList',
       name: 'فیلترشکن‌های موبایل افسرپور',
-      itemListElement: vpnPlans.map((plan, index) => ({
+      itemListElement: plans.map((plan, index) => ({
         '@type': 'ListItem',
         position: index + 1,
         item: {
@@ -60,7 +64,7 @@ export default function VpnPage() {
     <>
       <JsonLd data={graph} />
       <VpnHero />
-      <VpnPlans />
+      <VpnPlans plans={plans} content={content} />
     </>
   );
 }

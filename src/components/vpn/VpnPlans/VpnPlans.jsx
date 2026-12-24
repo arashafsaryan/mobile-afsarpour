@@ -12,7 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
-import { vpnPlans } from '@/data/vpn';
+import { vpnContent, vpnPlans as defaultPlans } from '@/data/vpn';
 import { formatNumber } from '@/utils/format';
 import { buildWhatsAppLink, vpnOrderMessage } from '@/utils/whatsapp';
 import styles from './VpnPlans.module.css';
@@ -25,27 +25,26 @@ const planRgb = {
 
 const isUnlimited = (tier) => tier.label === 'نامحدود';
 
-export default function VpnPlans() {
+export default function VpnPlans({ plans = defaultPlans, content = vpnContent }) {
+  const safePlans = Array.isArray(plans) && plans.length > 0 ? plans : defaultPlans;
+  const copy = { ...vpnContent, ...(content || {}) };
   const [selected, setSelected] = useState(() =>
-    Object.fromEntries(vpnPlans.map((plan) => [plan.slug, 0])),
+    Object.fromEntries(safePlans.map((plan) => [plan.slug, 0])),
   );
 
   return (
     <section id="plans" className={styles.section} aria-labelledby="vpn-plans-title">
       <div className="container">
         <div className={styles.head}>
-          <span className={styles.eyebrow}>CHOOSE YOUR PLAN</span>
+          {copy.eyebrow ? <span className={styles.eyebrow}>{copy.eyebrow}</span> : null}
           <h2 id="vpn-plans-title" className={styles.heading}>
-            پلن خود را انتخاب کنید
+            {copy.heading}
           </h2>
-          <p className={styles.lead}>
-            روی حجم مورد نظر بزنید تا قیمت و پیام سفارش آماده شود؛ سپس در واتس‌اپ یا روبیکا سفارش
-            را نهایی کنید.
-          </p>
+          {copy.lead ? <p className={styles.lead}>{copy.lead}</p> : null}
         </div>
 
         <div className={styles.grid}>
-          {vpnPlans.map((plan) => {
+          {safePlans.map((plan) => {
             const Icon = icons[plan.icon] || Zap;
             const activeIndex = selected[plan.slug] ?? 0;
             const tier = plan.tiers[activeIndex];
@@ -156,13 +155,12 @@ export default function VpnPlans() {
           })}
         </div>
 
-        <p className={styles.note}>
-          <Globe size={16} strokeWidth={1.8} aria-hidden="true" />
-          <span>
-            پرداخت آنلاین ندارد؛ سفارش در واتس‌اپ یا روبیکا نهایی می‌شود و راهنمای اتصال برای شما
-            ارسال می‌گردد.
-          </span>
-        </p>
+        {copy.note ? (
+          <p className={styles.note}>
+            <Globe size={16} strokeWidth={1.8} aria-hidden="true" />
+            <span>{copy.note}</span>
+          </p>
+        ) : null}
       </div>
     </section>
   );

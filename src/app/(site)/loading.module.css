@@ -1,30 +1,175 @@
 .wrapper {
   /* One full screen: the footer stays below the fold while the page loads. */
+  position: relative;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
   padding-block: 8rem 4rem;
+  overflow: hidden;
 }
 
-.ring {
-  width: 34px;
-  height: 34px;
+.wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), 0.12), transparent 56%);
+  pointer-events: none;
+}
+
+/* ---------- Brand mark with orbit rings ---------- */
+
+.stack {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+}
+
+.halo {
+  position: absolute;
+  inset: -28px;
   border-radius: 50%;
-  border: 1px solid rgba(var(--ink-rgb), 0.12);
-  border-top-color: var(--color-amber);
-  animation: spin 0.9s linear infinite;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.24), transparent 68%);
+  animation: haloPulse 2.6s ease-in-out infinite;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.14);
+  border-top-color: var(--accent-strong);
+  animation: spin 1.15s linear infinite;
+}
+
+.orbitDot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.85);
+}
+
+.orbitInner {
+  position: absolute;
+  inset: 17px;
+  border-radius: 50%;
+  border: 1px dashed rgba(var(--accent-rgb), 0.24);
+  animation: spin 8s linear infinite reverse;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, #1b2537 0%, #0f172a 70%);
+  color: #fbbf24;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 18px 36px -18px rgba(var(--accent-rgb), 0.85);
+}
+
+/* ---------- Caption ---------- */
+
+.copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.brand {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
 }
 
 .text {
+  margin: 0;
   font-size: var(--fs-sm);
-  color: var(--color-muted);
+  color: var(--text-muted);
+}
+
+/* ---------- Progress shimmer ---------- */
+
+.track {
+  position: relative;
+  width: min(180px, 56vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(var(--ink-rgb), 0.08);
+  overflow: hidden;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 42%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 40%,
+    var(--accent-hover) 65%,
+    transparent
+  );
+  animation: sweep 1.35s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes haloPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(280%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .orbit,
+  .orbitInner,
+  .bar {
+    animation: none;
+  }
+
+  .bar {
+    transform: translateX(70%);
   }
 }

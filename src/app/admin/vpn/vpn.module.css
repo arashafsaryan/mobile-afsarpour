@@ -1,0 +1,144 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.cardTitle {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--adm-ink);
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-end: 0.9rem;
+}
+
+.planHead .cardTitle {
+  margin: 0;
+}
+
+.planIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--adm-accent-border);
+  background: var(--adm-accent-soft);
+  color: var(--adm-accent);
+}
+
+.planSlug {
+  display: inline-block;
+  font-size: 0.68rem;
+  color: var(--adm-muted);
+}
+
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.tiersHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: 0.2rem;
+}
+
+.tiersTitle {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--adm-ink);
+}
+
+.tiersError {
+  margin: 0;
+  font-size: var(--adm-fs-xs);
+  color: var(--adm-danger);
+}
+
+.tiers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tierRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.tierRemove {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-surface);
+  color: var(--adm-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--adm-dur-fast) ease,
+    border-color var(--adm-dur-fast) ease,
+    color var(--adm-dur-fast) ease;
+}
+
+.tierRemove:hover:not(:disabled) {
+  background: var(--adm-danger-soft);
+  border-color: var(--adm-danger-border);
+  color: var(--adm-danger);
+}
+
+.tierRemove:focus-visible {
+  outline: none;
+  box-shadow: var(--adm-focus);
+}
+
+.tierRemove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding-block-start: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .gridTwo {
+    grid-template-columns: 1fr;
+  }
+
+  .tierRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .tierRemove {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 38px;
+  }
+
+  .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
