@@ -1,5 +1,6 @@
 import { Code2, Cpu, MessageCircle, Microscope } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
+import { getSiteInfo } from "@/lib/server/siteInfo";
 import { buildWhatsAppLink, serviceInquiryMessage } from "@/utils/whatsapp";
 import { ownerImages } from "@/utils/assets";
 import styles from "./ServicesHero.module.css";
@@ -8,6 +9,7 @@ const REPAIR_IMAGE_SRC =
   ownerImages?.repair || "/images/owner/repair-workshop.webp";
 
 export default function ServicesHero() {
+  const site = getSiteInfo();
   return (
     <section className={styles.hero} aria-labelledby="services-hero-title">
       <div className={styles.backdrop} aria-hidden="true">
@@ -35,7 +37,7 @@ export default function ServicesHero() {
 
           <div className={styles.actions}>
             <a
-              href={buildWhatsAppLink(serviceInquiryMessage())}
+              href={buildWhatsAppLink(serviceInquiryMessage(), site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.primary}

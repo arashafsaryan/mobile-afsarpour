@@ -11,6 +11,7 @@ export const buildSearchIndex = (
   products = seedProducts,
   categories = defaultCategories,
   articles = [],
+  info = {},
 ) => [
   ...products.map((product) => ({
     id: `product-${product.slug}`,
@@ -75,7 +76,7 @@ export const buildSearchIndex = (
     type: 'page',
     group: 'صفحات',
     title: 'تماس با ما',
-    subtitle: `${site.address} · ${site.phoneDisplay}`,
+    subtitle: `${info.address || site.address} · ${info.phone || site.phoneDisplay}`,
     keywords: ['تماس', 'شماره', 'آدرس', 'واتساپ', 'روبیکا', 'دهدشت'],
     href: '/contact',
     meta: 'page',
@@ -85,7 +86,7 @@ export const buildSearchIndex = (
     type: 'page',
     group: 'صفحات',
     title: 'درباره موبایل افسرپور',
-    subtitle: `${site.owner} · ${site.city}`,
+    subtitle: `${info.owner || site.owner} · ${info.city || site.city}`,
     keywords: ['درباره', 'افسرپور', 'فروشگاه', 'احمدرضا'],
     href: '/about',
     meta: 'page',

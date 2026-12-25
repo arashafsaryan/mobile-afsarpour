@@ -12,13 +12,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
-import { site } from "@/config/site";
+import { useSite } from "@/components/common/SiteProvider/SiteProvider";
 import { buildWhatsAppLink, generalInquiryMessage } from "@/utils/whatsapp";
 import styles from "./Hero.module.css";
 
 export default function Hero({
   portraitSrc = "/images/owner/hero-portrait.webp",
 }) {
+  const site = useSite();
   return (
     <section className={styles.hero} aria-label="معرفی موبایل افسرپور">
       <div className={styles.backdrop} aria-hidden="true">
@@ -69,7 +70,7 @@ export default function Hero({
           >
             خرید و فروش انواع گوشی‌های پرچمدار و اقتصادی، قطعات اورجینال و لوازم
             جانبی، همراه با تعمیرات تخصصی؛ با مشاوره مستقیم{" "}
-            <strong className={styles.ownerName}>احمدرضا افسرپور</strong> و
+            <strong className={styles.ownerName}>{site.owner}</strong> و
             بررسی فنی دقیق پیش از هر تصمیم.
           </p>
 
@@ -143,7 +144,7 @@ export default function Hero({
             >
               <OwnerPhoto
                 src={portraitSrc}
-                alt="احمدرضا افسرپور، مدیر فروشگاه موبایل افسرپور در دهدشت"
+                alt={`${site.owner}، مدیر فروشگاه ${site.name} در ${site.city}`}
                 priority
                 aspect="4 / 5"
                 sizes="(max-width: 1080px) 84vw, 42vw"
@@ -153,7 +154,7 @@ export default function Hero({
             </div>
 
             <div className={styles.identityLine}>
-              <span className={styles.identityName}>احمدرضا افسرپور</span>
+              <span className={styles.identityName}>{site.owner}</span>
               <span className={styles.identityRole}>
                 مدیریت و کارشناس ارشد فنی
               </span>
@@ -178,7 +179,7 @@ export default function Hero({
           </div>
 
           <a
-            href={buildWhatsAppLink(generalInquiryMessage())}
+            href={buildWhatsAppLink(generalInquiryMessage(), site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles.waNote} ${styles.enter}`}

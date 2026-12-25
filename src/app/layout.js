@@ -1,5 +1,6 @@
 import localFont from 'next/font/local';
 import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { ownerImages } from '@/utils/assets';
 import ThemeProvider from '@/components/common/ThemeProvider/ThemeProvider';
 import './globals.css';
@@ -24,14 +25,16 @@ const verification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 /* Runs before first paint. Light is always the default; only a saved choice overrides it. */
 const themeInitScript = `(function(){try{var k='mobile-afsarpour-theme';var s=localStorage.getItem(k);var t=(s==='dark'||s==='light')?s:'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}try{var c=navigator.connection||{};var m=navigator.deviceMemory||8;var h=navigator.hardwareConcurrency||8;if(c.saveData||m<=2||h<=2){document.documentElement.dataset.perf='low';}}catch(e){}})();`;
 
-export const metadata = {
+export function generateMetadata() {
+  const info = getSiteInfo();
+  return {
   metadataBase: new URL(site.url),
-  applicationName: site.name,
+  applicationName: info.name,
   title: {
-    default: `${site.name} | خرید موبایل و تعمیرات تخصصی در دهدشت`,
-    template: `%s | ${site.name}`,
+    default: `${info.name} | خرید موبایل و تعمیرات تخصصی در دهدشت`,
+    template: `%s | ${info.name}`,
   },
-  description: site.description,
+  description: info.description,
   keywords: [
     'موبایل افسرپور',
     'خرید گوشی دهدشت',
@@ -44,9 +47,9 @@ export const metadata = {
     'سامسونگ در دهدشت',
     'شارژر و هندزفری دهدشت',
   ],
-  authors: [{ name: site.owner, url: site.url }],
-  creator: site.owner,
-  publisher: site.name,
+  authors: [{ name: info.owner, url: site.url }],
+  creator: info.owner,
+  publisher: info.name,
   category: 'technology',
   alternates: {
     canonical: '/',
@@ -55,22 +58,22 @@ export const metadata = {
     type: 'website',
     locale: site.locale,
     url: site.url,
-    siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
-    description: site.description,
+    siteName: info.name,
+    title: `${info.name} | ${info.tagline}`,
+    description: info.description,
     images: [
       {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: `${site.name} — ${site.tagline}`,
+        alt: `${info.name} — ${info.tagline}`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name} | ${site.tagline}`,
-    description: site.description,
+    title: `${info.name} | ${info.tagline}`,
+    description: info.description,
     images: [ogImage],
   },
   icons: {
@@ -95,7 +98,8 @@ export const metadata = {
     email: true,
     address: true,
   },
-};
+  };
+}
 
 export const viewport = {
   themeColor: [

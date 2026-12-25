@@ -2,8 +2,8 @@ import { site } from '@/config/site';
 import { formatNumber } from '@/utils/format';
 
 /** Builds an encoded wa.me link with a Persian pre-filled message. */
-export const buildWhatsAppLink = (message) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+export const buildWhatsAppLink = (message, whatsapp = site.whatsapp) =>
+  `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const generalInquiryMessage = () =>
   'سلام، از سایت موبایل افسرپور پیام می‌دهم. برای مشاوره و راهنمایی درباره محصولات نیاز به کمک دارم.';

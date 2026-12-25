@@ -6,7 +6,7 @@ import FaqAccordion from '@/components/services/FaqAccordion/FaqAccordion';
 import ServiceCTA from '@/components/services/ServiceCTA/ServiceCTA';
 import JsonLd from '@/components/seo/JsonLd';
 import { services, softwareServices, repairFaq } from '@/data/services';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { absoluteUrl, buildBreadcrumbSchema, buildFaqSchema, buildGraph } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +37,7 @@ export const metadata = {
 };
 
 export default function ServicesPage() {
+  const info = getSiteInfo();
   const graph = buildGraph([
     buildBreadcrumbSchema([
       { name: 'خانه', path: '/' },
@@ -47,8 +48,8 @@ export default function ServicesPage() {
       name: service.title,
       description: service.detail,
       url: absoluteUrl(`/services#${service.slug}`),
-      provider: { '@id': `${site.url}/#store` },
-      areaServed: { '@type': 'City', name: site.city },
+      provider: { '@id': `${info.url}/#store` },
+      areaServed: { '@type': 'City', name: info.city },
       serviceType: 'تعمیرات موبایل',
     })),
     buildFaqSchema(repairFaq),

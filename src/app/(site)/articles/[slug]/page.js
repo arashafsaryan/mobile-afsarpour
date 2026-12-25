@@ -23,7 +23,7 @@ import ArticleCard from '@/components/articles/ArticleCard/ArticleCard';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import JsonLd from '@/components/seo/JsonLd';
 import { getService } from '@/data/services';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { getPublicArticle, getRelatedArticles } from '@/lib/server/catalog';
 import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
 import {
@@ -74,6 +74,7 @@ export default async function ArticleDetailPage({ params }) {
   const { slug } = await params;
   const article = getPublicArticle(slug);
   if (!article) notFound();
+  const info = getSiteInfo();
 
   const category = article.category === 'software' ? 'software' : 'hardware';
   const categoryLabel = ARTICLE_CATEGORY_LABELS[category];
@@ -106,8 +107,8 @@ export default async function ArticleDetailPage({ params }) {
       keywords: (article.tags || []).join('، '),
       datePublished: article.createdAt,
       dateModified: article.updatedAt || article.createdAt,
-      author: { '@type': 'Person', name: site.owner, url: site.url },
-      publisher: { '@id': `${site.url}/#store` },
+      author: { '@type': 'Person', name: info.owner, url: info.url },
+      publisher: { '@id': `${info.url}/#store` },
       mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
       ...(cover ? { image: [absoluteUrl(cover)] } : {}),
     },
@@ -148,7 +149,7 @@ export default async function ArticleDetailPage({ params }) {
                   ا
                 </span>
                 <span>
-                  <strong>{site.owner}</strong>
+                  <strong>{info.owner}</strong>
                   <small>موبایل افسرپور</small>
                 </span>
               </span>
@@ -272,7 +273,7 @@ export default async function ArticleDetailPage({ params }) {
                   ارسال در روبیکا
                 </RubikaLink>
                 <a
-                  href={site.instagram}
+                  href={info.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.shareButton}
@@ -297,7 +298,7 @@ export default async function ArticleDetailPage({ params }) {
               </div>
               <div className={styles.helpActions}>
                 <a
-                  href={buildWhatsAppLink(inquiry)}
+                  href={buildWhatsAppLink(inquiry, info.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.helpPrimary}
@@ -309,9 +310,9 @@ export default async function ArticleDetailPage({ params }) {
                   <Send size={15} strokeWidth={1.9} aria-hidden="true" />
                   پیام در روبیکا
                 </RubikaLink>
-                <a href={`tel:${site.phone}`} className={styles.helpSecondary}>
+                <a href={`tel:${info.phone}`} className={styles.helpSecondary}>
                   <Phone size={15} strokeWidth={1.9} aria-hidden="true" />
-                  <span dir="ltr">{site.phoneDisplay}</span>
+                  <span dir="ltr">{info.phoneDisplay}</span>
                 </a>
               </div>
             </div>

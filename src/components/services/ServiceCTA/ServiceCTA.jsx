@@ -1,11 +1,12 @@
 import { Instagram, MessageCircle, Phone } from 'lucide-react';
 import Reveal from '@/components/common/Reveal/Reveal';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
 import styles from './ServiceCTA.module.css';
 
 export default function ServiceCTA() {
+  const site = getSiteInfo();
   return (
     <section className={styles.section}>
       <div className="container">
@@ -21,7 +22,7 @@ export default function ServiceCTA() {
           </div>
           <div className={styles.actions}>
             <a
-              href={buildWhatsAppLink(serviceInquiryMessage())}
+              href={buildWhatsAppLink(serviceInquiryMessage(), site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.primary}

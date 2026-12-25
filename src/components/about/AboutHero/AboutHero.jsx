@@ -1,6 +1,6 @@
 import { MapPin, Phone } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
-import { site } from "@/config/site";
+import { getSiteInfo } from "@/lib/server/siteInfo";
 import { ownerImages } from "@/utils/assets";
 import styles from "./AboutHero.module.css";
 
@@ -8,6 +8,7 @@ const PORTRAIT_SRC =
   ownerImages?.portrait || "/images/owner/owner-portrait.webp";
 
 export default function AboutHero() {
+  const site = getSiteInfo();
   return (
     <section className={styles.hero} aria-labelledby="about-hero-title">
       <div className={styles.backdrop} aria-hidden="true">

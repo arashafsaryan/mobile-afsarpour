@@ -37,7 +37,7 @@ import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import JsonLd from '@/components/seo/JsonLd';
 import { getService, repairSteps } from '@/data/services';
 import { serviceDetails, softwareSteps } from '@/data/serviceDetails';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { getArticlesForService } from '@/lib/server/catalog';
 import {
   absoluteUrl,
@@ -105,6 +105,7 @@ export default async function ServiceDetailPage({ params }) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
+  const shop = getSiteInfo();
 
   const category = getCategory(service);
   const info = categoryInfo[category];
@@ -133,8 +134,8 @@ export default async function ServiceDetailPage({ params }) {
       name: service.title,
       description: service.detail || service.summary,
       url: serviceUrl,
-      provider: { '@id': `${site.url}/#store` },
-      areaServed: { '@type': 'City', name: site.city },
+      provider: { '@id': `${shop.url}/#store` },
+      areaServed: { '@type': 'City', name: shop.city },
       serviceType: `خدمات ${info.label} موبایل`,
     },
     ...(faqs.length > 0 ? [buildFaqSchema(faqs)] : []),
@@ -176,7 +177,7 @@ export default async function ServiceDetailPage({ params }) {
 
               <div className={styles.heroActions}>
                 <a
-                  href={buildWhatsAppLink(inquiry)}
+                  href={buildWhatsAppLink(inquiry, shop.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.primaryButton}
@@ -189,7 +190,7 @@ export default async function ServiceDetailPage({ params }) {
                   پیام در روبیکا
                 </RubikaLink>
                 <a
-                  href={site.instagram}
+                  href={shop.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.ghostButton}
@@ -445,7 +446,7 @@ export default async function ServiceDetailPage({ params }) {
               </p>
               <div className={styles.ctaActions}>
                 <a
-                  href={buildWhatsAppLink(inquiry)}
+                  href={buildWhatsAppLink(inquiry, shop.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.primaryButton}
@@ -457,9 +458,9 @@ export default async function ServiceDetailPage({ params }) {
                   <Send size={16} strokeWidth={1.9} aria-hidden="true" />
                   پیام در روبیکا
                 </RubikaLink>
-                <a href={`tel:${site.phone}`} className={styles.ghostButton}>
+                <a href={`tel:${shop.phone}`} className={styles.ghostButton}>
                   <Phone size={16} strokeWidth={1.9} aria-hidden="true" />
-                  <span dir="ltr">{site.phoneDisplay}</span>
+                  <span dir="ltr">{shop.phoneDisplay}</span>
                 </a>
               </div>
             </div>
@@ -479,14 +480,14 @@ export default async function ServiceDetailPage({ params }) {
                 <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
               </Link>
               <a
-                href={site.instagram}
+                href={shop.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.ctaSideLink}
                 dir="ltr"
               >
                 <Instagram size={16} strokeWidth={1.9} aria-hidden="true" />
-                {site.instagramHandle}
+                {shop.instagramHandle}
               </a>
             </div>
           </Reveal>

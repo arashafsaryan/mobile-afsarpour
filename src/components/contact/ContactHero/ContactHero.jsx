@@ -1,13 +1,14 @@
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import RubikaLink from "@/components/common/RubikaLink/RubikaLink";
-import { site } from "@/config/site";
+import { getSiteInfo } from "@/lib/server/siteInfo";
 import { buildWhatsAppLink, contactInquiryMessage } from "@/utils/whatsapp";
 import { ownerImages } from "@/utils/assets";
 import styles from "./ContactHero.module.css";
 
 export default function ContactHero() {
-  const whatsappLink = buildWhatsAppLink(contactInquiryMessage());
+  const site = getSiteInfo();
+  const whatsappLink = buildWhatsAppLink(contactInquiryMessage(), site.whatsapp);
 
   return (
     <section className={styles.hero}>
@@ -29,8 +30,7 @@ export default function ContactHero() {
 
           <p className={styles.lead}>
             برای خرید گوشی، دریافت مشاوره یا ثبت درخواست تعمیرات، از راه‌های
-            ارتباطی زیر با ما در تماس باشید. پاسخ‌گویی مستقیماً توسط احمدرضا
-            افسرپور انجام می‌شود.
+            ارتباطی زیر با ما در تماس باشید.             پاسخ‌گویی مستقیماً توسط {site.owner} انجام می‌شود.
           </p>
 
           <div className={styles.actions}>
@@ -117,7 +117,7 @@ export default function ContactHero() {
           <div className={styles.cardPhoto}>
             <OwnerPhoto
               src={ownerImages.portrait}
-              alt="احمدرضا افسرپور، مدیر فروشگاه موبایل افسرپور"
+              alt={`${site.owner}، مدیر فروشگاه ${site.name}`}
               aspect="1 / 1"
               priority
               sizes="(max-width: 600px) 110px, (max-width: 900px) 180px, 200px"

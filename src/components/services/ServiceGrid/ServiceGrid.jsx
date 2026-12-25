@@ -21,6 +21,7 @@ import {
 import SectionHeading from '@/components/common/SectionHeading/SectionHeading';
 import Reveal from '@/components/common/Reveal/Reveal';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { services } from '@/data/services';
 import { resolveServiceImage } from '@/utils/serviceImages';
 import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
@@ -52,6 +53,7 @@ export default function ServiceGrid({
   description = 'خدمات در سطح عمومی و بر اساس بررسی دستگاه ارائه می‌شود. برای شرایط دقیق دستگاه خود، تماس بگیرید.',
   note = '',
 }) {
+  const site = getSiteInfo();
   return (
     <section id={id} className={styles.section}>
       <div className="container">
@@ -117,7 +119,7 @@ export default function ServiceGrid({
 
                     <div className={styles.actions}>
                       <a
-                        href={buildWhatsAppLink(serviceInquiryMessage(service.title))}
+                        href={buildWhatsAppLink(serviceInquiryMessage(service.title), site.whatsapp)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.whatsapp}

@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { useSite } from '@/components/common/SiteProvider/SiteProvider';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
 import styles from './FloatingWhatsApp.module.css';
 
 export default function FloatingWhatsApp() {
+  const site = useSite();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,7 +19,7 @@ export default function FloatingWhatsApp() {
 
   return (
     <a
-      href={buildWhatsAppLink(generalInquiryMessage())}
+      href={buildWhatsAppLink(generalInquiryMessage(), site.whatsapp)}
       target="_blank"
       rel="noopener noreferrer"
       className={styles.float}

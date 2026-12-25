@@ -3,19 +3,24 @@
 import { useState } from 'react';
 import { Check, Copy, MessageCircle, Phone, Send } from 'lucide-react';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
-import { site } from '@/config/site';
+import { useSite } from '@/components/common/SiteProvider/SiteProvider';
 import { buildWhatsAppLink, productInquiryMessage } from '@/utils/whatsapp';
 import { formatNumber } from '@/utils/format';
 import styles from './ProductActions.module.css';
 
 export default function ProductActions({ product }) {
+  const site = useSite();
   const [copied, setCopied] = useState(false);
   const productUrl = `${site.url}/products/${product.slug}`;
   const rubikaMessage = productInquiryMessage(product, productUrl);
 
   const order = () => {
     const url = typeof window !== 'undefined' ? window.location.href : productUrl;
-    window.open(buildWhatsAppLink(productInquiryMessage(product, url)), '_blank', 'noopener,noreferrer');
+    window.open(
+      buildWhatsAppLink(productInquiryMessage(product, url), site.whatsapp),
+      '_blank',
+      'noopener,noreferrer',
+    );
   };
 
   const copyLink = async () => {

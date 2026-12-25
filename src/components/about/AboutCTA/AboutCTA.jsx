@@ -2,11 +2,13 @@ import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import Reveal from "@/components/common/Reveal/Reveal";
+import { getSiteInfo } from "@/lib/server/siteInfo";
 import { buildWhatsAppLink, generalInquiryMessage } from "@/utils/whatsapp";
 import { ownerImages } from "@/utils/assets";
 import styles from "./AboutCTA.module.css";
 
 export default function AboutCTA() {
+  const site = getSiteInfo();
   return (
     <section className={styles.section}>
       <div className="container">
@@ -14,7 +16,7 @@ export default function AboutCTA() {
           <div className={styles.photo}>
             <OwnerPhoto
               src={ownerImages.portrait}
-              alt="احمدرضا افسرپور، صاحب فروشگاه موبایل افسرپور"
+              alt={`${site.owner}، صاحب فروشگاه ${site.name}`}
               aspect="1 / 1"
               sizes="(max-width: 760px) 60vw, 20vw"
               objectPosition="center 15%"
@@ -34,7 +36,7 @@ export default function AboutCTA() {
                 <ArrowLeft size={16} strokeWidth={1.9} />
               </Link>
               <a
-                href={buildWhatsAppLink(generalInquiryMessage())}
+                href={buildWhatsAppLink(generalInquiryMessage(), site.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.secondary}

@@ -1,7 +1,7 @@
 import ProductExplorer from '@/components/products/ProductExplorer/ProductExplorer';
 import VpnPromoCard from '@/components/vpn/VpnPromoCard/VpnPromoCard';
 import JsonLd from '@/components/seo/JsonLd';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { getPublicCatalog, getPublicCategories } from '@/lib/server/catalog';
 import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
 import styles from './products.module.css';
@@ -23,6 +23,7 @@ export const metadata = {
 };
 
 export default async function ProductsPage({ searchParams }) {
+  const info = getSiteInfo();
   const params = await searchParams;
   const products = getPublicCatalog();
   const categories = getPublicCategories();
@@ -41,7 +42,7 @@ export default async function ProductsPage({ searchParams }) {
       name: 'فروشگاه محصولات موبایل افسرپور',
       description: 'فهرست محصولات فروشگاه موبایل افسرپور در دهدشت',
       url: absoluteUrl('/products'),
-      isPartOf: { '@id': `${site.url}/#website` },
+      isPartOf: { '@id': `${info.url}/#website` },
       mainEntity: {
         '@type': 'ItemList',
         numberOfItems: products.length,
@@ -68,10 +69,10 @@ export default async function ProductsPage({ searchParams }) {
             قیمت نهایی، در واتس‌اپ پیام بدهید.
           </p>
           <div className={styles.metaRow}>
-            <span className={styles.metaItem}>{site.address}</span>
+            <span className={styles.metaItem}>{info.address}</span>
             <span className={styles.metaDivider} aria-hidden="true" />
             <span className={styles.metaItem} dir="ltr">
-              {site.phoneDisplay}
+              {info.phoneDisplay}
             </span>
           </div>
         </div>

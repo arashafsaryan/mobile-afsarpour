@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Code2, Cpu, Layers, MessageCircle, Search, X } from 'lucide-react';
 import ArticleCard from '@/components/articles/ArticleCard/ArticleCard';
 import { normalizeText } from '@/utils/format';
+import { useSite } from '@/components/common/SiteProvider/SiteProvider';
 import { buildWhatsAppLink, serviceInquiryMessage } from '@/utils/whatsapp';
 import styles from './ArticlesExplorer.module.css';
 
@@ -27,6 +28,7 @@ export default function ArticlesExplorer({
   initialCategory = 'all',
   initialQuery = '',
 }) {
+  const site = useSite();
   const [category, setCategory] = useState(
     ['hardware', 'software'].includes(initialCategory) ? initialCategory : 'all',
   );
@@ -165,7 +167,7 @@ export default function ArticlesExplorer({
               نمایش همه مقالات
             </button>
             <a
-              href={buildWhatsAppLink(serviceInquiryMessage())}
+              href={buildWhatsAppLink(serviceInquiryMessage(), site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.whatsapp}

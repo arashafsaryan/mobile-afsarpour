@@ -3,29 +3,33 @@ import ContactForm from '@/components/contact/ContactForm/ContactForm';
 import LocationSection from '@/components/contact/LocationSection/LocationSection';
 import WhatsAppBanner from '@/components/home/WhatsAppBanner/WhatsAppBanner';
 import JsonLd from '@/components/seo/JsonLd';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
 import styles from './contact.module.css';
 
-export const metadata = {
-  title: 'تماس با ما',
-  description:
-    'شماره تماس، واتس‌اپ، روبیکا، ایمیل و آدرس فروشگاه موبایل افسرپور در دهدشت، روبه‌روی شهرداری. فرم پیام و راه‌های ارتباطی.',
-  keywords: ['تماس با موبایل افسرپور', 'شماره فروشگاه موبایل دهدشت', 'آدرس موبایل افسرپور', 'روبیکا'],
-  alternates: { canonical: '/contact' },
-  openGraph: {
-    title: 'تماس با موبایل افسرپور',
-    description: 'دهدشت، روبه‌روی شهرداری — ۰۹۱۷۸۴۴۸۷۳۸',
-    url: '/contact',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'تماس با موبایل افسرپور',
-    description: 'دهدشت، روبه‌روی شهرداری — ۰۹۱۷۸۴۴۸۷۳۸',
-  },
-};
+export function generateMetadata() {
+  const info = getSiteInfo();
+  const summary = `${info.address} — ${info.phoneDisplay}`;
+  return {
+    title: 'تماس با ما',
+    description: `شماره تماس، واتس‌اپ، روبیکا، ایمیل و آدرس ${info.name} در ${info.city}. فرم پیام و راه‌های ارتباطی.`,
+    keywords: [`تماس با ${info.name}`, `شماره فروشگاه موبایل ${info.city}`, `آدرس ${info.name}`, 'روبیکا'],
+    alternates: { canonical: '/contact' },
+    openGraph: {
+      title: `تماس با ${info.name}`,
+      description: summary,
+      url: '/contact',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `تماس با ${info.name}`,
+      description: summary,
+    },
+  };
+}
 
 export default function ContactPage() {
+  const info = getSiteInfo();
   const graph = buildGraph([
     buildBreadcrumbSchema([
       { name: 'خانه', path: '/' },
@@ -33,9 +37,9 @@ export default function ContactPage() {
     ]),
     {
       '@type': 'ContactPage',
-      name: 'تماس با موبایل افسرپور',
+      name: `تماس با ${info.name}`,
       url: absoluteUrl('/contact'),
-      about: { '@id': `${site.url}/#store` },
+      about: { '@id': `${info.url}/#store` },
     },
   ]);
 

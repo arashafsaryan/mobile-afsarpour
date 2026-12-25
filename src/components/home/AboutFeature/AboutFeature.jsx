@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { ArrowLeft, Quote } from 'lucide-react';
 import OwnerPhoto from '@/components/common/OwnerPhoto/OwnerPhoto';
 import Reveal from '@/components/common/Reveal/Reveal';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { ownerImages } from '@/utils/assets';
 import styles from './AboutFeature.module.css';
 
 export default function AboutFeature() {
+  const site = getSiteInfo();
   return (
     <section id="about" className={styles.section}>
       <div className={`container ${styles.inner}`}>
@@ -50,7 +51,7 @@ export default function AboutFeature() {
           <Reveal className={styles.photoMain} delay={0.05}>
             <OwnerPhoto
               src={ownerImages.store}
-              alt="احمدرضا افسرپور در فروشگاه موبایل افسرپور در حال بررسی گوشی"
+              alt={`${site.owner} در فروشگاه ${site.name} در حال بررسی گوشی`}
               aspect="3 / 4"
               sizes="(max-width: 980px) 80vw, 36vw"
               objectPosition="center 25%"
@@ -59,7 +60,7 @@ export default function AboutFeature() {
           <Reveal className={styles.photoSmall} delay={0.18}>
             <OwnerPhoto
               src={ownerImages.portrait}
-              alt="پرتره احمدرضا افسرپور، مدیر موبایل افسرپور"
+              alt={`پرتره ${site.owner}، مدیر ${site.name}`}
               aspect="1 / 1"
               sizes="(max-width: 980px) 40vw, 18vw"
               objectPosition="center 20%"

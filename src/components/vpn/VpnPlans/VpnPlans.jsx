@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
+import { useSite } from '@/components/common/SiteProvider/SiteProvider';
 import { vpnContent, vpnPlans as defaultPlans } from '@/data/vpn';
 import { formatNumber } from '@/utils/format';
 import { buildWhatsAppLink, vpnOrderMessage } from '@/utils/whatsapp';
@@ -26,6 +27,7 @@ const planRgb = {
 const isUnlimited = (tier) => tier.label === 'نامحدود';
 
 export default function VpnPlans({ plans = defaultPlans, content = vpnContent }) {
+  const site = useSite();
   const safePlans = Array.isArray(plans) && plans.length > 0 ? plans : defaultPlans;
   const copy = { ...vpnContent, ...(content || {}) };
   const [selected, setSelected] = useState(() =>
@@ -132,7 +134,7 @@ export default function VpnPlans({ plans = defaultPlans, content = vpnContent })
 
                 <div className={styles.actions}>
                   <a
-                    href={buildWhatsAppLink(message)}
+                    href={buildWhatsAppLink(message, site.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.whatsapp}

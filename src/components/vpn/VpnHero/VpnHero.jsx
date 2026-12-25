@@ -1,11 +1,13 @@
 import { ArrowLeft, Gauge, Globe, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { buildWhatsAppLink, vpnHelpMessage } from '@/utils/whatsapp';
 import styles from './VpnHero.module.css';
 
 const helpMessage = vpnHelpMessage();
 
 export default function VpnHero() {
+  const site = getSiteInfo();
   return (
     <section className={styles.hero} aria-labelledby="vpn-hero-title">
       <div className={styles.backdrop} aria-hidden="true">
@@ -39,7 +41,7 @@ export default function VpnHero() {
               <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" className={styles.arrow} />
             </a>
             <a
-              href={buildWhatsAppLink(helpMessage)}
+              href={buildWhatsAppLink(helpMessage, site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.secondary}

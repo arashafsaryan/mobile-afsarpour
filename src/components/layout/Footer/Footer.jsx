@@ -12,12 +12,13 @@ import {
 } from 'lucide-react';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
 import { navigation } from '@/data/navigation';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { ownerImages } from '@/utils/assets';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
 import styles from './Footer.module.css';
 
 export default function Footer() {
+  const site = getSiteInfo();
   const year = new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date());
   const logoSrc = ownerImages.logo;
 
@@ -93,7 +94,7 @@ export default function Footer() {
           <p className={styles.ctaText}>برای مشاوره خرید یا تعمیر دستگاه، مستقیم پیام بدهید.</p>
           <div className={styles.middleActions}>
             <a
-              href={buildWhatsAppLink(generalInquiryMessage())}
+              href={buildWhatsAppLink(generalInquiryMessage(), site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.cta}
@@ -119,7 +120,7 @@ export default function Footer() {
           </p>
           <div className={styles.socials}>
             <a
-              href={buildWhatsAppLink(generalInquiryMessage())}
+              href={buildWhatsAppLink(generalInquiryMessage(), site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="واتس‌اپ موبایل افسرپور"

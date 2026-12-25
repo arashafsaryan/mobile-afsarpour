@@ -15,7 +15,7 @@ import {
   Wrench,
 } from "lucide-react";
 import RubikaLink from "@/components/common/RubikaLink/RubikaLink";
-import { site } from "@/config/site";
+import { useSite } from "@/components/common/SiteProvider/SiteProvider";
 import { buildWhatsAppLink } from "@/utils/whatsapp";
 import { buildRubikaLink } from "@/utils/rubika";
 import { toPersianDigits } from "@/utils/format";
@@ -56,6 +56,7 @@ const normalizePhone = (value) => {
 };
 
 export default function ContactForm() {
+  const site = useSite();
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
@@ -122,7 +123,7 @@ export default function ContactForm() {
     event.preventDefault();
     if (!validateForSend()) return;
 
-    const url = buildWhatsAppLink(buildMessage());
+    const url = buildWhatsAppLink(buildMessage(), site.whatsapp);
     setPreparedChannel("whatsapp");
     setPreparedUrl(url);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -135,7 +136,7 @@ export default function ContactForm() {
       return;
     }
     setPreparedChannel("rubika");
-    setPreparedUrl(buildRubikaLink(buildMessage()));
+    setPreparedUrl(buildRubikaLink(buildMessage(), site.rubikaHandle));
     setSubmitted(true);
   };
 

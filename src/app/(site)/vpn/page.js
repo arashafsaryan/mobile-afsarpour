@@ -2,7 +2,7 @@ import VpnHero from '@/components/vpn/VpnHero/VpnHero';
 import VpnPlans from '@/components/vpn/VpnPlans/VpnPlans';
 import JsonLd from '@/components/seo/JsonLd';
 import { getVpnSettings } from '@/lib/server/vpn';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { absoluteUrl, buildBreadcrumbSchema, buildGraph } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -28,6 +28,7 @@ export const metadata = {
 };
 
 export default function VpnPage() {
+  const info = getSiteInfo();
   const { content, plans } = getVpnSettings();
 
   const graph = buildGraph([
@@ -45,14 +46,14 @@ export default function VpnPage() {
           '@type': 'Product',
           name: plan.name,
           description: plan.tagline,
-          brand: { '@type': 'Brand', name: site.name },
+          brand: { '@type': 'Brand', name: info.name },
           offers: plan.tiers.map((tier) => ({
             '@type': 'Offer',
             name: `${plan.name} ${tier.label}`,
             price: tier.price,
             priceCurrency: 'IRR',
             availability: 'https://schema.org/InStock',
-            seller: { '@id': `${site.url}/#store` },
+            seller: { '@id': `${info.url}/#store` },
             url: absoluteUrl('/vpn'),
           })),
         },

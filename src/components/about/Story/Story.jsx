@@ -1,10 +1,11 @@
 import { Quote, ArrowUpLeft } from "lucide-react";
 import OwnerPhoto from "@/components/common/OwnerPhoto/OwnerPhoto";
 import Reveal from "@/components/common/Reveal/Reveal";
-import { site } from "@/config/site";
+import { getSiteInfo } from "@/lib/server/siteInfo";
 import styles from "./Story.module.css";
 
 export default function Story() {
+  const site = getSiteInfo();
   return (
     <section className={styles.section}>
       <div className={`container ${styles.inner}`}>
@@ -14,7 +15,7 @@ export default function Story() {
             <div className={styles.media}>
               <OwnerPhoto
                 src="/images/owner/store.webp"
-                alt="احمدرضا افسرپور در فروشگاه موبایل افسرپور در دهدشت"
+                alt={`${site.owner} در فروشگاه ${site.name} در ${site.city}`}
                 aspect="4 / 5"
                 sizes="(max-width: 960px) 92vw, 42vw"
                 objectPosition="center 22%"

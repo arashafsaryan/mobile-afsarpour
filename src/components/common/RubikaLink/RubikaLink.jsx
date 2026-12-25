@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/config/site";
+import { useSite } from "@/components/common/SiteProvider/SiteProvider";
 import { buildRubikaAppLink, buildRubikaLink } from "@/utils/rubika";
 import styles from "./RubikaLink.module.css";
 
@@ -43,9 +43,10 @@ const copyText = async (text) => {
  * needs to paste and send it inside the chat.
  */
 export default function RubikaLink({ children, onClick, message, ...props }) {
+  const site = useSite();
   const [toast, setToast] = useState("");
   const timerRef = useRef(null);
-  const webLink = buildRubikaLink(message);
+  const webLink = buildRubikaLink(message, site.rubikaHandle);
 
   useEffect(
     () => () => {
@@ -91,7 +92,7 @@ export default function RubikaLink({ children, onClick, message, ...props }) {
       }
     }, 2200);
 
-    window.location.href = buildRubikaAppLink(message);
+    window.location.href = buildRubikaAppLink(message, site.rubikaHandle);
   };
 
   return (

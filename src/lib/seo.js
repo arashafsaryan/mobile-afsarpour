@@ -9,33 +9,33 @@ export const absoluteUrl = (path = '/') => {
 const storeId = () => `${site.url}/#store`;
 const websiteId = () => `${site.url}/#website`;
 
-export const buildStoreSchema = ({ logo = '' } = {}) => {
+export const buildStoreSchema = ({ logo = '', info = site } = {}) => {
   const image = logo ? absoluteUrl(logo) : absoluteUrl('/images/owner/store.webp');
   return {
     '@type': ['Store', 'MobilePhoneStore', 'LocalBusiness'],
     '@id': storeId(),
-    name: site.name,
+    name: info.name,
     alternateName: site.nameLatin,
-    description: site.description,
+    description: info.description,
     url: site.url,
-    telephone: `+98${site.phone.replace(/^0/, '')}`,
-    email: site.email,
+    telephone: `+98${info.phone.replace(/^0/, '')}`,
+    email: info.email,
     image,
     ...(logo ? { logo: absoluteUrl(logo) } : {}),
     priceRange: site.priceRange,
     currenciesAccepted: 'IRR',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.address,
-      addressLocality: site.city,
-      addressRegion: site.province,
+      streetAddress: info.address,
+      addressLocality: info.city,
+      addressRegion: info.province,
       addressCountry: site.country,
     },
     areaServed: {
       '@type': 'City',
-      name: site.city,
+      name: info.city,
     },
-    openingHoursSpecification: site.openingHours.map((entry) => ({
+    openingHoursSpecification: (info.openingHours || site.openingHours).map((entry) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: entry.days.map((day) => `https://schema.org/${day}`),
       opens: entry.opens,
@@ -43,10 +43,10 @@ export const buildStoreSchema = ({ logo = '' } = {}) => {
     })),
     founder: {
       '@type': 'Person',
-      name: site.owner,
+      name: info.owner,
     },
-    sameAs: [`https://wa.me/${site.whatsapp}`, site.rubika, site.instagram],
-    hasMap: site.mapUrl,
+    sameAs: [`https://wa.me/${info.whatsapp}`, info.rubika, info.instagram],
+    hasMap: info.mapUrl,
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -58,12 +58,12 @@ export const buildStoreSchema = ({ logo = '' } = {}) => {
   };
 };
 
-export const buildWebsiteSchema = () => ({
+export const buildWebsiteSchema = (info = site) => ({
   '@type': 'WebSite',
   '@id': websiteId(),
   url: site.url,
-  name: site.name,
-  description: site.description,
+  name: info.name,
+  description: info.description,
   inLanguage: 'fa-IR',
   publisher: { '@id': storeId() },
   potentialAction: {

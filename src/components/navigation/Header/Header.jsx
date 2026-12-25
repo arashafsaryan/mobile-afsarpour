@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Phone, Search } from "lucide-react";
 import { navigation } from "@/data/navigation";
-import { site } from "@/config/site";
+import { useSite } from "@/components/common/SiteProvider/SiteProvider";
 import { useSearchShortcut } from "@/hooks/useSearchShortcut";
 import SearchOverlay from "@/components/search/SearchOverlay/SearchOverlay";
 import MobileMenu from "@/components/navigation/MobileMenu/MobileMenu";
@@ -14,6 +14,7 @@ import ThemeToggle from "@/components/common/ThemeToggle/ThemeToggle";
 import styles from "./Header.module.css";
 
 export default function Header({ products = [], categories = [], articles = [], logoSrc = "" }) {
+  const site = useSite();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);

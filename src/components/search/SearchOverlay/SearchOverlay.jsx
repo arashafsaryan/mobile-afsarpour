@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { buildSearchIndex, searchLocal, searchSuggestions } from '@/utils/search';
+import { useSite } from '@/components/common/SiteProvider/SiteProvider';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { prepareForNavigation } from '@/components/common/ScrollReset/ScrollReset';
 import styles from './SearchOverlay.module.css';
@@ -34,6 +35,7 @@ export default function SearchOverlay({
   articles = [],
 }) {
   const router = useRouter();
+  const site = useSite();
   const inputRef = useRef(null);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,8 +48,9 @@ export default function SearchOverlay({
         products.length > 0 ? products : undefined,
         categories.length > 0 ? categories : undefined,
         articles,
+        site,
       ),
-    [products, categories, articles],
+    [products, categories, articles, site],
   );
   const results = useMemo(() => searchLocal(query, 9, searchIndex), [query, searchIndex]);
   const popular = useMemo(

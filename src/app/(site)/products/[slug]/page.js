@@ -22,7 +22,7 @@ import {
 } from "@/lib/server/catalog";
 import { getBrand } from "@/data/brands";
 import { formatPrice, toPersianDigits } from "@/utils/format";
-import { site } from "@/config/site";
+import { getSiteInfo } from "@/lib/server/siteInfo";
 import {
   absoluteUrl,
   buildBreadcrumbSchema,
@@ -38,6 +38,7 @@ export async function generateMetadata({ params }) {
   const product = getPublicCatalogProduct(slug);
   if (!product) return { title: "محصول پیدا نشد", robots: { index: false, follow: false } };
 
+  const info = getSiteInfo();
   const brand = getBrand(product.brand);
   const category = getPublicCategory(product.category);
   const images = (product.images || []).map((image) => ({
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: product.name,
-    description: `${product.shortDescription} — ${site.name}، ${site.address}.`,
+    description: `${product.shortDescription} — ${info.name}، ${info.address}.`,
     keywords: [
       product.name,
       product.nameLatin,
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }) {
     ].filter(Boolean),
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
-      title: `${product.name} | ${site.name}`,
+      title: `${product.name} | ${info.name}`,
       description: product.shortDescription,
       url: `/products/${product.slug}`,
       type: "website",
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${product.name} | ${site.name}`,
+      title: `${product.name} | ${info.name}`,
       description: product.shortDescription,
       ...(images.length ? { images: images.map((image) => image.url) } : {}),
     },

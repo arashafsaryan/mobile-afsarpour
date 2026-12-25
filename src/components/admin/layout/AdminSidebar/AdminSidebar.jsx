@@ -24,6 +24,7 @@ const workspaceLinks = [
   { href: '/admin/categories', label: 'دسته‌بندی‌ها', icon: Layers, match: 'categories' },
   { href: '/admin/articles', label: 'مقالات آموزشی', icon: BookOpen, match: 'articles' },
   { href: '/admin/vpn', label: 'صفحه فیلترشکن', icon: Wifi, match: 'vpn' },
+  { href: '/admin/site', label: 'اطلاعات تماس و فروشگاه', icon: Settings, match: 'site' },
 ];
 
 const isLinkActive = (pathname, key) => {
@@ -32,6 +33,7 @@ const isLinkActive = (pathname, key) => {
   if (key === 'categories') return pathname.startsWith('/admin/categories');
   if (key === 'articles') return pathname.startsWith('/admin/articles');
   if (key === 'vpn') return pathname.startsWith('/admin/vpn');
+  if (key === 'site') return pathname.startsWith('/admin/site');
   return (
     pathname === '/admin/products' ||
     (pathname.startsWith('/admin/products/') && pathname !== '/admin/products/new')
@@ -115,17 +117,6 @@ export default function AdminSidebar({ open, onClose, onLogout }) {
                   aria-hidden="true"
                 />
               </Link>
-            </li>
-            <li>
-              <span
-                className={`${styles.link} ${styles.disabledLink}`}
-                aria-disabled="true"
-                title="تنظیمات در مرحله بعد اضافه می‌شود"
-              >
-                <Settings size={18} strokeWidth={1.9} aria-hidden="true" />
-                <span>تنظیمات</span>
-                <span className={styles.soon}>به‌زودی</span>
-              </span>
             </li>
           </ul>
         </nav>

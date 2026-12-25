@@ -1,11 +1,12 @@
 import { ArrowUpLeft, MessageCircle, Phone, Send } from 'lucide-react';
 import Reveal from '@/components/common/Reveal/Reveal';
 import RubikaLink from '@/components/common/RubikaLink/RubikaLink';
-import { site } from '@/config/site';
+import { getSiteInfo } from '@/lib/server/siteInfo';
 import { buildWhatsAppLink, generalInquiryMessage } from '@/utils/whatsapp';
 import styles from './WhatsAppBanner.module.css';
 
 export default function WhatsAppBanner() {
+  const site = getSiteInfo();
   return (
     <section className={styles.section} id="contact">
       <div className="container">
@@ -32,7 +33,7 @@ export default function WhatsAppBanner() {
 
           <div className={styles.actions}>
             <a
-              href={buildWhatsAppLink(generalInquiryMessage())}
+              href={buildWhatsAppLink(generalInquiryMessage(), site.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.primary}
