@@ -80,7 +80,7 @@ export default function ContactForm() {
     const phone = normalizePhone(values.phone);
     if (!/^09\d{9}$/.test(phone)) {
       nextErrors.phone =
-        "شماره موبایل را به شکل ۰۹۱۲۳۴۵۶۷۸۹ یا +۹۸۹۱۲۳۴۵۶۷۸۹ وارد کنید.";
+        "شماره موبایل را ۰۹۱۲۳۴۵۶۷۸۹ وارد کنید.";
     }
     if (values.message.trim().length < 10) {
       nextErrors.message = "متن پیام باید حداقل ۱۰ حرف باشد.";
