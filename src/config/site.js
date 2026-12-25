@@ -1,5 +1,5 @@
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mobile-afsarpour.example').replace(/\/+$/, '');
-const rubikaHandle = 'rsalan2000';
+const rubikaHandle = 'Mobile_afsarpour';
 const rubikaUrl = process.env.NEXT_PUBLIC_RUBIKA_URL || `https://rubika.ir/${rubikaHandle}`;
 const instagramHandle = 'mobile.afsarpour';
 const instagramUrl =

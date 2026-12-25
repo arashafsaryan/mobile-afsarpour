@@ -51,7 +51,7 @@ npm start
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | حساب مدیر اولیه |
 | `DATA_DIR` | مسیر دیسک پایدار برای دیتابیس (پیش‌فرض: `data`) |
 | `UPLOAD_DIR` | مسیر ذخیره تصاویر (پیش‌فرض: `data/uploads`) |
-| `NEXT_PUBLIC_RUBIKA_URL` | لینک روبیکا (پیش‌فرض: `https://rubika.ir/rsalan2000`) |
+| `NEXT_PUBLIC_RUBIKA_URL` | لینک روبیکا (پیش‌فرض: `https://rubika.ir/Mobile_afsarpour`) |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | کد تأیید گوگل سرچ کنسول (اختیاری) |
 
 > در هاست، `DATA_DIR` و `UPLOAD_DIR` را روی دیسک پایدار قرار دهید تا محصولات و تصاویر بعد از
